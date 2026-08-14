@@ -13,7 +13,7 @@ import logit from "./logit";
 export let savedImagePath: string | undefined = "";
 export function setSavedImagePath(value: string | undefined): void {
   savedImagePath = value;
-  logit("🖼️ Updating Image Path: ", savedImagePath);
+  logit("[CONFIG] Updating Image Path: ", savedImagePath);
 }
 
 /**
@@ -24,7 +24,7 @@ export function setSavedBatchUpscaylFolderPath(
   value: string | undefined,
 ): void {
   savedBatchUpscaylFolderPath = value;
-  logit("📁 Updating Folder Path: ", savedBatchUpscaylFolderPath);
+  logit("[CONFIG] Updating Folder Path: ", savedBatchUpscaylFolderPath);
 }
 
 /**
@@ -33,7 +33,7 @@ export function setSavedBatchUpscaylFolderPath(
 export let savedCustomModelsPath: string | undefined = undefined;
 export function setSavedCustomModelsPath(value: string | undefined): void {
   savedCustomModelsPath = value;
-  logit("📁 Updating Custom Models Folder Path: ", savedCustomModelsPath);
+  logit("[CONFIG] Updating Custom Models Folder Path: ", savedCustomModelsPath);
 }
 
 /**
@@ -55,13 +55,13 @@ export let childProcesses: {
 export let turnOffNotifications: boolean = false;
 export function setTurnOffNotifications(value: boolean): void {
   turnOffNotifications = value;
-  logit("🔕 Updating Turn Off Notifications: ", turnOffNotifications);
+  logit("[CONFIG] Updating Turn Off Notifications: ", turnOffNotifications);
 }
 
 // SETTERS
 export function setStopped(value: boolean): void {
   stopped = value;
-  logit("🛑 Updating Stopped: ", stopped);
+  logit("[CONFIG] Updating Stopped: ", stopped);
 }
 
 export function setChildProcesses(value: {
@@ -70,7 +70,7 @@ export function setChildProcesses(value: {
 }): void {
   childProcesses.push(value);
   logit(
-    "👶 Updating Child Processes: ",
+    "[CONFIG] Updating Child Processes: ",
     JSON.stringify({
       binary: childProcesses[0].process.spawnfile,
       args: childProcesses[0].process.spawnargs,

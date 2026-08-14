@@ -13,7 +13,7 @@ const getModels = async (folderPath: string | undefined) => {
   const customModelsBookmarks = await settings.get("custom-models-bookmarks");
   if (FEATURE_FLAGS.APP_STORE_BUILD && customModelsBookmarks) {
     console.log(
-      "🚀 => file: get-models.ts:18 => customModelsBookmarks:",
+      "[BOOKMARK] Custom Models Bookmarks:",
       customModelsBookmarks,
     );
     try {
@@ -21,12 +21,12 @@ const getModels = async (folderPath: string | undefined) => {
         customModelsBookmarks as string,
       );
     } catch (error) {
-      logit("📁 Custom Models Bookmarks Error: ", error);
+      logit("[ERROR] Custom Models Bookmarks Error: ", error);
     }
   }
 
   if (!folderPath) {
-    logit("❌ Invalid Custom Model Folder Detected");
+    logit("[INVALID] Invalid Custom Model Folder Detected");
     const options: MessageBoxOptions = {
       type: "error",
       title: "Invalid Folder",
@@ -56,7 +56,7 @@ const getModels = async (folderPath: string | undefined) => {
   });
 
   if (!isValid) {
-    logit("❌ Invalid Custom Model Folder Detected");
+    logit("[INVALID] Invalid Custom Model Folder Detected");
     const options: MessageBoxOptions = {
       type: "error",
       title: "Invalid Folder",
@@ -68,7 +68,7 @@ const getModels = async (folderPath: string | undefined) => {
     return null;
   }
 
-  logit("🔎 Detected Custom Models: ", models);
+  logit("[MODEL] Detected Custom Models: ", models);
   return models;
 };
 

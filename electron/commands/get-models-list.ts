@@ -14,7 +14,7 @@ const getModelsList = async (event, payload) => {
   if (payload) {
     setSavedCustomModelsPath(payload);
 
-    logit("📁 Custom Models Folder Path: ", savedCustomModelsPath);
+    logit("[FOLDER] Custom Models Folder Path: ", savedCustomModelsPath);
     const models = await getModels(payload);
 
     mainWindow.webContents.send(

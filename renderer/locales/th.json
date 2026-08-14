@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "แนะนำ Upscayl คลาวด์!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "ติดดาวให้เราบน GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "ติดดาวให้เราบน GitHub",
     "DESCRIPTION": "ขยายรูปด้วย AI"
   },
   "FOOTER": {
     "NEWS_TITLE": "ข่าวสาร UPSCAYL",
-    "COPYRIGHT": "ลิขสิทธิ์ ©",
+    "COPYRIGHT": "ลิขสิทธิ์",
     "TITLE": "โดย ",
     "LINK_TITLE": "ทีม Upscayl"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "หากคุณชอบสิ่งที่เราทำ :)",
-      "BUTTON_TITLE": "💎 บริจาค"
+      "BUTTON_TITLE": "บริจาค"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "ไอดี GPU",
       "DESCRIPTION": "โปรดอ่านเอกสารประกอบของ Upscayl สำหรับข้อมูลเพิ่มเติม",
       "ADDITIONAL_DESCRIPTION": "เปิดใช้โหมดประสิทธิภาพบนวินโดวส์เพื่อผลลัพธ์ที่ดียิ่งขึ้น"
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "นี่อาจส่งผลให้เกิดปัญหาด้านประสิทธิภาพขึ้นกับอุปกรณ์บางอย่างได้!"
     },
     "LOG_AREA": {
-      "ON_COPY": "คัดลอกแล้ว ✅",
-      "BUTTON_TITLE": "คัดลอกบันทึก 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "คัดลอกแล้ว",
+      "BUTTON_TITLE": "คัดลอกบันทึก",
       "NO_LOGS": "ไม่มีบันทึกให้แสดง"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "หากเปิดใช้งาน Upscayl จะประมวลผลรูปใหม่อีกครั้งแทนที่จะโหลดโดยตรง"
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "คืนค่า UPSCAYL",
       "ALERT": "Upscayl จะถูกคืนค่า โปรดปิดแล้วเปิดแอพใหม่"
     },
@@ -90,6 +105,10 @@
       "TITLE": "ภาษา UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "ขนาดไทล์แบบกำหนดเอง",
       "DESCRIPTION": "ใช้ขนาดไทล์แบบกำหนดเองสำหรับการแบ่งส่วนรูป ซึ่งสามารถช่วยประมวลผลภาพได้เร็วขึ้นโดยการลดจำนวนไทล์ที่สร้างขึ้น"
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "พบปัญหา?",
-      "DOCS_BUTTON_TITLE": "🙏 รับความช่วยเหลือ",
-      "EMAIL_BUTTON_TITLE": "📧 ส่งอีเมล์ให้ผู้พัฒนา"
+      "DOCS_BUTTON_TITLE": "รับความช่วยเหลือ",
+      "EMAIL_BUTTON_TITLE": "ส่งอีเมล์ให้ผู้พัฒนา"
     },
     "TTA_MODE": {
       "TITLE": "โหมด TTA",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "ขยายจาก ",
       "TO_TITLE": " เป็น ",
       "NO_OUTPUT_FOLDER_ALERT": "โปรดเลือกโฟลเดอร์ปลายทางก่อน",
-      "START_BUTTON_TITLE": "ขยาย 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "กำลังขยาย ⏳"
+      "START_BUTTON_TITLE": "ขยาย",
+      "IN_PROGRESS_BUTTON_TITLE": "กำลังขยาย"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "คืนค่ารูป",
       "LENS_VIEW_TITLE": "มุมมองเลนส์",
       "SLIDER_VIEW_TITLE": "มุมมองแบบเลื่แน",
@@ -203,7 +223,8 @@
       "SELECT_IMAGE": "เลือกรูป",
       "SELECT_FOLDER_DESCRIPTION": "ตรวจสอบให้แน่ใจว่าในโฟลเดอร์ไม่มีสิ่งอื่นนอกจากรูป PNG, JPG, JPEG & WEBP",
       "SELECT_IMAGES_DESCRIPTION": "เลือกหรือลากรูป PNG, JPG, JPEG หรือ WEBP",
-      "PASTE_IMAGE_DESCRIPTION": "กด Ctrl+V หรือ ⌘+V เพื่อวางรูปจากคลิปบอร์ด"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "กด {shortcut} เพื่อวางรูปจากคลิปบอร์ด"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "กำลังประมวลผลรูป...",
@@ -222,6 +243,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "ปิด"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +267,7 @@
       "DESCRIPTION": "ตรวจสอบให้แน่ใขว่าที่ตั้งถูกต้องและมีสิทธิ์ในการเขียน / อ่าน \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "ข้อผิดพลาด",
       "DESCRIPTION": "ขนาดไทล์ไม่ถูกต้อง โปรดเปลี่ยนขนาดไทล์ในการตั้งค่าหรือตั้งเป็น ({data})"
     },
@@ -281,7 +311,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "เร็ว ๆ นี้!",
     "CATCHY_PHRASE_1": "ไม่มีข้อผิดพลาด ปัญหาเกี่ยวกับฮาร์ดแวร์ การบีบอัดคุณภาพ หรือเวลาโหลดที่ยาวนานอีกต่อไป!",
-    "CATCHY_PHRASE_2": "🌐 ใช้ Upscayl ได้ทุกที่ ทุกเวลา ทุกอุปกรณ์\n☁️ ไม่ต้องใช้การ์ดจอหรืออุปกรณ์เสริม\n👩 การเพิ่มคุณภาพใบหน้า\n🦋 เลือกจากโมเดลได้มากกว่า 10 แบบ\n🏎 เร็วกว่า Upscayl บนเดสก์ท็อป 5 เท่า\n🎞 การขยายขนาดวิดีโอ\n💰 ใช้งานเชิงพาณิชย์ได้\n😴 ใช้ Upscayl ขณะคุณนอนหลับ",
+    "CATCHY_PHRASE_2": "• ใช้ Upscayl ได้ทุกที่ ทุกเวลา ทุกอุปกรณ์\n• ไม่ต้องใช้การ์ดจอหรืออุปกรณ์เสริม\n• การเพิ่มคุณภาพใบหน้า\n• เลือกจากโมเดลได้มากกว่า 10 แบบ\n• เร็วกว่า Upscayl บนเดสก์ท็อป 5 เท่า\n• การขยายขนาดวิดีโอ\n• ใช้งานเชิงพาณิชย์ได้\n• ใช้ Upscayl ขณะคุณนอนหลับ",
     "ALREADY_REGISTERED_ALERT": "ขอขอบคุณ {name}! แต่ดูเหมือนว่าอีเมลของคุณได้ถูกลงทะเบียนไว้แล้ว :D หากไม่ใช่ โปรดลองอีกครั้ง",
     "ADD_SUCCESS": "ขอบคุณสำหรับการเข้าร่วมรายชื่อรอ! เราจะแจ้งให้คุณทราบเมื่อ Upscayl คลาว์ พร้อมใช้งานสำหรับคุณ",
     "INCORRECT_FIELDS_ALERT": "โปรดกรอกทุกช่องให้ถูกต้อง",
@@ -294,19 +324,19 @@
     "GET_STARTED_BUTTON_TITLE": "เริ่มใช้งาน",
     "SETTINGS_NOTE": "คุณสามารถเปลี่ยนการตั้งค่าเหล่านี้ได้ในภายหลังตลอดเวลา",
     "STEP_1": {
-      "TITLE": "ยินดีต้อนรับเข้าสู่ Upscayl 🎉",
+      "TITLE": "ยินดีต้อนรับเข้าสู่ Upscayl",
       "DESCRIPTION": "มาเริ่มต้นกันด้วยขั้นตอนง่าย ๆ เพียงไม่กี่ขั้นตอน"
     },
     "STEP_2": {
-      "TITLE": "เลือกการกำหนดลักษณะของคุณ 🎨",
+      "TITLE": "เลือกการกำหนดลักษณะของคุณ",
       "DESCRIPTION": "กำหนดค่าการตั้งค่าพื้นฐานของคุณ"
     },
     "STEP_3": {
-      "TITLE": "ฉันจะใช้ Upscayl อย่างไร? 🚀",
+      "TITLE": "ฉันจะใช้ Upscayl อย่างไร?",
       "DESCRIPTION": "รับชมวิดีโอสั้นนี้เพื่อเรียนรู้เกี่ยวกับคุณลักษณะใหม่"
     },
     "STEP_4": {
-      "TITLE": "คุณพร้อมแล้ว! 🎉",
+      "TITLE": "คุณพร้อมแล้ว!",
       "DESCRIPTION": "คุณพร้อมที่จะเริ่มการขยายรูปด้วย Upscayl แล้ว!"
     }
   }

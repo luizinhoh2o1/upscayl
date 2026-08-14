@@ -10,8 +10,8 @@ import { autoUpdater } from "electron-updater";
 let mainWindow: BrowserWindow | undefined;
 
 const createMainWindow = () => {
-  console.log("📂 DIRNAME", __dirname);
-  console.log("🚃 App Path: ", app.getAppPath());
+  console.log("[APP] DIRNAME", __dirname);
+  console.log("[APP] App Path: ", app.getAppPath());
 
   mainWindow = new BrowserWindow({
     icon: join(__dirname, "build", "icon.png"),
@@ -53,7 +53,7 @@ const createMainWindow = () => {
   fetchLocalStorage();
 
   if (!electronIsDev) {
-    console.log("🚀 Checking for updates");
+    console.log("[UPDATE] Checking for updates");
     mainWindow.webContents
       .executeJavaScript('localStorage.getItem("autoUpdate");', true)
       .then((lastSaved: string | null) => {
@@ -64,7 +64,7 @@ const createMainWindow = () => {
         ) {
           autoUpdater.checkForUpdates();
         } else {
-          console.log("🚀 Auto Update is disabled");
+          console.log("[UPDATE] Auto Update is disabled");
         }
       });
   }

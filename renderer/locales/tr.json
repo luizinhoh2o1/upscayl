@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Upscayl Cloud ile tanışın!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Bize GitHub'da yıldız verin! 🌟",
+    "GITHUB_BUTTON_TITLE": "Bize GitHub'da yıldız verin!",
     "DESCRIPTION": "AI Görsel İyileştirici"
   },
   "FOOTER": {
     "NEWS_TITLE": "UPSCAYL HABERLERİ",
-    "COPYRIGHT": "Telif Hakkı ©",
+    "COPYRIGHT": "Telif Hakkı",
     "TITLE": "Geliştiren: ",
     "LINK_TITLE": "The Upscayl Ekibi"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Yaptıklarımızı beğendiyseniz :)",
-      "BUTTON_TITLE": "💎 BAĞIŞ YAPIN"
+      "BUTTON_TITLE": "BAĞIŞ YAPIN"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "GPU ID",
       "DESCRIPTION": "Daha fazla bilgi için lütfen Upscayl Dökümantasyonunu okuyun.",
       "ADDITIONAL_DESCRIPTION": "Windows'da daha iyi sonuçlar için performnas modunu etkinleştirin."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "Bu bazı cihazlarda performans sorunlarına neden olabilir!"
     },
     "LOG_AREA": {
-      "ON_COPY": "KOPYALANDI ✅",
-      "BUTTON_TITLE": "KOPYA KAYITLARI 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "KOPYALANDI",
+      "BUTTON_TITLE": "KOPYA KAYITLARI",
       "NO_LOGS": "Gösterecek kayıt yok."
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "Etkinleştirilirdiği takdirde, Upscayl görüntüyü doğrudan yüklemek yerine tekrardan işleyecektir."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "UPSCAYL'I SIFIRLA",
       "ALERT": "Upscayl sıfırlandı. Lütfen uygulamayı yeniden başlatın."
     },
@@ -90,6 +105,10 @@
       "TITLE": "UPSCAYL'IN DİLİ"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "ÖZEL KARO BOYUTU",
       "DESCRIPTION": "Resmi parçalara ayırmak için özel bir karo boyutu kullanın. Bu, oluşturulan karo sayısını azaltarak görselleri daha hızlı işlemeye yardımcı olabilir."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "Sorun mu var?",
-      "DOCS_BUTTON_TITLE": "🙏 DESTEK ALIN",
-      "EMAIL_BUTTON_TITLE": "📧 GELİŞTİRİCİYE BİR E-POSTA"
+      "DOCS_BUTTON_TITLE": "DESTEK ALIN",
+      "EMAIL_BUTTON_TITLE": "GELİŞTİRİCİYE BİR E-POSTA"
     },
     "TTA_MODE": {
       "TITLE": "TTA Modu",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "",
       "TO_TITLE": "'dan ->",
       "NO_OUTPUT_FOLDER_ALERT": "Lütfen önce bir çıktı klasörü seçin.",
-      "START_BUTTON_TITLE": "Upscayl'la 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscayl'lanıyor ⏳"
+      "START_BUTTON_TITLE": "Upscayl'la",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscayl'lanıyor"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Resmi Sıfırla",
       "LENS_VIEW_TITLE": "Lensli Büyüteç",
       "SLIDER_VIEW_TITLE": "Kaydırmalı Büyüteç",
@@ -203,7 +223,8 @@
       "SELECT_IMAGE": "Görsel Seçin",
       "SELECT_FOLDER_DESCRIPTION": "Lütfen klasörün PNG, JPG, JPEG ve WEBP uzantılı görseller haricinde birşey içermediğinden emin olun.",
       "SELECT_IMAGES_DESCRIPTION": "Lütfen PNG, JPG, JPEG yahut WEBP uzantılı bir görsel seçin ya da sürükleyip buraya bırakın.",
-      "PASTE_IMAGE_DESCRIPTION": "Ctrl+V yahut ⌘+V tuşlarına basarak bir görsel yapıştırın."
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "{shortcut} tuşlarına basarak bir görsel yapıştırın."
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Görsel işleniyor...",
@@ -222,6 +243,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Kapat"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +267,7 @@
       "DESCRIPTION": "Dizinin doğru olduğundan veya yeterli okuma/yazma izinlerinizin bulunduğundan emin olun. \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Hata",
       "DESCRIPTION": "Karo boyutu yanlış. Lütfen ayarlarda karo boyutunu değiştirin veya 0 olarak ayarlayın. ({data})"
     },
@@ -281,7 +311,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Yakında sizlerle!",
     "CATCHY_PHRASE_1": "Artık hatalar, donanım uyuşmazlıkları, kalite tavizleri ya da uzun yükleme süreleri yok!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl her yerde, her zaman , her cihazda\n☁️ Ekran kartına ya da donanıma gerek yok.\n👩 Yüz güzelleştirici\n🦋 Seçilebilecek 10 model ve fazlası\n🏎 Upscayl Desktop'tan 5 kat daha hızlı\n🎞 Video İyileştirici\n💰 Ticari Kullanım\n😴 Siz uyurken Upscayl",
+    "CATCHY_PHRASE_2": "• Upscayl her yerde, her zaman , her cihazda\n• Ekran kartına ya da donanıma gerek yok.\n• Yüz güzelleştirici\n• Seçilebilecek 10 model ve fazlası\n• Upscayl Desktop'tan 5 kat daha hızlı\n• Video İyileştirici\n• Ticari Kullanım\n• Siz uyurken Upscayl",
     "ALREADY_REGISTERED_ALERT": "Teşekkürler {name}! Görünüşe göre e-postanı zaten kaydetmişiz :D Eğer bu bir hata ise, tekrar deneyin.",
     "ADD_SUCCESS": "Bekleme listesine katıldığın için teşekkürler! Upscayl Cloud senin için hazır olduğunda mutlaka ulaşacağız!",
     "INCORRECT_FIELDS_ALERT": "Lütfen tüm alanları tam doldurun.",
@@ -294,19 +324,19 @@
     "GET_STARTED_BUTTON_TITLE": "Başlayın",
     "SETTINGS_NOTE": "Tüm bu ayarları istersen sonra değiştirebilirsin.",
     "STEP_1": {
-      "TITLE": "Upscayl'e hoş geldiniz! 🎉",
+      "TITLE": "Upscayl'e hoş geldiniz!",
       "DESCRIPTION": "Hadi sizi bir kaç adımda hazır edelim."
     },
     "STEP_2": {
-      "TITLE": "Tercihlerinizi belirtin 🎨",
+      "TITLE": "Tercihlerinizi belirtin",
       "DESCRIPTION": "Ön ayarlarınızı yapılandırın."
     },
     "STEP_3": {
-      "TITLE": "Upscayl'ı nasıl kullanacağım? 🚀",
+      "TITLE": "Upscayl'ı nasıl kullanacağım?",
       "DESCRIPTION": "Bu kısa videoyu izleyerek en yeni özellikleri öğrenin"
     },
     "STEP_4": {
-      "TITLE": "Hazır ve nazırsınız! 🎉",
+      "TITLE": "Hazır ve nazırsınız!",
       "DESCRIPTION": "Upscayl ile görsellerinizi iyileştirmeye hazırsınız!"
     }
   }

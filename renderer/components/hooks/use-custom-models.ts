@@ -11,7 +11,7 @@ export const initCustomModels = () => {
     );
     if (customModelsPath !== null) {
       window.electron.send(ELECTRON_COMMANDS.GET_MODELS_LIST, customModelsPath);
-      logit("🎯 GET_MODELS_LIST: ", customModelsPath);
+      logit("[MODEL] GET_MODELS_LIST: ", customModelsPath);
     }
   }, []);
 };

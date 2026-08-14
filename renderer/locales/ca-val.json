@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Presentem Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Doneu-nos una estrela en GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Doneu-nos una estrela en GitHub",
     "DESCRIPTION": "Augmentador d'imatges amb IA"
   },
   "FOOTER": {
     "NEWS_TITLE": "NOTÍCIES D'UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "Per ",
     "LINK_TITLE": "L'equip d'Upscayl"
   },
@@ -33,9 +33,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Si vos agrada el que fem:)",
-      "BUTTON_TITLE": "💎 FEU UNA DONACIÓ"
+      "BUTTON_TITLE": "FEU UNA DONACIÓ"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "ID de GPU",
       "DESCRIPTION": "Llegiu la documentació d'Upscayl per a més informació.",
       "ADDITIONAL_DESCRIPTION": "Habiliteu el mode de rendiment en Windows per a obtindre millors resultats."
@@ -61,8 +68,12 @@
       "ADDITIONAL_WARNING": "Això pot causar problemes de rendiment en alguns dispositius!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIAT ✅",
-      "BUTTON_TITLE": "COPIA REGISTRES 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "COPIAT",
+      "BUTTON_TITLE": "COPIA REGISTRES",
       "NO_LOGS": "No hi ha registres per a mostrar"
     },
     "OVERWRITE_TOGGLE": {
@@ -70,6 +81,10 @@
       "DESCRIPTION": "Si està habilitat, Upscayl processarà la imatge de nou en lloc de carregar-la directament."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "REINICIA UPSCAYL",
       "ALERT": "Upscayl s'ha reiniciat. Reinicia l'aplicació."
     },
@@ -92,6 +107,10 @@
       "TITLE": "IDIOMA D'UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "GRANDÀRIA DE MOSAIC PERSONALITZADA",
       "DESCRIPTION": "Usa una grandària de mosaic personalitzada per a segmentar la imatge. Això pot ajudar a processar les imatges més ràpid, en reduir el nombre de mosaics generats."
     },
@@ -101,8 +120,8 @@
     },
     "SUPPORT": {
       "TITLE": "Teniu problemes?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTÍN AJUDA",
-      "EMAIL_BUTTON_TITLE": "📧 CORREU AL DESENROTLLADOR"
+      "DOCS_BUTTON_TITLE": "OBTÍN AJUDA",
+      "EMAIL_BUTTON_TITLE": "CORREU AL DESENROTLLADOR"
     },
     "TTA_MODE": {
       "TITLE": "Mode TTA",
@@ -179,10 +198,11 @@
       "FROM_TITLE": "Augmentar des de ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Seleccioneu primer una carpeta d'eixida",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "S'està augmentant ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "S'està augmentant"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Restablix imatge",
       "LENS_VIEW_TITLE": "Vista de lent",
       "SLIDER_VIEW_TITLE": "Vista del control lliscant",
@@ -206,7 +226,8 @@
       "SELECT_IMAGE": "Seleccioneu una imatge",
       "SELECT_FOLDER_DESCRIPTION": "Assegureu-vos que la carpeta no continga res excepte imatges PNG, JPG, JPEG i WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Seleccioneu o arrossegueu i solteu una imatge PNG, JPG, JPEG o WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Pressioneu Ctrl+V o ⌘+V per a apegar la imatge des del porta-retalls"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Pressioneu {shortcut} per a apegar la imatge des del porta-retalls"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "S'està processant la imatge...",
@@ -225,6 +246,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Tanca"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -241,6 +270,7 @@
       "DESCRIPTION": "Assegureu-vos que la ruta siga correcta i que tingueu els permisos adequats de lectura/escriptura \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Error",
       "DESCRIPTION": "La grandària del mosaic és incorrecta. Canvieu la grandària del mosaic en els ajustaments o configureu-la en 0 ({data})"
     },
@@ -284,7 +314,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Pròximament!",
     "CATCHY_PHRASE_1": "No més errors, problemes de maquinari, compromisos de qualitat o llargs temps de càrrega!",
-    "CATCHY_PHRASE_2": "🌐 Augmenta en qualsevol lloc, en qualsevol moment, en qualsevol dispositiu\n☁️ No es requerix targeta gràfica ni maquinari\n👩 Millora de rostres\n🦋 Més de 10 models per a triar\n🏎 5 vegades més ràpid que Upscayl Desktop\n🎞  Augment de vídeos\n💰 Ús comercial\n 😴Augmenta mentres dormiu",
+    "CATCHY_PHRASE_2": "• Augmenta en qualsevol lloc, en qualsevol moment, en qualsevol dispositiu\n• No es requerix targeta gràfica ni maquinari\n• Millora de rostres\n• Més de 10 models per a triar\n• 5 vegades més ràpid que Upscayl Desktop\n• Augment de vídeos\n• Ús comercial\n• Augmenta mentres dormiu",
     "ALREADY_REGISTERED_ALERT": "Gràcies {name}! Sembla que este correu electrònic ja està registrat :D Si no és així, intenteu-ho de nou.",
     "ADD_SUCCESS": "Gràcies per unir-te a la llista d'espera! Et notificarem quan Upscayl Cloud estiga llest per a tu.",
     "INCORRECT_FIELDS_ALERT": "Completeu tots els camps correctament.",
@@ -297,19 +327,19 @@
     "GET_STARTED_BUTTON_TITLE": "Comença",
     "SETTINGS_NOTE": "Sempre podeu canviar estos ajustaments més tard.",
     "STEP_1": {
-      "TITLE": "Benvinguts a Upscayl 🎉",
+      "TITLE": "Benvinguts a Upscayl",
       "DESCRIPTION": "Començarem amb uns pocs passos ràpids."
     },
     "STEP_2": {
-      "TITLE": "Trieu les vostres preferències 🎨",
+      "TITLE": "Trieu les vostres preferències",
       "DESCRIPTION": "Configureu els vostres ajustaments inicials."
     },
     "STEP_3": {
-      "TITLE": "Com use Upscayl? 🚀",
+      "TITLE": "Com use Upscayl?",
       "DESCRIPTION": "Mireu este vídeo breu per a aprendre sobre les noves característiques."
     },
     "STEP_4": {
-      "TITLE": "Tot llest! 🎉",
+      "TITLE": "Tot llest!",
       "DESCRIPTION": "Esteu llestos per a començar a augmentar imatges amb Upscayl!"
     }
   }

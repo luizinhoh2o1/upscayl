@@ -109,7 +109,7 @@ const MainContent = ({
 
   const openFolderHandler = (e) => {
     const logit = useLogger();
-    logit("📂 OPEN_FOLDER: ", upscaledBatchFolderPath);
+    logit("[FOLDER] OPEN_FOLDER: ", upscaledBatchFolderPath);
     window.electron.send(
       ELECTRON_COMMANDS.OPEN_FOLDER,
       upscaledBatchFolderPath,
@@ -128,7 +128,7 @@ const MainContent = ({
       e.dataTransfer.items.length === 0 ||
       e.dataTransfer.files.length === 0
     ) {
-      logit("👎 No valid files dropped");
+      logit("[INVALID] No valid files dropped");
       toast({
         title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
         description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
@@ -138,21 +138,21 @@ const MainContent = ({
     const type = e.dataTransfer.items[0].type;
     const filePath = e.dataTransfer.files[0].path;
     const extension = e.dataTransfer.files[0].name.split(".").at(-1);
-    logit("⤵️ Dropped file: ", JSON.stringify({ type, filePath, extension }));
+    logit("[FILE] Dropped file: ", { type, filePath, extension });
     if (
       !type.includes("image") ||
       !VALID_IMAGE_FORMATS.includes(extension.toLowerCase())
     ) {
-      logit("🚫 Invalid file dropped");
+      logit("[INVALID] Invalid file dropped");
       toast({
         title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
         description: t("ERRORS.INVALID_IMAGE_ERROR.ADDITIONAL_DESCRIPTION"),
       });
     } else {
-      logit("🖼 Setting image path: ", filePath);
+      logit("[IMAGE] Setting image path: ", filePath);
       setImagePath(filePath);
       const dirname = getDirectoryFromPath(filePath);
-      logit("🗂 Setting output path: ", dirname);
+      logit("[FOLDER] Setting output path: ", dirname);
       if (!FEATURE_FLAGS.APP_STORE_BUILD) {
         if (!rememberOutputFolder) {
           setOutputPath(dirname);
@@ -181,7 +181,7 @@ const MainContent = ({
         };
 
         logit(
-          "📋 Pasted file: ",
+          "[PASTE] Pasted file: ",
           JSON.stringify({
             name: file.name,
             path: file.path,
@@ -205,7 +205,7 @@ const MainContent = ({
                 "base64",
               );
             } else {
-              logit("🚫 Invalid file pasted");
+              logit("[INVALID] Invalid file pasted");
               toast({
                 title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
                 description: t(
@@ -217,14 +217,14 @@ const MainContent = ({
           };
           reader.readAsArrayBuffer(fileObject);
         } else {
-          logit("🚫 Invalid file pasted");
+          logit("[INVALID] Invalid file pasted");
           toast({
             title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
             description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
           });
         }
       } else {
-        logit("🚫 Invalid file pasted");
+        logit("[INVALID] Invalid file pasted");
         toast({
           title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
           description: t("ERRORS.INVALID_IMAGE_ERROR.CLIPBOARD_DESCRIPTION"),
@@ -317,7 +317,7 @@ const MainContent = ({
       {/* BATCH UPSCALE DONE INFO */}
 
       {batchMode && upscaledBatchFolderPath.length > 0 && (
-        <div className="z-50 flex flex-col items-center">
+        <div className="flex flex-col items-center">
           <p className="select-none py-4 font-bold text-base-content">
             {t("APP.PROGRESS.BATCH.DONE_TITLE")}
           </p>

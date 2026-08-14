@@ -9,7 +9,9 @@ import {
   progressAtom,
   rememberOutputFolderAtom,
   userStatsAtom,
+  tileSizeAtom,
 } from "../atoms/user-settings-atom";
+import { MIN_TILE_SIZE } from "@common/tile-size";
 import useLogger from "../components/hooks/use-logger";
 import { useToast } from "@/components/ui/use-toast";
 import { ToastAction } from "@/components/ui/toast";
@@ -45,6 +47,7 @@ const Home = () => {
   const [batchFolderPath, setBatchFolderPath] = useState("");
   const [upscaledBatchFolderPath, setUpscaledBatchFolderPath] = useState("");
   const setProgress = useSetAtom(progressAtom);
+  const tileSize = useAtomValue(tileSizeAtom);
   const [doubleUpscaylCounter, setDoubleUpscaylCounter] = useState(0);
   const setModelIds = useSetAtom(customModelIdsAtom);
   const setUserStats = useSetAtom(userStatsAtom);
@@ -53,10 +56,10 @@ const Home = () => {
     resetImagePaths();
     const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FILE);
     if (path === null) return;
-    logit("🖼 Selected Image Path: ", path);
+    logit("[IMAGE] Selected Image Path: ", path);
     setImagePath(path);
     const dirname = getDirectoryFromPath(path);
-    logit("📁 Selected Image Directory: ", dirname);
+    logit("[FOLDER] Selected Image Directory: ", dirname);
     if (!FEATURE_FLAGS.APP_STORE_BUILD) {
       if (!rememberOutputFolder) {
         setOutputPath(dirname);
@@ -69,13 +72,13 @@ const Home = () => {
     resetImagePaths();
     const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FOLDER);
     if (path !== null) {
-      logit("🖼 Selected Folder Path: ", path);
+      logit("[FOLDER] Selected Folder Path: ", path);
       setBatchFolderPath(path);
       if (!rememberOutputFolder) {
         setOutputPath(path);
       }
     } else {
-      logit("🚫 Folder selection cancelled");
+      logit("[CANCELLED] Folder selection cancelled");
       setBatchFolderPath("");
       if (!rememberOutputFolder) {
         setOutputPath("");
@@ -85,9 +88,9 @@ const Home = () => {
 
   const validateImagePath = (path: string) => {
     if (path.length > 0) {
-      logit("🖼 imagePath: ", path);
+      logit("[IMAGE] imagePath: ", path);
       const extension = path.split(".").pop().toLowerCase() as ImageFormat;
-      logit("🔤 Extension: ", extension);
+      logit("[IMAGE] Extension: ", extension);
       if (!VALID_IMAGE_FORMATS.includes(extension)) {
         toast({
           title: t("ERRORS.INVALID_IMAGE_ERROR.TITLE"),
@@ -153,7 +156,10 @@ const Home = () => {
       } else if (data.includes("tile size")) {
         toast({
           title: t("ERRORS.TILE_SIZE_ERROR.TITLE"),
-          description: t("ERRORS.TILE_SIZE_ERROR.DESCRIPTION", { data }),
+          description: t("ERRORS.TILE_SIZE_ERROR.INVALID_VALUE", {
+            value: String(tileSize),
+            min: String(MIN_TILE_SIZE),
+          }),
         });
         resetImagePaths();
       } else if (data.includes("uncaughtException")) {
@@ -166,7 +172,9 @@ const Home = () => {
     };
     // LOG
     window.electron.on(ELECTRON_COMMANDS.LOG, (_, data: string) => {
-      logit(`🎒 BACKEND REPORTED: `, data);
+      // Lines from the main process already carry their own tag, so only the
+      // origin is prefixed here.
+      logit(`[BACKEND]`, data);
     });
     // SCALING AND CONVERTING
     window.electron.on(
@@ -189,6 +197,14 @@ const Home = () => {
         description: data,
       });
     });
+    // UPSCAYL CANCELLED
+    window.electron.on(
+      ELECTRON_COMMANDS.UPSCAYL_CANCELLED,
+      (_, data: string) => {
+        setProgress("");
+        logit(`[CANCELLED] UPSCAYL_CANCELLED: `, data);
+      },
+    );
     // UPSCAYL ERROR
     window.electron.on(ELECTRON_COMMANDS.UPSCAYL_ERROR, (_, data: string) => {
       toast({
@@ -209,7 +225,7 @@ const Home = () => {
           setProgress(t("APP.PROGRESS.SUCCESS_TITLE"));
         }
         handleErrors(data);
-        logit(`🚧 UPSCAYL_PROGRESS: `, data);
+        logit(`[PROGRESS] UPSCAYL_PROGRESS: `, data);
       },
     );
     // FOLDER UPSCAYL PROGRESS
@@ -223,7 +239,7 @@ const Home = () => {
           setProgress(data);
         }
         handleErrors(data);
-        logit(`🚧 FOLDER_UPSCAYL_PROGRESS: `, data);
+        logit(`[PROGRESS] FOLDER_UPSCAYL_PROGRESS: `, data);
       },
     );
     // DOUBLE UPSCAYL PROGRESS
@@ -237,7 +253,7 @@ const Home = () => {
           setProgress(data);
         }
         handleErrors(data);
-        logit(`🚧 DOUBLE_UPSCAYL_PROGRESS: `, data);
+        logit(`[PROGRESS] DOUBLE_UPSCAYL_PROGRESS: `, data);
       },
     );
     // UPSCAYL DONE
@@ -253,7 +269,7 @@ const Home = () => {
           (prev.totalUpscayls + 1),
       }));
       logit("upscaledImagePath: ", data);
-      logit(`💯 UPSCAYL_DONE: `, data);
+      logit(`[DONE] UPSCAYL_DONE: `, data);
     });
     // FOLDER UPSCAYL DONE
     window.electron.on(
@@ -261,7 +277,7 @@ const Home = () => {
       (_, data: string) => {
         setProgress("");
         setUpscaledBatchFolderPath(data);
-        logit(`💯 FOLDER_UPSCAYL_DONE: `, data);
+        logit(`[DONE] FOLDER_UPSCAYL_DONE: `, data);
         setUserStats((prev) => ({
           ...prev,
           lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
@@ -279,7 +295,7 @@ const Home = () => {
         setProgress("");
         setTimeout(() => setUpscaledImagePath(data), 500);
         setDoubleUpscaylCounter(0);
-        logit(`💯 DOUBLE_UPSCAYL_DONE: `, data);
+        logit(`[DONE] DOUBLE_UPSCAYL_DONE: `, data);
         setUserStats((prev) => ({
           ...prev,
           lastUpscaylDuration: new Date().getTime() - prev.lastUsedAt,
@@ -294,8 +310,8 @@ const Home = () => {
     window.electron.on(
       ELECTRON_COMMANDS.CUSTOM_MODEL_FILES_LIST,
       (_, data: string[]) => {
-        logit(`📜 CUSTOM_MODEL_FILES_LIST: `, data);
-        console.log("🚀 => data:", data);
+        logit(`[MODEL] CUSTOM_MODEL_FILES_LIST: `, data);
+        console.log("[MODEL] data:", data);
         setModelIds(data);
       },
     );
@@ -308,12 +324,12 @@ const Home = () => {
 
   // SYSTEM INFO
   useEffect(() => {
-    if (systemInfo) logit("💻 System Info:", JSON.stringify(systemInfo));
+    if (systemInfo) logit("[SYSTEM] System Info:", systemInfo);
   }, [systemInfo]);
 
   // HANDLERS
   const resetImagePaths = () => {
-    logit("🔄 Resetting image paths");
+    logit("[RESET] Resetting image paths");
     setDimensions({
       width: null,
       height: null,

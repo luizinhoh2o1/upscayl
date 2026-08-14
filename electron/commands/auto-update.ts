@@ -15,7 +15,7 @@ const autoUpdate = (event: UpdateDownloadedEvent) => {
 
   const dialogResponse = dialog.showMessageBoxSync(dialogOpts);
 
-  logit("✅ Update Downloaded");
+  logit("[UPDATE] Update Downloaded");
   if (dialogResponse === 0) {
     autoUpdater.quitAndInstall();
   } else if (dialogResponse === 2) {
@@ -24,7 +24,7 @@ const autoUpdate = (event: UpdateDownloadedEvent) => {
     );
     dialog.showMessageBoxSync(dialogOpts);
   } else {
-    logit("🚫 Update Installation Cancelled");
+    logit("[UPDATE] Update Installation Cancelled");
   }
 };
 

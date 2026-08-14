@@ -1,5 +1,30 @@
 import { ImageFormat } from "@electron/types/types";
 
+/** A GPU found on this machine. */
+export type GpuDevice = {
+  /** The `-g` argument, or null when Vulkan cannot use this card. */
+  id: string | null;
+  name: string;
+  /** Video memory in bytes, null when the platform does not report it. */
+  vram: number | null;
+  compatible: boolean;
+};
+
+/**
+ * Localized strings for the native "file already exists" dialog.
+ * The main process has no access to the renderer's i18n, so the
+ * already-translated strings travel with the payload.
+ * MESSAGE still carries the {filename} placeholder, filled in by the main process.
+ */
+export type FileExistsPrompt = {
+  title: string;
+  message: string;
+  detail: string;
+  replace: string;
+  keepBoth: string;
+  cancel: string;
+};
+
 export type ImageUpscaylPayload = {
   imagePath: string;
   outputPath: string;
@@ -15,6 +40,7 @@ export type ImageUpscaylPayload = {
   tileSize: number;
   ttaMode: boolean;
   copyMetadata: boolean;
+  fileExistsPrompt: FileExistsPrompt;
 };
 
 export type DoubleUpscaylPayload = {

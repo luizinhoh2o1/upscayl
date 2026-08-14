@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Apresentamos o Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Siga-nos no GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Siga-nos no GitHub",
     "DESCRIPTION": "Aprimorador de imagens com IA "
   },
   "FOOTER": {
     "NEWS_TITLE": "Notícias UPSCAYL",
-    "COPYRIGHT": "Direitos de autor ©",
+    "COPYRIGHT": "Direitos de autor",
     "TITLE": "Pela ",
     "LINK_TITLE": "Equipa Upscayl"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Se gosta do que fazemos :)",
-      "BUTTON_TITLE": "💎 DONATIVO"
+      "BUTTON_TITLE": "DONATIVO"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatível",
+      "COMPATIBLE": "compatível",
+      "INCOMPATIBLE_REASON": "Estas GPUs não expõem um controlador Vulkan utilizável, pelo que o Upscayl não consegue funcionar nelas.",
+      "AUTO": "Automático",
+      "DETECTING": "A detetar GPUs…",
+      "NONE_FOUND": "Não foi encontrada nenhuma GPU compatível com Vulkan. O Upscayl usará o CPU, que é muito mais lento.",
+      "UNAVAILABLE": "GPU {id} (indisponível nesta máquina)",
       "TITLE": "GPU ID",
       "DESCRIPTION": "Por favor, leia a documentação do Upscayl para mais informações.",
       "ADDITIONAL_DESCRIPTION": "Ative o modo de desempenho no Windows para obter melhores resultados."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "Isto pode causar problemas de desempenho em alguns dispositivos!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIADO ✅",
-      "BUTTON_TITLE": "COPIAR HISTORIAIS 📋",
+      "OPEN_BUTTON_TITLE": "ABRIR REGISTOS",
+      "WINDOW_TITLE": "Registos do Upscayl",
+      "FOLLOW": "Deslocamento automático",
+      "CLEAR": "Limpar",
+      "ON_COPY": "COPIADO",
+      "BUTTON_TITLE": "COPIAR HISTORIAIS",
       "NO_LOGS": "Sem historiais para exibir"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "Se estiver ativado, o Upscayl processará a imagem novamente em vez de a carregar diretamente."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Repor o Upscayl?",
+      "CONFIRM_DESCRIPTION": "Todas as suas definições serão perdidas: modelo, escala, pasta de destino, formato de imagem, GPU, tamanho de bloco e idioma. As imagens já ampliadas não são eliminadas. Não é possível anular.",
+      "CONFIRM": "Repor",
+      "CANCEL": "Cancelar",
       "BUTTON_TITLE": "REPOR UPSCAYL",
       "ALERT": "Upscayl foi restaurado. Por favor, reinicie a aplicação."
     },
@@ -90,6 +105,10 @@
       "TITLE": "IDIOMA UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 ou vazio = automático · mínimo 32",
+      "HELP_ARIA": "O que é o tamanho de bloco?",
+      "HELP_TITLE": "Tamanho de bloco",
+      "HELP_BODY": "O Upscayl divide a imagem em blocos quadrados e processa um de cada vez, pelo que apenas um bloco tem de caber na memória de vídeo.\n\nValores aceites:\n• 0 ou vazio — automático, escolhido consoante a memória de vídeo livre.\n• 32 ou superior — tamanho de bloco fixo.\n\nValores de 1 a 31 são recusados pelo motor de ampliação.\n\nA utilização de memória cresce com o quadrado do tamanho do bloco: duplicá-lo exige cerca de quatro vezes mais memória de vídeo. Blocos maiores são mais rápidos e deixam menos emendas; blocos menores usam menos memória. A resolução da imagem não afeta a utilização de memória de vídeo.",
       "TITLE": "TAMANHO DE BLOCO PERSONALIZADO",
       "DESCRIPTION": "Utilize um tamanho de bloco personalizado para segmentar a imagem. Isto pode ajudar a processar as imagens mais rapidamente, ao reduzir o número de blocos gerados."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "Encontrou problemas?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTER AJUDA",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL AO PROGRAMADOR"
+      "DOCS_BUTTON_TITLE": "OBTER AJUDA",
+      "EMAIL_BUTTON_TITLE": "EMAIL AO PROGRAMADOR"
     },
     "TTA_MODE": {
       "TITLE": "Modo ATT",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "Upscayl de ",
       "TO_TITLE": " para ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, primeiro selecione uma pasta de saída",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "A aprimorar ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "A aprimorar"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Estatísticas",
       "RESET_BUTTON_TITLE": "Repor imagem",
       "LENS_VIEW_TITLE": "Vista com lente",
       "SLIDER_VIEW_TITLE": "Vista com corrediça",
@@ -204,7 +224,8 @@
       "SELECT_IMAGE": "Selecionar imagem",
       "SELECT_FOLDER_DESCRIPTION": "Certifique-se de que a pasta não contém nada, exceto imagens PNG, JPG, JPEG ou WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "selecione ou arraste e solte uma imagem PNG, JPG, JPEG ou WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Prima Ctrl+V ou ⌘+V para colar a imagem a partir da área de transferência"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Prima {shortcut} para colar a imagem a partir da área de transferência"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "A processar a imagem...",
@@ -223,6 +244,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Fechar"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "A imagem já existe",
+      "MESSAGE": "\"{filename}\" já existe na pasta de destino.",
+      "DETAIL": "Substitua o ficheiro, mantenha ambos (é criada uma cópia numerada) ou cancele o processamento.",
+      "REPLACE": "Substituir",
+      "KEEP_BOTH": "Manter ambos",
+      "CANCEL": "Cancelar"
     }
   },
   "ERRORS": {
@@ -239,6 +268,7 @@
       "DESCRIPTION": "Certifique-se de que o caminho está correto e de que tem permissões de leitura/escrita adequadas \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" não é um tamanho de bloco válido. Utilize 0 (ou deixe o campo vazio) para automático, ou um número inteiro de pelo menos {min}.",
       "TITLE": "Erro",
       "DESCRIPTION": "O tamanho do bloco está errado. Altere o tamanho do bloco nas definições ou defina para 0 ({data})"
     },
@@ -282,7 +312,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Brevemente!",
     "CATCHY_PHRASE_1": "Acabaram-se os erros, os problemas de hardware, o sacrifício da qualidade ou os longos tempos de carregamento!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl em qualquer lugar, a qualquer hora, em qualquer dispositivo\n☁️ Não é necessária placa gráfica ou hardware\n👩 Melhoria facial\n🦋 Mais de 10 modelos à escolha\n🏎 5x mais rápido que o Upscayl de computador\n🎞 Upscaling de vídeo\n💰 Uso comercial\n 😴 Upscayl enquanto dorme",
+    "CATCHY_PHRASE_2": "• Upscayl em qualquer lugar, a qualquer hora, em qualquer dispositivo\n• Não é necessária placa gráfica ou hardware\n• Melhoria facial\n• Mais de 10 modelos à escolha\n• 5x mais rápido que o Upscayl de computador\n• Upscaling de vídeo\n• Uso comercial\n• Upscayl enquanto dorme",
     "ALREADY_REGISTERED_ALERT": "Obrigado {nome}! Parece que o seu email já foi registado :D Se não for o caso, tente novamente.",
     "ADD_SUCCESS": "Obrigado por entrar na lista de espera! Iremos notificá-lo quando o Upscayl Cloud estiver pronto para si.",
     "INCORRECT_FIELDS_ALERT": "Por favor preencha todos os campos corretamente.",
@@ -295,19 +325,19 @@
     "GET_STARTED_BUTTON_TITLE": "Começar",
     "SETTINGS_NOTE": "Pode sempre alterar estas configurações mais tarde.",
     "STEP_1": {
-      "TITLE": "Bem-vindo ao Upscayl 🎉",
+      "TITLE": "Bem-vindo ao Upscayl",
       "DESCRIPTION": "Vamos iniciá-lo com alguns passos rápidos."
     },
     "STEP_2": {
-      "TITLE": "Escolha as suas preferências 🎨",
+      "TITLE": "Escolha as suas preferências",
       "DESCRIPTION": "Defina as suas configurações iniciais."
     },
     "STEP_3": {
-      "TITLE": "Como usar o Upscayl? 🚀",
+      "TITLE": "Como usar o Upscayl?",
       "DESCRIPTION": "Veja este pequeno vídeo para saber mais sobre as novas funcionalidades."
     },
     "STEP_4": {
-      "TITLE": "Está tudo pronto! 🎉",
+      "TITLE": "Está tudo pronto!",
       "DESCRIPTION": "Está pronto para começar a aumentar a escala de imagens com o Upscayl!"
     }
   }

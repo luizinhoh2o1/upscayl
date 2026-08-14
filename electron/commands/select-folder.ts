@@ -11,13 +11,13 @@ const selectFolder = async (event, message) => {
   let closeAccess;
   const folderBookmarks = await settings.get("folder-bookmarks");
   if (FEATURE_FLAGS.APP_STORE_BUILD && folderBookmarks) {
-    logit("🚨 Folder Bookmarks: ", folderBookmarks);
+    logit("[BOOKMARK] Folder Bookmarks: ", folderBookmarks);
     try {
       closeAccess = app.startAccessingSecurityScopedResource(
         folderBookmarks as string,
       );
     } catch (error) {
-      logit("📁 Folder Bookmarks Error: ", error);
+      logit("[ERROR] Folder Bookmarks Error: ", error);
     }
   }
 
@@ -32,16 +32,16 @@ const selectFolder = async (event, message) => {
   });
 
   if (FEATURE_FLAGS.APP_STORE_BUILD && bookmarks && bookmarks.length > 0) {
-    console.log("🚨 Setting folder Bookmark: ", bookmarks);
+    console.log("[BOOKMARK] Setting folder Bookmark: ", bookmarks);
     await settings.set("folder-bookmarks", bookmarks[0]);
   }
 
   if (canceled) {
-    logit("🚫 Select Folder Operation Cancelled");
+    logit("[CANCELLED] Select Folder Operation Cancelled");
     return null;
   } else {
     setSavedBatchUpscaylFolderPath(folderPaths[0]);
-    logit("📁 Selected Folder Path: ", savedBatchUpscaylFolderPath);
+    logit("[FOLDER] Selected Folder Path: ", savedBatchUpscaylFolderPath);
     return folderPaths[0];
   }
 };

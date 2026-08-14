@@ -1,41 +1,48 @@
 {
   "TITLE": "Upscayl",
-  "INTRO": "Apresentando o Upscayl Cloud!",
+  "INTRO": "Apresentamos o Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Siga-nos no GitHub 😁",
-    "DESCRIPTION": "Redimensionador de Imagens com AI"
+    "GITHUB_BUTTON_TITLE": "Dê uma estrela no GitHub",
+    "DESCRIPTION": "Ampliador de Imagens com IA"
   },
   "FOOTER": {
-    "NEWS_TITLE": "Notícias UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
-    "TITLE": "Pela ",
-    "LINK_TITLE": "Equipe Upscayl"
+    "NEWS_TITLE": "NOVIDADES DO UPSCAYL",
+    "COPYRIGHT": "Copyright",
+    "TITLE": "Por ",
+    "LINK_TITLE": "A Equipe Upscayl"
   },
   "SETTINGS": {
     "TITLE": "Configurações",
-    "CHANGE_LANGUAGE": { "TITLE": "Alterar Idioma" },
+    "CHANGE_LANGUAGE": { "TITLE": "Alterar idioma" },
     "IMAGE_COMPRESSION": {
-      "TITLE": "Compressão de Imagem",
-      "DESCRIPTION": "A compressão PNG não tem perdas, portanto pode não reduzir o tamanho do arquivo significantemente e valores elevados de compressão podem afetar o desempenho. Compressões JPG and WebP têm perdas."
+      "TITLE": "Compressão de imagem",
+      "DESCRIPTION": "A compressão PNG é sem perdas, então pode não reduzir muito o tamanho do arquivo, e valores altos de compressão podem afetar o desempenho. As compressões JPG e WebP são com perdas."
     },
     "CUSTOM_MODELS": {
-      "TITLE": "ADICIONAR MODELOS CUSTOMIZADOS",
-      "BUTTON_FOLDER": "Selecionar Pasta",
-      "DESCRIPTION": "Você pode adicionar seus modelos facilmente. Para mais detalhes:",
-      "LINK_TITLE": "Repositório de Modelos Customizados"
+      "TITLE": "ADICIONAR MODELOS PERSONALIZADOS",
+      "BUTTON_FOLDER": "Selecionar pasta",
+      "DESCRIPTION": "Você pode adicionar seus próprios modelos facilmente. Para mais detalhes:",
+      "LINK_TITLE": "Repositório de modelos personalizados"
     },
     "CUSTOM_INPUT_RESOLUTION": {
-      "TITLE": "LARGURA PERSONALIZADA DE SAÍDA",
-      "RESTART": "EXIGE REINÍCIO",
-      "DESCRIPTION": "Use uma largura personalizada para as imagens de saída. A altura será ajustada automaticamente. Quando ativado sobrescreve as opções de redimensionamento."
+      "TITLE": "LARGURA DE SAÍDA PERSONALIZADA",
+      "RESTART": "EXIGE REINICIAR",
+      "DESCRIPTION": "Use uma largura personalizada para as imagens de saída. A altura será ajustada automaticamente. Ativar isso sobrepõe a configuração de escala."
     },
     "DONATE": {
-      "DESCRIPTION": "Se você curte o que fazemos :)",
-      "BUTTON_TITLE": "💎 DOAÇÕES"
+      "DESCRIPTION": "Se você gosta do que fazemos :)",
+      "BUTTON_TITLE": "DOAR"
     },
     "GPU_ID_INPUT": {
-      "TITLE": "GPU ID",
-      "DESCRIPTION": "Por favor, leia a documentação do Upscayl para mais informações.",
+      "INCOMPATIBLE": "incompatível",
+      "COMPATIBLE": "compatível",
+      "INCOMPATIBLE_REASON": "Essas GPUs não expõem um driver Vulkan utilizável, então o Upscayl não consegue rodar nelas.",
+      "AUTO": "Automático",
+      "DETECTING": "Detectando GPUs…",
+      "NONE_FOUND": "Nenhuma GPU compatível com Vulkan foi encontrada. O Upscayl usará a CPU, que é muito mais lenta.",
+      "UNAVAILABLE": "GPU {id} (indisponível nesta máquina)",
+      "TITLE": "ID da GPU",
+      "DESCRIPTION": "Leia a documentação do Upscayl para mais informações.",
       "ADDITIONAL_DESCRIPTION": "Ative o modo de desempenho no Windows para obter melhores resultados."
     },
     "IMAGE_FORMAT": {
@@ -46,268 +53,291 @@
     },
     "COPY_METADATA": {
       "TITLE": "COPIAR METADADOS DA IMAGEM",
-      "DESCRIPTION": "Manter os metadados originais da imagem (EXIF) na imagem aprimorada.",
-      "SUGGEST_JPG_TITLE": "Alteração de Formato Recomendada",
-      "SUGGEST_JPG_DESCRIPTION": "Para melhor compatibilidade de metadados entre diferentes sistemas, recomendamos usar o formato JPG. Deseja alterar?",
+      "DESCRIPTION": "Manter os metadados originais da imagem (EXIF) na imagem ampliada.",
+      "SUGGEST_JPG_TITLE": "Mudança de formato recomendada",
+      "SUGGEST_JPG_DESCRIPTION": "Para melhor compatibilidade de metadados entre sistemas diferentes, recomendamos usar o formato JPG. Deseja alterar?",
       "CHANGE_TO_JPG": "Mudar para JPG",
       "KEEP_CURRENT_FORMAT": "Manter {format}"
     },
     "IMAGE_SCALE": {
-      "TITLE": "Redimensionar Imagem",
-      "DESCRIPTION": "Tudo acima de 4X (exceto 16X Duplo Upscayl) apenas redimensiona a imagem e não usa aprimoramento de AI.",
+      "TITLE": "Escala da imagem",
+      "DESCRIPTION": "Qualquer valor acima de 4X (exceto o Upscayl Duplo de 16X) apenas redimensiona a imagem e não usa ampliação por IA.",
       "WARNING": "Qualquer valor acima de 5X pode causar problemas de desempenho em alguns dispositivos!",
-      "ADDITIONAL_WARNING": "Pode causar problemas de desempenho em alguns dispositivos!"
+      "ADDITIONAL_WARNING": "Isso pode causar problemas de desempenho em alguns dispositivos!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIADO ✅",
-      "BUTTON_TITLE": "COPIAR LOGS 📋",
-      "NO_LOGS": "Não há logs para exibir"
+      "OPEN_BUTTON_TITLE": "ABRIR LOGS",
+      "WINDOW_TITLE": "Logs do Upscayl",
+      "FOLLOW": "Rolagem automática",
+      "CLEAR": "Limpar",
+      "ON_COPY": "COPIADO",
+      "BUTTON_TITLE": "COPIAR LOGS",
+      "NO_LOGS": "Nenhum log para exibir"
     },
     "OVERWRITE_TOGGLE": {
-      "TITLE": "SOBRESCREVER IMAGEM ANTERIOR",
-      "DESCRIPTION": "Se ativado o Upscayl processará a imagem novamente ao invés de carregá-la diretamente."
+      "TITLE": "SOBRESCREVER AMPLIAÇÃO ANTERIOR",
+      "DESCRIPTION": "Se ativado, o Upscayl processará a imagem novamente em vez de carregá-la diretamente."
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "RESETAR UPSCAYL",
-      "ALERT": "Upscayl resetado! Por favor, reinicie o app."
+      "CONFIRM_TITLE": "Redefinir o Upscayl?",
+      "CONFIRM_DESCRIPTION": "Todas as suas configurações serão perdidas: modelo, escala, pasta de saída, formato de imagem, GPU, tamanho de bloco e idioma. As imagens já ampliadas não são apagadas. Não é possível desfazer.",
+      "CONFIRM": "Redefinir",
+      "CANCEL": "Cancelar",
+      "BUTTON_TITLE": "REDEFINIR UPSCAYL",
+      "ALERT": "O Upscayl foi redefinido. Reinicie o aplicativo."
     },
     "SAVE_OUTPUT_FOLDER": {
       "TITLE": "MEMORIZAR PASTA DE SAÍDA",
-      "DESCRIPTION": "Se ativado a pasta de saída será lembrada entre sessões."
+      "DESCRIPTION": "Se ativado, a pasta de saída será lembrada entre as sessões."
     },
     "AUTO_UPDATE": {
-      "TITLE": "ATUALIZAR AUTOMATICAMENTE",
-      "DESCRIPTION": "Se ativado a aplicação verificará e o notificará sobre novas atualizações."
+      "TITLE": "ATUALIZAR O UPSCAYL AUTOMATICAMENTE",
+      "DESCRIPTION": "Se ativado, o aplicativo verificará se há novas atualizações e notificará você."
     },
     "ENABLE_CONTRIBUTION": {
-      "TITLE": "AJUDE A APRIMORAR O UPSCAYL",
-      "DESCRIPTION": "Se ativado o Upscayl coletará dados de uso anônimos para aprimorar a interface e as funcionalidades da aplicação."
+      "TITLE": "AJUDE A MELHORAR O UPSCAYL",
+      "DESCRIPTION": "Se ativado, o Upscayl coletará dados de uso anônimos para melhorar a interface e os recursos do aplicativo."
     },
     "THEME": {
-      "TITLE": "TEMA UPSCAYL"
+      "TITLE": "TEMA DO UPSCAYL"
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA UPSCAYL"
+      "TITLE": "IDIOMA DO UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
-      "TITLE": "TAMANHO PERSONALIZADO DE BLOCO",
-      "DESCRIPTION": "Use um tamanho de bloco personalizado para segmentar a imagem. Isto pode aumentar a velocidade de processamento de imagens reduzindo a quantidade de blocos gerada."
+      "LIMITS": "0 ou vazio = automático · mínimo 32",
+      "HELP_ARIA": "O que é tamanho de bloco?",
+      "HELP_TITLE": "Tamanho de bloco",
+      "HELP_BODY": "O Upscayl divide a imagem em blocos quadrados e processa um de cada vez, então apenas um bloco precisa caber na memória de vídeo.\n\nValores aceitos:\n• 0 ou vazio — automático, escolhido conforme a memória de vídeo livre.\n• 32 ou mais — tamanho de bloco fixo.\n\nValores de 1 a 31 são recusados pelo motor de ampliação.\n\nO uso de memória cresce com o quadrado do tamanho do bloco: dobrar o valor exige cerca de quatro vezes mais memória de vídeo. Blocos maiores são mais rápidos e deixam menos emendas; blocos menores usam menos memória. A resolução da imagem não afeta o uso de memória de vídeo.",
+      "TITLE": "TAMANHO DE BLOCO PERSONALIZADO",
+      "DESCRIPTION": "Use um tamanho de bloco personalizado para segmentar a imagem. Isso pode acelerar o processamento ao reduzir a quantidade de blocos gerados."
     },
     "TURN_OFF_NOTIFICATIONS": {
-      "TITLE": "DESLIGAR NOTIFICAÇÕES",
-      "DESCRIPTION": "Se ativado o Upscayl não enviará notificações de sistema em caso de sucesso ou falha."
+      "TITLE": "DESATIVAR NOTIFICAÇÕES",
+      "DESCRIPTION": "Se ativado, o Upscayl não enviará nenhuma notificação do sistema em caso de sucesso ou falha."
     },
     "SUPPORT": {
-      "TITLE": "Encontrou problemas?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTER AJUDA",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL AO DESENVOLVEDOR"
+      "TITLE": "Está com problemas?",
+      "DOCS_BUTTON_TITLE": "OBTER AJUDA",
+      "EMAIL_BUTTON_TITLE": "ENVIAR E-MAIL AO DESENVOLVEDOR"
     },
     "TTA_MODE": {
-      "TITLE": "Modo ATT",
-      "DESCRIPTION": "Ative o Aumento de Tempo de Teste para melhores resultados, tal como a remoção de artefatos, PORÉM ao custo de 8x mais tempo de processamento!"
+      "TITLE": "Modo TTA",
+      "DESCRIPTION": "Ative o Test Time Augmentation para obter melhores resultados, como a remoção de artefatos, MAS isso aumentará o tempo de processamento em 8x!"
     },
     "SYSTEM_INFO": {
-      "TITLE": "Informações do Sistema"
+      "TITLE": "Informações do sistema"
     }
   },
   "APP": {
     "TITLE": "Upscayl",
     "BATCH_MODE": {
       "TITLE": "Upscayl em lote",
-      "DESCRIPTION": "Permite que você faça Upscayl de todos os arquivos numa pasta de uma só vez"
+      "DESCRIPTION": "Isso permite ampliar todos os arquivos de uma pasta de uma só vez"
     },
     "FILE_SELECTION": {
       "TITLE": "Passo 1",
-      "BATCH_MODE_TYPE": "Escolha uma Pasta",
-      "SINGLE_MODE_TYPE": "Escolha uma Imagem"
+      "BATCH_MODE_TYPE": "Selecionar pasta",
+      "SINGLE_MODE_TYPE": "Selecionar imagem"
     },
     "MODEL_SELECTION": {
       "TITLE": "Passo 2",
-      "DESCRIPTION": "Escolha um Modelo de AI",
-      "IMPORTED_CUSTOM_MODELS": "Modelos Customizados Importados",
+      "DESCRIPTION": "Selecione o modelo de IA",
+      "IMPORTED_CUSTOM_MODELS": "Modelos personalizados importados",
       "BEFORE": "Antes",
       "AFTER": "Depois",
       "ZOOM": "Zoom",
       "MODELS": {
         "upscayl-standard-4x": {
           "NAME": "Upscayl Padrão",
-          "DESCRIPTION": "Adequado a maioria das imagens."
+          "DESCRIPTION": "Adequado para a maioria das imagens."
         },
         "upscayl-lite-4x": {
           "NAME": "Upscayl Lite",
-          "DESCRIPTION": "Adequado a maioria das imagens. Alta velocidade de aprimoramento com mínima perda de qualidade."
+          "DESCRIPTION": "Adequado para a maioria das imagens. Ampliação de alta velocidade com perda mínima de qualidade."
         },
         "remacri-4x": {
-          "NAME": "Remacri (Não-comercial)",
-          "DESCRIPTION": "Para imagens naturais. Nitidez e detalhes adicionais. Uso comercial proibido."
+          "NAME": "Remacri (não comercial)",
+          "DESCRIPTION": "Para imagens naturais. Mais nitidez e detalhe. Sem uso comercial."
         },
         "ultramix-balanced-4x": {
-          "NAME": "Ultramix (Não-comercial)",
-          "DESCRIPTION": "Para imagens naturais com equilíbrio entre detalhe e nitidez."
+          "NAME": "Ultramix (não comercial)",
+          "DESCRIPTION": "Para imagens naturais, com equilíbrio entre nitidez e detalhe."
         },
         "ultrasharp-4x": {
-          "NAME": "Ultrasharp (Não-comercial)",
-          "DESCRIPTION": "Para imagens naturais com ênfase em nitidez."
+          "NAME": "Ultrasharp (não comercial)",
+          "DESCRIPTION": "Para imagens naturais, com foco em nitidez."
         },
         "digital-art-4x": {
           "NAME": "Arte Digital",
-          "DESCRIPTION": "Para ilustrações e arte digital."
+          "DESCRIPTION": "Para arte digital e ilustrações."
         },
         "high-fidelity-4x": {
           "NAME": "Alta Fidelidade",
-          "DESCRIPTION": "Para todos os tipos de imagens com ênfase em detalhes realísticos e texturas suaves."
+          "DESCRIPTION": "Para todo tipo de imagem, com foco em detalhes realistas e texturas suaves."
         }
       }
     },
     "DOUBLE_UPSCAYL": {
       "TITLE": "Upscayl Duplo",
-      "DESCRIPTION": "Ative esta opção para executar o upscayl duas vezes numa mesma imagem. Atenção: isto pode causar aumento significativo no tempo de processamento e talvez problemas de desempenho para escalas superiores a 4x."
+      "DESCRIPTION": "Ative esta opção para rodar o Upscayl duas vezes na mesma imagem. Isso pode aumentar bastante o tempo de processamento e possivelmente causar problemas de desempenho em escalas maiores que 4X."
     },
     "OUTPUT_PATH_SELECTION": {
       "TITLE": "Passo 3",
-      "MAC_APP_STORE_ALERT": "Devido às restrições de segurança da App Store do MacOS, o Upscayl exige que você escolha uma pasta de saída sempre que o iniciar.\n\nPara evitar isso, você pode salvar a pasta de saída definitivamente na aba 'Configurações' do Upscayl.",
-      "NOT_SELECTED": "Não Selecionado",
-      "DEFAULT_IMG_PATH": "Caminho da Imagem como Padrão",
-      "DEFAULT_FOLDER_PATH": "Caminho da Pasta como Padrão",
-      "BUTTON_TITLE": "Definir Pasta de Saída"
+      "MAC_APP_STORE_ALERT": "Devido às restrições de segurança da App Store do macOS, o Upscayl exige que você selecione uma pasta de saída toda vez que o inicia.\n\nPara evitar isso, você pode salvar uma pasta de saída padrão permanentemente na aba 'Configurações' do Upscayl.",
+      "NOT_SELECTED": "Não selecionada",
+      "DEFAULT_IMG_PATH": "Usa o caminho da imagem por padrão",
+      "DEFAULT_FOLDER_PATH": "Usa o caminho da pasta por padrão",
+      "BUTTON_TITLE": "Definir pasta de saída"
     },
     "SCALE_SELECTION": {
       "TITLE": "Passo 4",
-      "FROM_TITLE": "Upscayl de ",
+      "FROM_TITLE": "Ampliar de ",
       "TO_TITLE": " para ",
-      "NO_OUTPUT_FOLDER_ALERT": "Favor selecionar uma pasta de saída primeiro",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscaylizando ⏳"
+      "NO_OUTPUT_FOLDER_ALERT": "Selecione uma pasta de saída primeiro",
+      "START_BUTTON_TITLE": "Iniciar Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Ampliando..."
     },
     "MORE_OPTIONS_DRAWER": {
-      "RESET_BUTTON_TITLE": "Resetar Imagem",
-      "LENS_VIEW_TITLE": "Visualização de Lente",
-      "SLIDER_VIEW_TITLE": "Visualização de Slide",
-      "ZOOM_AMOUNT_TITLE": "Níve de Zoom",
-      "TOTAL_UPSCAYLS": "Upscayls Totais",
-      "TOTAL_BATCH_UPSCAYLS": "Upscayls em Lote Totais",
-      "TOTAL_IMAGE_UPSCAYLS": "Upscayls de Imagem Totais",
-      "TOTAL_DOUBLE_UPSCAYLS": "Upscayls Duplos Totais",
-      "AVERAGE_UPSCAYL_TIME": "Tempo Médio por Upscayl",
-      "LAST_UPSCAYL_DURATION": "Duração do Último Upscayl",
-      "LAST_USED_AT": "Usado por último em"
+      "STATS_TITLE": "Estatísticas",
+      "RESET_BUTTON_TITLE": "Redefinir imagem",
+      "LENS_VIEW_TITLE": "Visualização em lupa",
+      "SLIDER_VIEW_TITLE": "Visualização com controle deslizante",
+      "ZOOM_AMOUNT_TITLE": "Nível de zoom",
+      "TOTAL_UPSCAYLS": "Total de ampliações",
+      "TOTAL_BATCH_UPSCAYLS": "Total de ampliações em lote",
+      "TOTAL_IMAGE_UPSCAYLS": "Total de ampliações de imagem",
+      "TOTAL_DOUBLE_UPSCAYLS": "Total de ampliações duplas",
+      "AVERAGE_UPSCAYL_TIME": "Tempo médio de ampliação",
+      "LAST_UPSCAYL_DURATION": "Duração da última ampliação",
+      "LAST_USED_AT": "Último uso em"
     },
     "PROGRESS_BAR": {
-      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Upscayl em Lote em andamento:",
-      "IN_PROGRESS_TITLE": "Lançando o feitiço do Upscayl...",
+      "BATCH_UPSCAYL_IN_PROGRESS_TITLE": "Upscayl em lote em andamento:",
+      "IN_PROGRESS_TITLE": "Fazendo a mágica do Upscayl...",
       "STOP_BUTTON_TITLE": "PARAR"
     },
-    "RESET_BUTTON_TITLE": "Resetar",
+    "RESET_BUTTON_TITLE": "Redefinir",
     "RIGHT_PANE_INFO": {
-      "SELECT_FOLDER": "Selecione uma Pasta",
-      "SELECT_IMAGE": "Selecione uma Imagem",
-      "SELECT_FOLDER_DESCRIPTION": "Garanta que a pasta não contenha nada além de imagens PNG, JPG, JPEG & WEBP.",
+      "SELECT_FOLDER": "Selecione uma pasta",
+      "SELECT_IMAGE": "Selecione uma imagem",
+      "SELECT_FOLDER_DESCRIPTION": "Certifique-se de que a pasta não contenha nada além de imagens PNG, JPG, JPEG e WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Selecione ou arraste e solte uma imagem PNG, JPG, JPEG ou WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Tecle Ctrl+V ou ⌘+V para colar uma imagem da Área de Transferência"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Pressione {shortcut} para colar uma imagem da área de transferência"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Processando a imagem...",
-      "SCALING_CONVERTING_TITLE": "Redimencionando e convertendo a imagem...",
-      "WAIT_TITLE": "Se segure...",
-      "SUCCESS_TITLE": "Upscayl Concluído!",
+      "SCALING_CONVERTING_TITLE": "Redimensionando e convertendo a imagem...",
+      "WAIT_TITLE": "Aguarde...",
+      "SUCCESS_TITLE": "Upscayl concluído!",
       "BATCH": {
         "SELECTED_FOLDER_TITLE": "Pasta selecionada:",
         "DONE_TITLE": "Tudo pronto!",
-        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir Pasta Upscaylizada"
+        "OPEN_UPSCAYLED_FOLDER_TITLE": "Abrir pasta das imagens ampliadas"
       }
     },
     "SLIDER": {
       "ORIGINAL_TITLE": "Original",
-      "UPSCAYLED_TITLE": "Upscaylizado"
+      "UPSCAYLED_TITLE": "Ampliada"
     },
     "DIALOG_BOX": {
       "CLOSE": "Fechar"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "A imagem já existe",
+      "MESSAGE": "\"{filename}\" já existe na pasta de saída.",
+      "DETAIL": "Substitua o arquivo, mantenha ambos (uma cópia numerada será criada) ou cancele a ampliação.",
+      "REPLACE": "Substituir",
+      "KEEP_BOTH": "Manter ambos",
+      "CANCEL": "Cancelar"
     }
   },
   "ERRORS": {
     "GPU_ERROR": {
       "TITLE": "Erro de GPU",
-      "DESCRIPTION": "Esbarramos num problema com a GPU. Favor ler os docs para resolução de problemas! ({data})"
+      "DESCRIPTION": "Ocorreu um problema com a GPU. Leia a documentação para resolver problemas! ({data})"
     },
     "COPY_ERROR": {
-      "TITLE": "Erro Copiando",
+      "TITLE": "Erro ao copiar",
       "DESCRIPTION": ""
     },
     "READ_WRITE_ERROR": {
-      "TITLE": "Erro de Leitura/Gravação",
-      "DESCRIPTION": "Garanta que o caminho está correto e que você tenha direitos de leitura/gravação \n({data})"
+      "TITLE": "Erro de leitura/gravação",
+      "DESCRIPTION": "Certifique-se de que o caminho está correto e de que você tem permissões de leitura/gravação \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" não é um tamanho de bloco válido. Use 0 (ou deixe o campo vazio) para automático, ou um número inteiro de no mínimo {min}.",
       "TITLE": "Erro",
-      "DESCRIPTION": "O tamnho do bloco está errado. Altere o tamanho do mesmo nas configurações ou use 0 ({data})"
+      "DESCRIPTION": "O tamanho de bloco está incorreto. Altere o tamanho de bloco nas configurações ou defina como 0 ({data})"
     },
     "EXCEPTION_ERROR": {
-      "TITLE": "Erro não Esperado",
-      "DESCRIPTION": "O Upscayl encontrou um erro. Provavelmente o executável do upscayl falhou ao rodar os comandos corretamente. Consulte os logs para ver se há mais informações. Você pode abrir um Chamado (Issue) no repositório do Upscayl no GitHub para mais ajuda."
+      "TITLE": "Erro de exceção",
+      "DESCRIPTION": "O Upscayl encontrou um erro. Possivelmente o executável do Upscayl falhou ao rodar os comandos corretamente. Consulte os logs para ver se há mais informações. Você pode abrir uma issue no repositório do Upscayl no GitHub para obter mais ajuda."
     },
     "GENERIC_ERROR": {
       "TITLE": "Erro"
     },
     "NO_OUTPUT_FOLDER_ERROR": {
-      "TITLE": "Definir Pasta de Saída",
-      "DESCRIPTION": "Favor escolher uma pasta de saída primeiro"
+      "TITLE": "Definir pasta de saída",
+      "DESCRIPTION": "Selecione uma pasta de saída primeiro"
     },
     "INVALID_IMAGE_ERROR": {
-      "TITLE": "Imagem Inválida",
-      "DESCRIPTION": "Favor escolher/colar uma imagem com uma extensão válida tal qual PNG, JPG, JPEG, JFIF ou WEBP.",
-      "ADDITIONAL_DESCRIPTION": "Favor arrastar e soltar uma imagem",
-      "CLIPBOARD_DESCRIPTION": "Nenhum Arquivo de Imagem encontrado na Área de Transferência para ser colado!"
+      "TITLE": "Imagem inválida",
+      "DESCRIPTION": "Selecione ou cole uma imagem com uma extensão válida, como PNG, JPG, JPEG, JFIF ou WEBP.",
+      "ADDITIONAL_DESCRIPTION": "Arraste e solte uma imagem",
+      "CLIPBOARD_DESCRIPTION": "Nenhum arquivo de imagem encontrado na área de transferência para colar!"
     },
     "NO_IMAGE_ERROR": {
       "TITLE": "Nenhuma imagem selecionada",
-      "DESCRIPTION": "Favor selecionar uma imagem para o upscale"
+      "DESCRIPTION": "Selecione uma imagem para ampliar"
     },
     "METADATA_ERROR": {
-      "TITLE": "Erro ao Copiar Metadados",
+      "TITLE": "Erro ao copiar metadados",
       "DESCRIPTION": "Não foi possível copiar os metadados da imagem original para a imagem gerada. ({data})"
     },
-    "OPEN_DOCS_TITLE": "Abrir Docs",
-    "OPEN_DOCS_BUTTON_TITLE": "Resolução de Problemas"
+    "OPEN_DOCS_TITLE": "Abrir documentação",
+    "OPEN_DOCS_BUTTON_TITLE": "Resolver problemas"
   },
   "WARNING": {
     "GENERIC_WARNING": {
       "TITLE": "Aviso"
     },
     "METADATA_FORMAT": {
-      "TITLE": "Aviso de Metadados",
-      "DESCRIPTION": "Em alguns sistemas, os metadados podem não ser visíveis em formatos diferentes de JPG. Use ferramentas específicas para visualizar metadados se necessário."
+      "TITLE": "Aviso de metadados",
+      "DESCRIPTION": "Em alguns sistemas, os metadados podem não ser visíveis em formatos diferentes de JPG. Use ferramentas específicas para visualizar os metadados, se necessário."
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Em breve!",
-    "CATCHY_PHRASE_1": "Chega de erros, problemas de hardware, sacrifício de qualidade, ou tempos de espera longos!",
-    "CATCHY_PHRASE_2": "🌐 Use o Upscayl de qualquer lugar, a qualquer hora, em qualquer dispositivo\n☁️ Não precisa de Placa de Vídeo ou hardware\n👩 Melhoria de rostos\n🦋 Mais de 10 modelos disponíveis\n🏎 5x mais rápido do que o Upscayl de Computador\n🎞 Aprimoramenteo de vídeo\n💰 Uso Comercial\n😴 Upscayl enquanto dorme",
-    "ALREADY_REGISTERED_ALERT": "Obrigado {name}! Parece que seu email já foi registrado :D Se não for o caso, tente de novo por favor.",
-    "ADD_SUCCESS": "Obrigado por se juntar à lista de espera! Enviaremos uma mensagem quando o Upscayl Cloud estiver pronto pra você.",
-    "INCORRECT_FIELDS_ALERT": "Favor preencher todos os campos corretamente.",
+    "CATCHY_PHRASE_1": "Chega de erros, problemas de hardware, perda de qualidade ou longos tempos de espera!",
+    "CATCHY_PHRASE_2": "• Use o Upscayl em qualquer lugar, a qualquer hora, em qualquer dispositivo\n• Sem necessidade de placa de vídeo ou hardware\n• Aprimoramento de rostos\n• Mais de 10 modelos para escolher\n• 5x mais rápido que o Upscayl para computador\n• Ampliação de vídeo\n• Uso comercial\n• Amplie enquanto você dorme",
+    "ALREADY_REGISTERED_ALERT": "Obrigado, {name}! Parece que seu e-mail já foi cadastrado :D Se não for o caso, tente novamente.",
+    "ADD_SUCCESS": "Obrigado por entrar na lista de espera! Avisaremos você quando o Upscayl Cloud estiver pronto.",
+    "INCORRECT_FIELDS_ALERT": "Preencha todos os campos corretamente.",
     "JOIN_WAITLIST": "Entrar na lista de espera",
-    "DONT_SHOW_AGAIN": "NÃO EXIBIR MAIS"
+    "DONT_SHOW_AGAIN": "NÃO EXIBIR NOVAMENTE"
   },
   "ONBOARDING_DIALOG": {
     "NEXT_BUTTON_TITLE": "Próximo",
-    "BACK_BUTTON_TITLE": "Anterior",
+    "BACK_BUTTON_TITLE": "Voltar",
     "GET_STARTED_BUTTON_TITLE": "Começar",
-    "SETTINGS_NOTE": "Você sempre pode alterar essas configurações depois.",
+    "SETTINGS_NOTE": "Você poderá alterar estas configurações depois.",
     "STEP_1": {
-      "TITLE": "Bem-vindo ao Upscayl 🎉",
-      "DESCRIPTION": "Vamos começar com uns poucos passos rápidos."
+      "TITLE": "Bem-vindo ao Upscayl!",
+      "DESCRIPTION": "Vamos começar com alguns passos rápidos."
     },
     "STEP_2": {
-      "TITLE": "Escolha Suas Preferências 🎨",
+      "TITLE": "Escolha suas preferências",
       "DESCRIPTION": "Defina suas configurações iniciais."
     },
     "STEP_3": {
-      "TITLE": "Como eu uso o Upscayl? 🚀",
-      "DESCRIPTION": "Veja esse pequeno vídeo para aprender sobre as novas funcionalidades."
+      "TITLE": "Como usar o Upscayl?",
+      "DESCRIPTION": "Assista a este vídeo curto para conhecer os novos recursos."
     },
     "STEP_4": {
-      "TITLE": "Está Tudo Pronto! 🎉",
-      "DESCRIPTION": "Você está pronto para aprimorar imagens com o Upscayl!"
+      "TITLE": "Tudo pronto!",
+      "DESCRIPTION": "Você já pode começar a ampliar imagens com o Upscayl!"
     }
   }
 }

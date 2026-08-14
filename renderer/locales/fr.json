@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Présentation de Upscayl Cloud !",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Mettre une étoile sur GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Mettre une étoile sur GitHub",
     "DESCRIPTION": "Amélioration d'images AI"
   },
   "FOOTER": {
     "NEWS_TITLE": "ACTUALITÉS UPSCAYL",
-    "COPYRIGHT": "Droits d'auteur ©",
+    "COPYRIGHT": "Droits d'auteur",
     "TITLE": "Par ",
     "LINK_TITLE": "L'équipe Upscayl"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Si vous aimez ce que nous faisons :)",
-      "BUTTON_TITLE": "💎 FAIRE UN DON"
+      "BUTTON_TITLE": "FAIRE UN DON"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "Ces GPU n'exposent aucun pilote Vulkan utilisable, Upscayl ne peut donc pas s'en servir.",
+      "AUTO": "Automatique",
+      "DETECTING": "Détection des GPU…",
+      "NONE_FOUND": "Aucun GPU compatible Vulkan n'a été trouvé. Upscayl utilisera le processeur, bien plus lent.",
+      "UNAVAILABLE": "GPU {id} (indisponible sur cette machine)",
       "TITLE": "ID GPU",
       "DESCRIPTION": "Veuillez lire la documentation Upscayl pour plus d'informations.",
       "ADDITIONAL_DESCRIPTION": "Activez le mode performance sur Windows pour de meilleurs résultats."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "Cela peut causer des problèmes de performance sur certains appareils !"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIÉ ✅",
-      "BUTTON_TITLE": "COPIER LES JOURNAUX 📋",
+      "OPEN_BUTTON_TITLE": "OUVRIR LES JOURNAUX",
+      "WINDOW_TITLE": "Journaux d'Upscayl",
+      "FOLLOW": "Défilement automatique",
+      "CLEAR": "Effacer",
+      "ON_COPY": "COPIÉ",
+      "BUTTON_TITLE": "COPIER LES JOURNAUX",
       "NO_LOGS": "Aucun journal à afficher"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "Si activé, Upscayl traitera à nouveau l'image au lieu de la charger directement."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Réinitialiser Upscayl ?",
+      "CONFIRM_DESCRIPTION": "Tous vos réglages seront perdus : modèle, échelle, dossier de sortie, format d'image, GPU, taille de tuile et langue. Les images déjà agrandies ne sont pas supprimées. Cette action est irréversible.",
+      "CONFIRM": "Réinitialiser",
+      "CANCEL": "Annuler",
       "BUTTON_TITLE": "RÉINITIALISER UPSCAYL",
       "ALERT": "Upscayl a été réinitialisé. Veuillez redémarrer l'application."
     },
@@ -90,6 +105,10 @@
       "TITLE": "LANGUE UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 ou vide = automatique · minimum 32",
+      "HELP_ARIA": "Qu'est-ce que la taille de tuile ?",
+      "HELP_TITLE": "Taille de tuile",
+      "HELP_BODY": "Upscayl découpe l'image en tuiles carrées et les traite une par une : seule une tuile doit tenir dans la mémoire vidéo.\n\nValeurs acceptées :\n• 0 ou vide — automatique, choisie selon la mémoire vidéo disponible.\n• 32 ou plus — taille de tuile fixe.\n\nLes valeurs de 1 à 31 sont refusées par le moteur d'agrandissement.\n\nL'utilisation de la mémoire croît avec le carré de la taille : la doubler demande environ quatre fois plus de mémoire vidéo. Les grandes tuiles sont plus rapides et laissent moins de raccords ; les petites consomment moins de mémoire. La résolution de l'image n'influe pas sur la mémoire vidéo.",
       "TITLE": "TAILLE DE TUILE PERSONNALISÉE",
       "DESCRIPTION": "Utilisez une taille de tuile personnalisée pour segmenter l'image. Cela peut aider à traiter les images plus rapidement en réduisant le nombre de tuiles générées."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "Vous avez des problèmes ?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTENIR DE L'AIDE",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL AU DÉVELOPPEUR"
+      "DOCS_BUTTON_TITLE": "OBTENIR DE L'AIDE",
+      "EMAIL_BUTTON_TITLE": "EMAIL AU DÉVELOPPEUR"
     },
     "TTA_MODE": {
       "TITLE": "Mode TTA",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "Améliorer de ",
       "TO_TITLE": " à ",
       "NO_OUTPUT_FOLDER_ALERT": "Veuillez d'abord sélectionner un dossier de sortie",
-      "START_BUTTON_TITLE": "Améliorer 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Amélioration ⏳"
+      "START_BUTTON_TITLE": "Améliorer",
+      "IN_PROGRESS_BUTTON_TITLE": "Amélioration"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Statistiques",
       "RESET_BUTTON_TITLE": "Réinitialiser l'image",
       "LENS_VIEW_TITLE": "Vue de la lentille",
       "SLIDER_VIEW_TITLE": "Vue du curseur",
@@ -203,7 +223,8 @@
       "SELECT_IMAGE": "Sélectionnez une image à améliorer",
       "SELECT_FOLDER_DESCRIPTION": "Assurez-vous que le dossier ne contient rien d'autre que des images PNG, JPG, JPEG et WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Sélectionnez ou glissez-déposez une image PNG, JPG, JPEG ou WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Appuyez sur Ctrl+V ou ⌘+V pour coller l'image depuis le presse-papiers"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Appuyez sur {shortcut} pour coller l'image depuis le presse-papiers"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Traitement de l'image...",
@@ -222,6 +243,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Fermer"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "L'image existe déjà",
+      "MESSAGE": "« {filename} » existe déjà dans le dossier de sortie.",
+      "DETAIL": "Remplacez-la, conservez les deux (une copie numérotée sera créée) ou annulez l'agrandissement.",
+      "REPLACE": "Remplacer",
+      "KEEP_BOTH": "Conserver les deux",
+      "CANCEL": "Annuler"
     }
   },
   "ERRORS": {
@@ -238,6 +267,7 @@
       "DESCRIPTION": "Assurez-vous que le chemin est correct et que vous avez les permissions de lecture/écriture appropriées \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "« {value} » n'est pas une taille de tuile valide. Utilisez 0 (ou laissez le champ vide) pour le mode automatique, ou un nombre entier d'au moins {min}.",
       "TITLE": "Erreur",
       "DESCRIPTION": "La taille de la tuile est incorrecte. Veuillez changer la taille de la tuile dans les paramètres ou la définir à 0 ({data})"
     },
@@ -281,7 +311,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Bientôt disponible !",
     "CATCHY_PHRASE_1": "Plus d'erreurs, de problèmes matériels, de compromis sur la qualité ou de longs temps de chargement !",
-    "CATCHY_PHRASE_2": "🌐 Amélioration possible partout, à tout moment, sur tout appareil\n☁️ Pas de carte graphique ou de matériel requis\n👩 Amélioration du visage\n🦋 Plus de 10 modèles au choix\n🏎 5x plus rapide que Upscayl Desktop\n🎞 Amélioration vidéo\n💰 Utilisation commerciale\n😴 Amélioration pendant votre sommeil",
+    "CATCHY_PHRASE_2": "• Amélioration possible partout, à tout moment, sur tout appareil\n• Pas de carte graphique ou de matériel requis\n• Amélioration du visage\n• Plus de 10 modèles au choix\n• 5x plus rapide que Upscayl Desktop\n• Amélioration vidéo\n• Utilisation commerciale\n• Amélioration pendant votre sommeil",
     "ALREADY_REGISTERED_ALERT": "Merci {name} ! Il semble que votre email ait déjà été enregistré :D Si ce n'est pas le cas, veuillez réessayer.",
     "ADD_SUCCESS": "Merci de rejoindre la liste d'attente ! Nous vous informerons lorsque Upscayl Cloud sera prêt pour vous.",
     "INCORRECT_FIELDS_ALERT": "Veuillez remplir correctement tous les champs.",
@@ -294,19 +324,19 @@
     "GET_STARTED_BUTTON_TITLE": "Commencer",
     "SETTINGS_NOTE": "Vous pouvez toujours modifier ces paramètres plus tard.",
     "STEP_1": {
-      "TITLE": "Bienvenue sur Upscayl 🎉",
+      "TITLE": "Bienvenue sur Upscayl",
       "DESCRIPTION": "Commençons par quelques étapes rapides."
     },
     "STEP_2": {
-      "TITLE": "Choisissez vos préférences 🎨",
+      "TITLE": "Choisissez vos préférences",
       "DESCRIPTION": "Configurez vos paramètres initiaux."
     },
     "STEP_3": {
-      "TITLE": "Comment utiliser Upscayl ? 🚀",
+      "TITLE": "Comment utiliser Upscayl ?",
       "DESCRIPTION": "Regardez cette courte vidéo pour découvrir les nouvelles fonctionnalités."
     },
     "STEP_4": {
-      "TITLE": "Vous êtes prêt ! 🎉",
+      "TITLE": "Vous êtes prêt !",
       "DESCRIPTION": "Vous êtes prêt à commencer à améliorer des images avec Upscayl !"
     }
   }

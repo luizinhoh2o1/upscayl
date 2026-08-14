@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "¡Presentamos Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub",
     "DESCRIPTION": "Aumentador de imágenes con AI"
   },
   "FOOTER": {
     "NEWS_TITLE": "NOTICIAS DE UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "Por ",
     "LINK_TITLE": "El equipo de Upscayl"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Si te gusta lo que hacemos :)",
-      "BUTTON_TITLE": "💎 DONAR"
+      "BUTTON_TITLE": "DONAR"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "Estas GPU no exponen un controlador Vulkan utilizable, así que Upscayl no puede funcionar en ellas.",
+      "AUTO": "Automático",
+      "DETECTING": "Detectando GPU…",
+      "NONE_FOUND": "No se encontró ninguna GPU compatible con Vulkan. Upscayl usará la CPU, que es mucho más lenta.",
+      "UNAVAILABLE": "GPU {id} (no disponible en este equipo)",
       "TITLE": "ID de GPU",
       "DESCRIPTION": "Por favor, lee la documentación de Upscayl para más información.",
       "ADDITIONAL_DESCRIPTION": "Habilita el modo de rendimiento en Windows para obtener mejores resultados."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "¡Esto puede causar problemas de rendimiento en algunos dispositivos!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIADO ✅",
-      "BUTTON_TITLE": "COPIAR REGISTROS 📋",
+      "OPEN_BUTTON_TITLE": "ABRIR REGISTROS",
+      "WINDOW_TITLE": "Registros de Upscayl",
+      "FOLLOW": "Desplazamiento automático",
+      "CLEAR": "Limpiar",
+      "ON_COPY": "COPIADO",
+      "BUTTON_TITLE": "COPIAR REGISTROS",
       "NO_LOGS": "No hay registros para mostrar"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "Si está habilitado, Upscayl procesará la imagen de nuevo en lugar de cargarla directamente."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "¿Restablecer Upscayl?",
+      "CONFIRM_DESCRIPTION": "Se perderán todos tus ajustes: modelo, escala, carpeta de salida, formato de imagen, GPU, tamaño de mosaico e idioma. Las imágenes ya escaladas no se borran. Esto no se puede deshacer.",
+      "CONFIRM": "Restablecer",
+      "CANCEL": "Cancelar",
       "BUTTON_TITLE": "REINICIAR UPSCAYL",
       "ALERT": "Upscayl ha sido reiniciado. Por favor, reinicia la aplicación."
     },
@@ -90,6 +105,10 @@
       "TITLE": "IDIOMA DE UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 o vacío = automático · mínimo 32",
+      "HELP_ARIA": "¿Qué es el tamaño de mosaico?",
+      "HELP_TITLE": "Tamaño de mosaico",
+      "HELP_BODY": "Upscayl divide la imagen en mosaicos cuadrados y procesa uno cada vez, por lo que solo un mosaico debe caber en la memoria de vídeo.\n\nValores aceptados:\n• 0 o vacío: automático, elegido según la memoria de vídeo libre.\n• 32 o más: tamaño de mosaico fijo.\n\nLos valores del 1 al 31 son rechazados por el motor de escalado.\n\nEl uso de memoria crece con el cuadrado del tamaño: duplicarlo requiere unas cuatro veces más memoria de vídeo. Los mosaicos grandes son más rápidos y dejan menos costuras; los pequeños usan menos memoria. La resolución de la imagen no afecta al uso de memoria de vídeo.",
       "TITLE": "TAMAÑO DE MOSAICO PERSONALIZADO",
       "DESCRIPTION": "Usa un tamaño de mosaico personalizado para segmentar la imagen. Esto puede ayudar a procesar las imágenes más rápido al reducir el número de mosaicos generados."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "¿Tienes problemas?",
-      "DOCS_BUTTON_TITLE": "🙏 OBTENER AYUDA",
-      "EMAIL_BUTTON_TITLE": "📧 CORREO AL DESARROLLADOR"
+      "DOCS_BUTTON_TITLE": "OBTENER AYUDA",
+      "EMAIL_BUTTON_TITLE": "CORREO AL DESARROLLADOR"
     },
     "TTA_MODE": {
       "TITLE": "Modo TTA",
@@ -177,10 +196,11 @@
       "FROM_TITLE": "Aumentar desde ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Aumentando ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Aumentando"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Estadísticas",
       "RESET_BUTTON_TITLE": "Restablecer imagen",
       "LENS_VIEW_TITLE": "Vista de lente",
       "SLIDER_VIEW_TITLE": "Vista de deslizador",
@@ -204,7 +224,8 @@
       "SELECT_IMAGE": "Selecciona una imagen",
       "SELECT_FOLDER_DESCRIPTION": "Asegúrate de que la carpeta no contenga nada excepto imágenes PNG, JPG, JPEG y WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Selecciona o arrastra y suelta una imagen PNG, JPG, JPEG o WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Presiona Ctrl+V o ⌘+V para pegar la imagen desde el portapapeles"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Presiona {shortcut} para pegar la imagen desde el portapapeles"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Procesando la imagen...",
@@ -223,6 +244,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Cerrar"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "La imagen ya existe",
+      "MESSAGE": "\"{filename}\" ya existe en la carpeta de salida.",
+      "DETAIL": "Reemplázala, conserva ambas (se creará una copia numerada) o cancela el escalado.",
+      "REPLACE": "Reemplazar",
+      "KEEP_BOTH": "Conservar ambas",
+      "CANCEL": "Cancelar"
     }
   },
   "ERRORS": {
@@ -239,6 +268,7 @@
       "DESCRIPTION": "Asegúrate de que la ruta sea correcta y que tengas los permisos adecuados de lectura/escritura \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" no es un tamaño de mosaico válido. Usa 0 (o deja el campo vacío) para automático, o un número entero de al menos {min}.",
       "TITLE": "Error",
       "DESCRIPTION": "El tamaño del mosaico es incorrecto. Cambia el tamaño del mosaico en los ajustes o configúralo en 0 ({data})"
     },
@@ -282,7 +312,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "¡Próximamente!",
     "CATCHY_PHRASE_1": "¡No más errores, problemas de hardware, compromisos de calidad o largos tiempos de carga!",
-    "CATCHY_PHRASE_2": "🌐 Aumenta en cualquier lugar, en cualquier momento, en cualquier dispositivo\n☁️ No se requiere tarjeta gráfica ni hardware\n👩 Mejora de rostros\n🦋 Más de 10 modelos para elegir\n🏎 5 veces más rápido que Upscayl Desktop\n🎞 Aumento de videos\n💰 Uso comercial\n😴 Aumenta mientras duermes",
+    "CATCHY_PHRASE_2": "• Aumenta en cualquier lugar, en cualquier momento, en cualquier dispositivo\n• No se requiere tarjeta gráfica ni hardware\n• Mejora de rostros\n• Más de 10 modelos para elegir\n• 5 veces más rápido que Upscayl Desktop\n• Aumento de videos\n• Uso comercial\n• Aumenta mientras duermes",
     "ALREADY_REGISTERED_ALERT": "¡Gracias {name}! Parece que tu correo electrónico ya ha sido registrado :D Si no es así, por favor intenta de nuevo.",
     "ADD_SUCCESS": "¡Gracias por unirte a la lista de espera! Te notificaremos cuando Upscayl Cloud esté listo para ti.",
     "INCORRECT_FIELDS_ALERT": "Por favor, completa todos los campos correctamente.",
@@ -295,19 +325,19 @@
     "GET_STARTED_BUTTON_TITLE": "Comenzar",
     "SETTINGS_NOTE": "Siempre puedes cambiar estos ajustes más tarde.",
     "STEP_1": {
-      "TITLE": "Bienvenido a Upscayl 🎉",
+      "TITLE": "Bienvenido a Upscayl",
       "DESCRIPTION": "Vamos a empezar con unos pocos pasos rápidos."
     },
     "STEP_2": {
-      "TITLE": "Elige tus preferencias 🎨",
+      "TITLE": "Elige tus preferencias",
       "DESCRIPTION": "Configura tus ajustes iniciales."
     },
     "STEP_3": {
-      "TITLE": "¿Cómo uso Upscayl? 🚀",
+      "TITLE": "¿Cómo uso Upscayl?",
       "DESCRIPTION": "Mira este breve video para aprender sobre las nuevas características."
     },
     "STEP_4": {
-      "TITLE": "¡Todo listo! 🎉",
+      "TITLE": "¡Todo listo!",
       "DESCRIPTION": "¡Estás listo para empezar a aumentar imágenes con Upscayl!"
     }
   }

@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Lass mich dir Upscayl Cloud vorstellen!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Gib uns einen Stern auf GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Gib uns einen Stern auf GitHub",
     "DESCRIPTION": "KI-Bild-Upscaler"
   },
   "FOOTER": {
     "NEWS_TITLE": "NEUES ZU UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "Vom ",
     "LINK_TITLE": "Upscayl-Team"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Wenn dir unsere Arbeit gefällt :)",
-      "BUTTON_TITLE": "💎 SPENDEN"
+      "BUTTON_TITLE": "SPENDEN"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "inkompatibel",
+      "COMPATIBLE": "kompatibel",
+      "INCOMPATIBLE_REASON": "Diese GPUs stellen keinen nutzbaren Vulkan-Treiber bereit, Upscayl kann sie daher nicht verwenden.",
+      "AUTO": "Automatisch",
+      "DETECTING": "GPUs werden erkannt…",
+      "NONE_FOUND": "Keine Vulkan-fähige GPU gefunden. Upscayl weicht auf die CPU aus, was deutlich langsamer ist.",
+      "UNAVAILABLE": "GPU {id} (auf diesem Rechner nicht verfügbar)",
       "TITLE": "GPU-ID",
       "DESCRIPTION": "Bitte lies die Upscayl-Dokumentation. Darin findest du weitere Informationen.",
       "ADDITIONAL_DESCRIPTION": "Aktiviere den Leistungsmodus unter Windows. So erhältst du bessere Ergebnisse."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "Dies kann auf einigen Geräten Leistungsprobleme verursachen!"
     },
     "LOG_AREA": {
-      "ON_COPY": "KOPIERT ✅",
-      "BUTTON_TITLE": "PROTOKOLLE KOPIEREN 📋",
+      "OPEN_BUTTON_TITLE": "PROTOKOLLE ÖFFNEN",
+      "WINDOW_TITLE": "Upscayl-Protokolle",
+      "FOLLOW": "Automatisch scrollen",
+      "CLEAR": "Leeren",
+      "ON_COPY": "KOPIERT",
+      "BUTTON_TITLE": "PROTOKOLLE KOPIEREN",
       "NO_LOGS": "Keine Protokolle vorhanden"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "Wenn diese Option aktiviert ist, verarbeitet Upscayl das Bild erneut, anstatt es direkt zu laden."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Upscayl zurücksetzen?",
+      "CONFIRM_DESCRIPTION": "Alle Einstellungen gehen verloren: Modell, Skalierung, Ausgabeordner, Bildformat, GPU, Kachelgröße und Sprache. Bereits hochskalierte Bilder werden nicht gelöscht. Dies kann nicht rückgängig gemacht werden.",
+      "CONFIRM": "Zurücksetzen",
+      "CANCEL": "Abbrechen",
       "BUTTON_TITLE": "UPSCAYL ZURÜCKSETZEN",
       "ALERT": "Upscayl wurde zurückgesetzt. Bitte starte die App neu."
     },
@@ -90,6 +105,10 @@
       "TITLE": "UPSCAYL-SPRACHE"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 oder leer = automatisch · Minimum 32",
+      "HELP_ARIA": "Was ist die Kachelgröße?",
+      "HELP_TITLE": "Kachelgröße",
+      "HELP_BODY": "Upscayl teilt das Bild in quadratische Kacheln und verarbeitet eine nach der anderen, sodass nur eine Kachel in den Grafikspeicher passen muss.\n\nZulässige Werte:\n• 0 oder leer – automatisch, anhand des freien Grafikspeichers gewählt.\n• 32 oder höher – feste Kachelgröße.\n\nWerte von 1 bis 31 werden von der Skalierungs-Engine abgelehnt.\n\nDer Speicherbedarf wächst quadratisch zur Kachelgröße: eine Verdopplung benötigt etwa den vierfachen Grafikspeicher. Größere Kacheln sind schneller und hinterlassen weniger Übergänge, kleinere brauchen weniger Speicher. Die Bildauflösung wirkt sich nicht auf den Grafikspeicher aus.",
       "TITLE": "Benutzerdefinierte Kachelgröße",
       "DESCRIPTION": "Nutze eine eigene Kachelgröße zur Segmentierung des Bildes. Dadurch können Bilder schneller verarbeitet werden, weil die Anzahl der generierten Kacheln kleiner ist."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "Du hast Schwierigkeiten?",
-      "DOCS_BUTTON_TITLE": "🙏 HOL DIR HILFE",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL AN DEN ENTWICKLER"
+      "DOCS_BUTTON_TITLE": "HOL DIR HILFE",
+      "EMAIL_BUTTON_TITLE": "EMAIL AN DEN ENTWICKLER"
     },
     "TTA_MODE": {
       "TITLE": "TTA-Modus",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "Upscayl von ",
       "TO_TITLE": " zu ",
       "NO_OUTPUT_FOLDER_ALERT": "Bitte wähle zuerst einen Ausgabeordner",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscaylen ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscaylen"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Statistiken",
       "RESET_BUTTON_TITLE": "Bild zurücksetzen",
       "LENS_VIEW_TITLE": "Linsenansicht",
       "SLIDER_VIEW_TITLE": "Schiebeansicht",
@@ -203,7 +223,8 @@
       "SELECT_IMAGE": "Bild auswählen",
       "SELECT_FOLDER_DESCRIPTION": "Stelle sicher, dass der Ordner nur PNG-, JPG-, JPEG- und WEBP-Bilder enthält.",
       "SELECT_IMAGES_DESCRIPTION": "Wähle oder ziehe und platziere ein PNG-, JPG-, JPEG- oder WEBP-Bild.",
-      "PASTE_IMAGE_DESCRIPTION": "Drücke Strg+V oder ⌘+V, um ein Bild aus der Zwischenablage einzufügen"
+      "PASTE_SHORTCUT_MODIFIER": "Strg",
+      "PASTE_IMAGE_DESCRIPTION": "Drücke {shortcut}, um ein Bild aus der Zwischenablage einzufügen"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Bild wird verarbeitet...",
@@ -222,6 +243,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Schließen"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Bild existiert bereits",
+      "MESSAGE": "„{filename}“ existiert bereits im Ausgabeordner.",
+      "DETAIL": "Ersetzen, beide behalten (es wird eine nummerierte Kopie erstellt) oder das Hochskalieren abbrechen.",
+      "REPLACE": "Ersetzen",
+      "KEEP_BOTH": "Beide behalten",
+      "CANCEL": "Abbrechen"
     }
   },
   "ERRORS": {
@@ -238,6 +267,7 @@
       "DESCRIPTION": "Stelle sicher, dass der Pfad korrekt ist und du die richtigen Lese-/Schreibberechtigungen hast\n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "„{value}“ ist keine gültige Kachelgröße. Verwenden Sie 0 (oder lassen Sie das Feld leer) für automatisch, oder eine ganze Zahl von mindestens {min}.",
       "TITLE": "Fehler",
       "DESCRIPTION": "Die Kachelgröße ist falsch. Bitte ändere die Kachelgröße in den Einstellungen oder setze sie auf 0 ({data})"
     },
@@ -281,7 +311,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Kommt bald!",
     "CATCHY_PHRASE_1": "Keine Fehler mehr, Hardwareprobleme, Qualitätseinbußen oder lange Ladezeiten!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl überall, jederzeit, auf jedem Gerät\n☁️ Keine Grafikkarte oder Hardware erforderlich\n👩 Gesichtsverbesserung\n🦋 10+ Modelle zur Auswahl\n🏎️ 5-mal schneller als Upscayl Desktop\n🎞️ Video-Upscaling\n💰 Kommerzielle Nutzung\n😴 Upscayl im Schlaf",
+    "CATCHY_PHRASE_2": "• Upscayl überall, jederzeit, auf jedem Gerät\n• Keine Grafikkarte oder Hardware erforderlich\n• Gesichtsverbesserung\n• 10+ Modelle zur Auswahl\n• 5-mal schneller als Upscayl Desktop\n• Video-Upscaling\n• Kommerzielle Nutzung\n• Upscayl im Schlaf",
     "ALREADY_REGISTERED_ALERT": "Danke {name}! Es scheint, als wäre deine E-Mail bereits registriert :D Falls das nicht der Fall ist, versuche es bitte erneut.",
     "ADD_SUCCESS": "Vielen Dank, dass du dich in die Warteliste eingetragen hast! Wir werden dich benachrichtigen, wenn Upscayl Cloud für dich bereit ist.",
     "INCORRECT_FIELDS_ALERT": "Bitte fülle alle Felder korrekt aus.",
@@ -294,19 +324,19 @@
     "GET_STARTED_BUTTON_TITLE": "Loslegen",
     "SETTINGS_NOTE": "Du kannst diese Einstellungen später jederzeit ändern.",
     "STEP_1": {
-      "TITLE": "Willkommen bei Upscayl 🎉",
+      "TITLE": "Willkommen bei Upscayl",
       "DESCRIPTION": "Lass uns dich mit ein paar schnellen Schritten einrichten."
     },
     "STEP_2": {
-      "TITLE": "Wähle deine Voreinstellungen 🎨",
+      "TITLE": "Wähle deine Voreinstellungen",
       "DESCRIPTION": "Konfiguriere deine initialen Einstellungen."
     },
     "STEP_3": {
-      "TITLE": "Wie nutze ich Upscayl? 🚀",
+      "TITLE": "Wie nutze ich Upscayl?",
       "DESCRIPTION": "Schau dir dieses kurze Video an, um mehr über die neuen Funktionen zu erfahren."
     },
     "STEP_4": {
-      "TITLE": "Du bist startklar! 🎉",
+      "TITLE": "Du bist startklar!",
       "DESCRIPTION": "Jetzt kannst du Bilder mit Upscayl upscaylen!"
     }
   }

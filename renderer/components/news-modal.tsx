@@ -25,7 +25,7 @@ export const NewsModal = () => {
         .then((result) => {
           const newsData = result;
           if (!newsData) {
-            console.log("📰 Could not fetch news data");
+            console.log("[NEWS] Could not fetch news data");
             return;
           }
           const markdownData = matter(newsData);
@@ -38,7 +38,7 @@ export const NewsModal = () => {
             news &&
             markdownData?.data?.version === news?.data?.version
           ) {
-            console.log("📰 News is up to date");
+            console.log("[NEWS] News is up to date");
             if (showNewsModal === false) {
               setShowNewsModal(false);
             }

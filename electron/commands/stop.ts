@@ -8,7 +8,7 @@ const stop = async (event, payload) => {
   setStopped(true);
   mainWindow && mainWindow.setProgressBar(-1);
   childProcesses.forEach((child) => {
-    logit("🛑 Stopping Upscaling Process", child.process.pid);
+    logit("[STOP] Stopping Upscaling Process", child.process.pid);
     child.kill();
   });
 };

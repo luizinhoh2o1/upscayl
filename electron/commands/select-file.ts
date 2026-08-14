@@ -34,12 +34,12 @@ const selectFile = async () => {
   });
 
   if (FEATURE_FLAGS.APP_STORE_BUILD && bookmarks && bookmarks.length > 0) {
-    console.log("🚨 Setting Bookmark: ", bookmarks);
+    console.log("[BOOKMARK] Setting Bookmark: ", bookmarks);
     settings.set("file-bookmarks", bookmarks[0]);
   }
 
   if (canceled) {
-    logit("🚫 File Operation Cancelled");
+    logit("[CANCELLED] File Operation Cancelled");
     return null;
   } else {
     setSavedImagePath(filePaths[0]);
@@ -65,7 +65,7 @@ const selectFile = async () => {
     });
 
     if (!isValid) {
-      logit("❌ Invalid File Detected");
+      logit("[INVALID] Invalid File Detected");
       const options: MessageBoxOptions = {
         type: "error",
         title: "Invalid File",
@@ -77,7 +77,7 @@ const selectFile = async () => {
       return null;
     }
 
-    logit("📄 Selected File Path: ", filePaths[0]);
+    logit("[FILE] Selected File Path: ", filePaths[0]);
     // CREATE input AND upscaled FOLDER
     return filePaths[0];
   }

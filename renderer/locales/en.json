@@ -2,12 +2,12 @@
   "TITLE": "Upscayl",
   "INTRO": "Introducing Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Star us on GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Star us on GitHub",
     "DESCRIPTION": "AI Image Upscaler"
   },
   "FOOTER": {
     "NEWS_TITLE": "UPSCAYL NEWS",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "By ",
     "LINK_TITLE": "The Upscayl Team"
   },
@@ -31,9 +31,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "If you like what we do :)",
-      "BUTTON_TITLE": "💎 DONATE"
+      "BUTTON_TITLE": "DONATE"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "GPU ID",
       "DESCRIPTION": "Please read the Upscayl Documentation for more information.",
       "ADDITIONAL_DESCRIPTION": "Enable performance mode on Windows for better results."
@@ -59,8 +66,12 @@
       "ADDITIONAL_WARNING": "This may cause performance issues on some devices!"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIED ✅",
-      "BUTTON_TITLE": "COPY LOGS 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "COPIED",
+      "BUTTON_TITLE": "COPY LOGS",
       "NO_LOGS": "No logs to show"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +79,10 @@
       "DESCRIPTION": "If enabled, Upscayl will process the image again instead of loading it directly."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "RESET UPSCAYL",
       "ALERT": "Upscayl has been reset. Please restart the app."
     },
@@ -90,6 +105,10 @@
       "TITLE": "UPSCAYL LANGUAGE"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "CUSTOM TILE SIZE",
       "DESCRIPTION": "Use a custom tile size for segmenting the image. This can help process images faster by reducing the number of tiles generated."
     },
@@ -99,8 +118,8 @@
     },
     "SUPPORT": {
       "TITLE": "Having issues?",
-      "DOCS_BUTTON_TITLE": "🙏 GET HELP",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL DEVELOPER"
+      "DOCS_BUTTON_TITLE": "GET HELP",
+      "EMAIL_BUTTON_TITLE": "EMAIL DEVELOPER"
     },
     "TTA_MODE": {
       "TITLE": "TTA Mode",
@@ -176,10 +195,11 @@
       "FROM_TITLE": "Upscayl from ",
       "TO_TITLE": " to ",
       "NO_OUTPUT_FOLDER_ALERT": "Please select an output folder first",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscayling ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscayling"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Reset Image",
       "LENS_VIEW_TITLE": "Lens View",
       "SLIDER_VIEW_TITLE": "Slider View",
@@ -203,7 +223,8 @@
       "SELECT_IMAGE": "Select an Image",
       "SELECT_FOLDER_DESCRIPTION": "Make sure that the folder doesn't contain anything except PNG, JPG, JPEG & WEBP images.",
       "SELECT_IMAGES_DESCRIPTION": "Select or drag and drop a PNG, JPG, JPEG or WEBP image.",
-      "PASTE_IMAGE_DESCRIPTION": "Hit Ctrl+V or ⌘+V to Paste image from Clipboard"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Hit {shortcut} to Paste image from Clipboard"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Processing the image...",
@@ -222,6 +243,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Close"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +267,7 @@
       "DESCRIPTION": "Make sure that the path is correct and you have proper read/write permissions \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Error",
       "DESCRIPTION": "The tile size is wrong. Please change the tile size in the settings or set to 0 ({data})"
     },
@@ -281,7 +311,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Coming soon!",
     "CATCHY_PHRASE_1": "No more errors, hardware issues, quality compromises or long loading times!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl anywhere, anytime, any device\n☁️ No Graphics Card or hardware required\n👩 Face Enhancement\n🦋 10+ models to choose from\n🏎 5x faster than Upscayl Desktop\n🎞 Video Upscaling\n💰 Commercial Usage\n😴 Upscayl while you sleep",
+    "CATCHY_PHRASE_2": "• Upscayl anywhere, anytime, any device\n• No Graphics Card or hardware required\n• Face Enhancement\n• 10+ models to choose from\n• 5x faster than Upscayl Desktop\n• Video Upscaling\n• Commercial Usage\n• Upscayl while you sleep",
     "ALREADY_REGISTERED_ALERT": "Thank you {name}! It seems that your email has already been registered :D If that's not the case, please try again.",
     "ADD_SUCCESS": "Thank you for joining the waitlist! We will notify you when Upscayl Cloud is ready for you.",
     "INCORRECT_FIELDS_ALERT": "Please fill in all the fields correctly.",
@@ -294,19 +324,19 @@
     "GET_STARTED_BUTTON_TITLE": "Get Started",
     "SETTINGS_NOTE": "You can always change these settings later.",
     "STEP_1": {
-      "TITLE": "Welcome to Upscayl 🎉",
+      "TITLE": "Welcome to Upscayl",
       "DESCRIPTION": "Let's get you started with a few quick steps."
     },
     "STEP_2": {
-      "TITLE": "Choose Your Preferences 🎨",
+      "TITLE": "Choose Your Preferences",
       "DESCRIPTION": "Configure your initial settings."
     },
     "STEP_3": {
-      "TITLE": "How do I use Upscayl? 🚀",
+      "TITLE": "How do I use Upscayl?",
       "DESCRIPTION": "Watch this short video to learn about the new features."
     },
     "STEP_4": {
-      "TITLE": "You're All Set! 🎉",
+      "TITLE": "You're All Set!",
       "DESCRIPTION": "You're ready to start upscaling images with Upscayl!"
     }
   }

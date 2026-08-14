@@ -6,7 +6,7 @@ export const spawnUpscayl = (
   logit: (...args: any) => void,
 ) => {
   logit(
-    "📢 Upscayl Command: ",
+    "[CMD] Upscayl Command: ",
     command.filter((arg) => arg !== ""),
   );
 
