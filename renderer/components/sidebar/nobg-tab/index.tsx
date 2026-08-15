@@ -69,9 +69,9 @@ const NoBGTab = ({
         <p
           className="mr-1 inline-block cursor-help text-sm"
           data-tooltip-id="tooltip"
-          data-tooltip-content={t("APP.BATCH_MODE.DESCRIPTION")}
+          data-tooltip-content={t("NOBG.BATCH_MODE.DESCRIPTION")}
         >
-          {t("APP.BATCH_MODE.TITLE")}
+          {t("NOBG.BATCH_MODE.TITLE")}
         </p>
       </div>
 

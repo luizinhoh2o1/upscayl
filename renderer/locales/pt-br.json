@@ -352,6 +352,10 @@
     },
     "START_BUTTON_TITLE": "Remover Fundo",
     "IN_PROGRESS_BUTTON_TITLE": "Removendo...",
-    "PROGRESS_TITLE": "Removendo fundo ({current}/{total})"
+    "PROGRESS_TITLE": "Removendo fundo ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "NoBG em lote",
+      "DESCRIPTION": "Isso remove o fundo de todos os arquivos de uma pasta de uma só vez"
+    }
   }
 }

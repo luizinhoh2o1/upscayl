@@ -352,6 +352,10 @@
     },
     "START_BUTTON_TITLE": "Rimuovi Sfondo",
     "IN_PROGRESS_BUTTON_TITLE": "Rimozione...",
-    "PROGRESS_TITLE": "Rimozione dello sfondo ({current}/{total})"
+    "PROGRESS_TITLE": "Rimozione dello sfondo ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "NoBG batch",
+      "DESCRIPTION": "Ciò rimuoverà lo sfondo di tutti i file in una cartella contemporaneamente"
+    }
   }
 }

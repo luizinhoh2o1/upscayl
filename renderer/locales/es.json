@@ -353,6 +353,10 @@
     },
     "START_BUTTON_TITLE": "Eliminar Fondo",
     "IN_PROGRESS_BUTTON_TITLE": "Eliminando...",
-    "PROGRESS_TITLE": "Eliminando fondo ({current}/{total})"
+    "PROGRESS_TITLE": "Eliminando fondo ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "NoBG por lotes",
+      "DESCRIPTION": "Esto eliminará el fondo de todas las imágenes de una carpeta a la vez"
+    }
   }
 }

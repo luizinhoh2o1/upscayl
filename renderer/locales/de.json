@@ -352,6 +352,10 @@
     },
     "START_BUTTON_TITLE": "Hintergrund entfernen",
     "IN_PROGRESS_BUTTON_TITLE": "Wird entfernt...",
-    "PROGRESS_TITLE": "Hintergrund wird entfernt ({current}/{total})"
+    "PROGRESS_TITLE": "Hintergrund wird entfernt ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "Batch-NoBG",
+      "DESCRIPTION": "Hiermit wird der Hintergrund aller Dateien in einem Ordner auf einmal entfernt"
+    }
   }
 }

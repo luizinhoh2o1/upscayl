@@ -91,6 +91,55 @@ const toMask = (output: Float32Array, file: string) => {
   return mask;
 };
 
+/**
+ * Shrinks the opaque area by `radius` pixels, as a separable min filter.
+ *
+ * The matte comes out of a 1024px model and is stretched to the real size, so
+ * its contour lands about half a mask pixel outside the subject. Those pixels
+ * are a blend of subject and background in the original photo, and they show up
+ * as a colored rim once the background is gone. Pulling the contour in by that
+ * half pixel drops the whole rim, which no amount of alpha hardening can do:
+ * the color is baked into the RGB, not into the alpha.
+ */
+const erode = (mask: Buffer, width: number, height: number, radius: number) => {
+  const horizontal = Buffer.allocUnsafe(mask.length);
+  const output = Buffer.allocUnsafe(mask.length);
+
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    for (let x = 0; x < width; x++) {
+      let min = 255;
+      for (let k = -radius; k <= radius; k++) {
+        const value = mask[row + Math.min(width - 1, Math.max(0, x + k))];
+        if (value < min) min = value;
+      }
+      horizontal[row + x] = min;
+    }
+  }
+
+  for (let x = 0; x < width; x++) {
+    for (let y = 0; y < height; y++) {
+      let min = 255;
+      for (let k = -radius; k <= radius; k++) {
+        const row = Math.min(height - 1, Math.max(0, y + k)) * width;
+        const value = horizontal[row + x];
+        if (value < min) min = value;
+      }
+      output[y * width + x] = min;
+    }
+  }
+
+  return output;
+};
+
+/**
+ * How far the contour has to move in, in output pixels: half of what one mask
+ * pixel covers. Capped so a huge image does not lose real detail, and floored
+ * at 1 since even a same size matte carries the photo's own antialiasing.
+ */
+const erosionRadius = (width: number, height: number) =>
+  Math.min(4, Math.max(1, Math.round(Math.max(width, height) / INPUT_SIZE / 2)));
+
 export type BackgroundColor = { r: number; g: number; b: number } | null;
 
 /**
@@ -117,7 +166,7 @@ const removeBackground = async (
   const outputs = await model.run({ [model.inputNames[0]]: toTensor(pixels) });
   const saliency = outputs[model.outputNames[0]].data as Float32Array;
 
-  const alpha = await sharp(toMask(saliency, inputFile), {
+  const scaled = await sharp(toMask(saliency, inputFile), {
     raw: { width: INPUT_SIZE, height: INPUT_SIZE, channels: 1 },
   })
     // raw(), otherwise sharp hands back an encoded PNG instead of pixels, and
@@ -127,6 +176,8 @@ const removeBackground = async (
     .toColourspace("b-w")
     .raw()
     .toBuffer();
+
+  const alpha = erode(scaled, width, height, erosionRadius(width, height));
 
   const cutout = image.clone().ensureAlpha().joinChannel(alpha, {
     raw: { width, height, channels: 1 },

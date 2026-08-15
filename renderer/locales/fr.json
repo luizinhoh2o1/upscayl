@@ -352,6 +352,10 @@
     },
     "START_BUTTON_TITLE": "Supprimer l'arrière-plan",
     "IN_PROGRESS_BUTTON_TITLE": "Suppression...",
-    "PROGRESS_TITLE": "Suppression de l'arrière-plan ({current}/{total})"
+    "PROGRESS_TITLE": "Suppression de l'arrière-plan ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "NoBG par lot",
+      "DESCRIPTION": "Cela supprimera l'arrière-plan de tous les fichiers d'un dossier en une seule fois"
+    }
   }
 }

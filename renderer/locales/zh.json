@@ -352,6 +352,10 @@
     },
     "START_BUTTON_TITLE": "Remove Background",
     "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})"
+    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "BATCH_MODE": {
+      "TITLE": "Batch NoBG",
+      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+    }
   }
 }
