@@ -25,6 +25,15 @@ export type FileExistsPrompt = {
   cancel: string;
 };
 
+export type RemoveBackgroundPayload = {
+  /** One image, or a folder when batch is on. */
+  imagePath: string;
+  outputPath: string;
+  batchMode: boolean;
+  /** null keeps transparency, which forces a PNG output. */
+  backgroundColor: { r: number; g: number; b: number } | null;
+};
+
 export type ImageUpscaylPayload = {
   imagePath: string;
   outputPath: string;

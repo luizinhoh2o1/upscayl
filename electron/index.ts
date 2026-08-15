@@ -26,6 +26,7 @@ import autoUpdate from "./commands/auto-update";
 import { FEATURE_FLAGS } from "../common/feature-flags";
 import settings from "electron-settings";
 import pasteImage from "./commands/paste-image";
+import removeBackgroundCommand from "./commands/remove-background";
 import path from "path";
 
 // INITIALIZATION
@@ -122,6 +123,8 @@ ipcMain.on(ELECTRON_COMMANDS.FOLDER_UPSCAYL, batchUpscayl);
 ipcMain.on(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, doubleUpscayl);
 
 ipcMain.on(ELECTRON_COMMANDS.PASTE_IMAGE, pasteImage);
+
+ipcMain.on(ELECTRON_COMMANDS.REMOVE_BACKGROUND, removeBackgroundCommand);
 
 ipcMain.handle("get-gpu-info", async () => {
   try {
