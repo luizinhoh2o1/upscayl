@@ -173,14 +173,17 @@ function UpscaylSteps({
                 }
               }}
             />
-            <p
+            {/* A button rather than a <p>, so a disabled fieldset covers it
+                too and it stays reachable by keyboard. */}
+            <button
+              type="button"
               className="cursor-pointer text-sm"
-              onClick={(e) => {
+              onClick={() => {
                 setDoubleUpscayl((prev) => !prev);
               }}
             >
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
-            </p>
+            </button>
             <button
               className="badge badge-neutral badge-sm cursor-help"
               data-tooltip-id="tooltip"

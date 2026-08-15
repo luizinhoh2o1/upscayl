@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "设置",
-    "CHANGE_LANGUAGE": { "TITLE": "更改语言" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "更改语言"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "图片压缩",
       "DESCRIPTION": "PNG 压缩是无损的，因此可能不会显著减少文件大小，而更高的压缩比值可能会影响性能。JPG 和 WebP 压缩是有损的。"
@@ -307,7 +309,7 @@
       "TITLE": "元数据警告",
       "DESCRIPTION": "在某些系统上，JPG 以外的格式可能无法显示元数据。如有需要，请使用专门的工具查看元数据。"
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "即将推出！",
     "CATCHY_PHRASE_1": "该与错误、硬件问题、质量妥协和漫长的等待告别喽！",
@@ -339,5 +341,17 @@
       "TITLE": "一切准备就绪！",
       "DESCRIPTION": "你已经准备好使用 Upscayl 来升级图片了！"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

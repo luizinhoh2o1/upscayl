@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Ustawienia",
-    "CHANGE_LANGUAGE": { "TITLE": "Zmień Język" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Zmień Język"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Kompresja obrazu",
       "DESCRIPTION": "Kompresja PNG jest bezstratna, więc rozmiar pliku może nie zostać znacząco zmniejszony, a wyższe wartości kompresji mogą mieć wpływ na wydajność. Kompresja JPG i WebP powoduje straty."
@@ -339,5 +341,17 @@
       "TITLE": "Wszystko gotowe!",
       "DESCRIPTION": "Możesz zacząć skalować obrazy za pomocą Upscayl!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

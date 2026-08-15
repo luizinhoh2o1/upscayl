@@ -287,7 +287,11 @@ const LogsPage = () => {
           </p>
         </div>
       ) : (
-        <code className="flex flex-1 select-text flex-col overflow-y-auto bg-base-200 p-4 font-mono text-xs">
+        <code
+          // globals.css applies select-none to "*", which hits every child on
+          // its own, so the descendants have to opt back in too.
+          className="flex flex-1 select-text flex-col overflow-y-auto bg-base-200 p-4 font-mono text-xs [&_*]:select-text"
+        >
           {visibleLines.map((line, index) => (
             <p
               key={index}

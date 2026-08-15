@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Ayarlar",
-    "CHANGE_LANGUAGE": { "TITLE": "Dili Değiştirin" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Dili Değiştirin"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Görsel Sıkıştırma",
       "DESCRIPTION": "PNG sıkıştırması kayıpsızdır, bu nedenle dosya boyutunu önemli ölçüde küçültmeyebilir ve daha yüksek sıkıştırma değerleri performansı etkileyebilir. JPG ve WebP sıkıştırması ise kayıplıdır."
@@ -307,7 +309,7 @@
       "TITLE": "Meta Veri Uyarısı",
       "DESCRIPTION": "Bazı sistemlerde, JPG dışındaki formatlarda meta veriler görüntülenemeyebilir. Gerekirse meta verileri görüntülemek için özel araçlar kullanın."
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Yakında sizlerle!",
     "CATCHY_PHRASE_1": "Artık hatalar, donanım uyuşmazlıkları, kalite tavizleri ya da uzun yükleme süreleri yok!",
@@ -339,5 +341,17 @@
       "TITLE": "Hazır ve nazırsınız!",
       "DESCRIPTION": "Upscayl ile görsellerinizi iyileştirmeye hazırsınız!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

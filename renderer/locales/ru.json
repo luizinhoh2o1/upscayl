@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Настройки",
-    "CHANGE_LANGUAGE": { "TITLE": "Сменить язык" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Сменить язык"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Сжатие изображения",
       "DESCRIPTION": "Сжатие PNG происходит без потерь, поэтому размер файла может уменьшиться незначительно, а более высокие значения сжатия могут повлиять на производительность. Сжатие JPG и WebP совершается с потерями."
@@ -22,7 +24,7 @@
       "TITLE": "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЬСКИЕ МОДЕЛИ",
       "BUTTON_FOLDER": "Выбрать папку",
       "DESCRIPTION": "Вы можете легко добавить свои модели. Подробности в:",
-	  "LINK_TITLE": "Хранилище пользовательских моделей"
+      "LINK_TITLE": "Хранилище пользовательских моделей"
     },
     "CUSTOM_INPUT_RESOLUTION": {
       "TITLE": "ПОЛЬЗОВАТЕЛЬСКАЯ ШИРИНА ВЫХОДА",
@@ -307,7 +309,7 @@
       "TITLE": "Предупреждение о метаданных",
       "DESCRIPTION": "В некоторых системах метаданные могут не отображаться в форматах, отличных от JPG. При необходимости используйте специальные инструменты для просмотра метаданных."
     }
-  },   
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Скоро будет доступно!",
     "CATCHY_PHRASE_1": "Больше никаких ошибок, проблем с оборудованием, компромиссов в качестве или долгих загрузок!",
@@ -339,5 +341,17 @@
       "TITLE": "Все готово!",
       "DESCRIPTION": "Теперь вы готовы начать увеличивать изображения с помощью Upscayl!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

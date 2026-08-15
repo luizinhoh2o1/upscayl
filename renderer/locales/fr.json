@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Paramètres",
-    "CHANGE_LANGUAGE": { "TITLE": "Changer de langue" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Changer de langue"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compression d'image",
       "DESCRIPTION": "La compression PNG est sans perte, donc elle pourrait ne pas réduire la taille du fichier de manière significative et des valeurs de compression plus élevées pourraient affecter les performances. La compression JPG et WebP est avec perte."
@@ -307,7 +309,7 @@
       "TITLE": "Avertissement sur les métadonnées",
       "DESCRIPTION": "Sur certains systèmes, les métadonnées peuvent ne pas être visibles dans les formats autres que JPG. Utilisez des outils spécifiques pour visualiser les métadonnées si nécessaire."
     }
-  },  
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Bientôt disponible !",
     "CATCHY_PHRASE_1": "Plus d'erreurs, de problèmes matériels, de compromis sur la qualité ou de longs temps de chargement !",
@@ -339,5 +341,17 @@
       "TITLE": "Vous êtes prêt !",
       "DESCRIPTION": "Vous êtes prêt à commencer à améliorer des images avec Upscayl !"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Supprime l'arrière-plan avec un modèle d'IA. Quelques secondes par image.",
+    "BACKGROUND": {
+      "TITLE": "Arrière-plan",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Couleur unie (JPG)"
+    },
+    "START_BUTTON_TITLE": "Supprimer l'arrière-plan",
+    "IN_PROGRESS_BUTTON_TITLE": "Suppression...",
+    "PROGRESS_TITLE": "Suppression de l'arrière-plan ({current}/{total})"
   }
 }

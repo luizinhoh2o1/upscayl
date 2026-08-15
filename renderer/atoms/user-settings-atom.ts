@@ -96,6 +96,15 @@ export const userStatsAtom = atomWithStorage("userStats", {
   lastUsedAt: 0,
 });
 
+/**
+ * Background to paint behind a cut out image, as a hex color. null keeps the
+ * transparency, which is what forces PNG on the way out.
+ */
+export const nobgBackgroundAtom = atomWithStorage<string | null>(
+  "nobgBackground",
+  null,
+);
+
 export const copyMetadataAtom = atomWithStorage<boolean>(
   "copyMetadata",
   false,

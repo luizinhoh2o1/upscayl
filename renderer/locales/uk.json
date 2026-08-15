@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Налаштування",
-    "CHANGE_LANGUAGE": { "TITLE": "Змінити мову" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Змінити мову"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Стиснення зображень",
       "DESCRIPTION": "Стиснення PNG є безвтратним, тому воно може не значно зменшити розмір файлу, а вищі значення стиснення можуть вплинути на продуктивність. Стиснення JPG та WebP є втратним."
@@ -307,7 +309,7 @@
       "TITLE": "Попередження про метадані",
       "DESCRIPTION": "На деяких системах метадані можуть не відображатися в форматах, відмінних від JPG. За потреби використовуйте спеціальні інструменти для перегляду метаданих."
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Скоро!",
     "CATCHY_PHRASE_1": "Більше жодних помилок, проблем з обладнанням, компромісів з якістю чи довгого очікування!",
@@ -339,5 +341,17 @@
       "TITLE": "Все готово!",
       "DESCRIPTION": "Ви готові почати покращувати зображення з Upscayl!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

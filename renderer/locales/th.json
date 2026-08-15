@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "การตั้งค่า",
-    "CHANGE_LANGUAGE": { "TITLE": "เปลี่ยนภาษา" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "เปลี่ยนภาษา"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "การบีบอัดรูป",
       "DESCRIPTION": "การบีบอัด PNG จะไม่มีการสูญเสียข้อมูล ซึ่งอาจไม่ช่วยลดขนาดของไฟล์ได้มากนัก และการบีบอัดด้วยค่าที่สูงอาจส่งผลต่อประสิทธิภาพ ส่วนการบีบอัดด้วย JPG และ WebP จะเกิดการสูญเสียข้อมูล"
@@ -339,5 +341,17 @@
       "TITLE": "คุณพร้อมแล้ว!",
       "DESCRIPTION": "คุณพร้อมที่จะเริ่มการขยายรูปด้วย Upscayl แล้ว!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

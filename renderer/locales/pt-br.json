@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Configurações",
-    "CHANGE_LANGUAGE": { "TITLE": "Alterar idioma" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Alterar idioma"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compressão de imagem",
       "DESCRIPTION": "A compressão PNG é sem perdas, então pode não reduzir muito o tamanho do arquivo, e valores altos de compressão podem afetar o desempenho. As compressões JPG e WebP são com perdas."
@@ -339,5 +341,17 @@
       "TITLE": "Tudo pronto!",
       "DESCRIPTION": "Você já pode começar a ampliar imagens com o Upscayl!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Remove o fundo usando um modelo de IA. Demora alguns segundos por imagem.",
+    "BACKGROUND": {
+      "TITLE": "Fundo",
+      "TRANSPARENT": "Transparente (PNG)",
+      "SOLID": "Cor sólida (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remover Fundo",
+    "IN_PROGRESS_BUTTON_TITLE": "Removendo...",
+    "PROGRESS_TITLE": "Removendo fundo ({current}/{total})"
   }
 }

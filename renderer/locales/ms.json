@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Tetapan",
-    "CHANGE_LANGUAGE": { "TITLE": "Tukar Bahasa" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Tukar Bahasa"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Pemampatan Imej",
       "DESCRIPTION": "Pemampatan PNG tidak menghilangkan data, jadi ia mungkin tidak mengurangkan saiz fail dengan ketara dan nilai pemampatan yang lebih tinggi mungkin menjejaskan prestasi. Pemampatan JPG dan WebP menghilangkan sebahagian data."
@@ -339,5 +341,17 @@
       "TITLE": "Anda Sudah Bersedia!",
       "DESCRIPTION": "Anda sudah bersedia untuk mula meningkatkan saiz imej dengan Upscayl!"
     }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BACKGROUND": {
+      "TITLE": "Background",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Solid color (JPG)"
+    },
+    "START_BUTTON_TITLE": "Remove Background",
+    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
+    "PROGRESS_TITLE": "Removing background ({current}/{total})"
   }
 }

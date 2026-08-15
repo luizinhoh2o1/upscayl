@@ -21,19 +21,23 @@ import {
   userStatsAtom,
   ttaModeAtom,
   copyMetadataAtom,
+  nobgBackgroundAtom,
 } from "../../atoms/user-settings-atom";
 import useLogger from "../hooks/use-logger";
 import {
   BatchUpscaylPayload,
   DoubleUpscaylPayload,
   ImageUpscaylPayload,
+  RemoveBackgroundPayload,
 } from "@common/types/types";
+import hexToRgb from "@common/hex-to-rgb";
 import { useToast } from "@/components/ui/use-toast";
 import UpscaylSteps from "./upscayl-tab/upscayl-steps";
+import NoBGTab from "./nobg-tab";
 import SettingsTab from "./settings-tab";
 import Footer from "../footer";
 import { NewsModal } from "../news-modal";
-import Tabs from "../tabs";
+import Tabs, { TAB } from "../tabs";
 import Header from "../header";
 import { ChevronLeftIcon } from "lucide-react";
 import { logAtom } from "@/atoms/log-atom";
@@ -42,6 +46,29 @@ import { isValidTileSize, MIN_TILE_SIZE } from "@common/tile-size";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
 import UpscaylLogo from "./upscayl-logo";
+
+/**
+ * Locks every control of a tab while an image is being processed: changing a
+ * setting mid-run would not apply to it, and starting a second run is refused
+ * by the backend anyway. A fieldset disables its form controls natively, so no
+ * component needs to know about it.
+ *
+ * Kept separate from Sidebar so the progress ticks re-render only this wrapper,
+ * not the whole panel.
+ */
+const DisabledWhileUpscaling = ({ children }: { children: React.ReactNode }) => {
+  const progress = useAtomValue(progressAtom);
+
+  return (
+    <fieldset
+      disabled={progress.length > 0}
+      aria-busy={progress.length > 0}
+      className="flex min-h-0 min-w-0 flex-1 flex-col disabled:opacity-60"
+    >
+      {children}
+    </fieldset>
+  );
+};
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -95,6 +122,7 @@ const Sidebar = ({
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);
   const [copyMetadata] = useAtom(copyMetadataAtom);
+  const nobgBackground = useAtomValue(nobgBackgroundAtom);
 
   // The full log stream lives here, so mirror new lines into the main process:
   // that is what feeds the separate log window.
@@ -227,6 +255,33 @@ const Sidebar = ({
     }
   };
 
+  const removeBackgroundHandler = async () => {
+    const source = batchMode ? batchFolderPath : imagePath;
+    if (source === "") {
+      toast({
+        title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
+        description: t("ERRORS.NO_IMAGE_ERROR.DESCRIPTION"),
+      });
+      logit("[INVALID] No valid image selected");
+      return;
+    }
+
+    setUpscaledImagePath("");
+    setUpscaledBatchFolderPath("");
+    setProgress(t("APP.PROGRESS.WAIT_TITLE"));
+
+    window.electron.send<RemoveBackgroundPayload>(
+      ELECTRON_COMMANDS.REMOVE_BACKGROUND,
+      {
+        imagePath: source,
+        outputPath,
+        batchMode,
+        backgroundColor: hexToRgb(nobgBackground),
+      },
+    );
+    logit("[RUN] REMOVE_BACKGROUND");
+  };
+
   return (
     <>
       {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
@@ -265,36 +320,53 @@ const Sidebar = ({
 
         <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
 
-        {selectedTab === 0 && (
-          <UpscaylSteps
-            selectImageHandler={selectImageHandler}
-            selectFolderHandler={selectFolderHandler}
-            upscaylHandler={upscaylHandler}
-            batchMode={batchMode}
-            setBatchMode={setBatchMode}
-            imagePath={imagePath}
-            doubleUpscayl={doubleUpscayl}
-            setDoubleUpscayl={setDoubleUpscayl}
-            dimensions={dimensions}
-            setGpuId={setGpuId}
-            setSaveImageAs={setSaveImageAs}
-          />
+        {selectedTab === TAB.UPSCAYL && (
+          <DisabledWhileUpscaling>
+            <UpscaylSteps
+              selectImageHandler={selectImageHandler}
+              selectFolderHandler={selectFolderHandler}
+              upscaylHandler={upscaylHandler}
+              batchMode={batchMode}
+              setBatchMode={setBatchMode}
+              imagePath={imagePath}
+              doubleUpscayl={doubleUpscayl}
+              setDoubleUpscayl={setDoubleUpscayl}
+              dimensions={dimensions}
+              setGpuId={setGpuId}
+              setSaveImageAs={setSaveImageAs}
+            />
+          </DisabledWhileUpscaling>
         )}
 
-        {selectedTab === 1 && (
-          <SettingsTab
-            batchMode={batchMode}
-            compression={compression}
-            setCompression={setCompression}
-            gpuId={gpuId}
-            setGpuId={setGpuId}
-            saveImageAs={saveImageAs}
-            setSaveImageAs={setSaveImageAs}
-            logData={logData}
-            show={showCloudModal}
-            setShow={setShowCloudModal}
-            setDontShowCloudModal={setDontShowCloudModal}
-          />
+        {selectedTab === TAB.NOBG && (
+          <DisabledWhileUpscaling>
+            <NoBGTab
+              selectImageHandler={selectImageHandler}
+              selectFolderHandler={selectFolderHandler}
+              removeBackgroundHandler={removeBackgroundHandler}
+              batchMode={batchMode}
+              setBatchMode={setBatchMode}
+              imagePath={imagePath}
+            />
+          </DisabledWhileUpscaling>
+        )}
+
+        {selectedTab === TAB.SETTINGS && (
+          <DisabledWhileUpscaling>
+            <SettingsTab
+              batchMode={batchMode}
+              compression={compression}
+              setCompression={setCompression}
+              gpuId={gpuId}
+              setGpuId={setGpuId}
+              saveImageAs={saveImageAs}
+              setSaveImageAs={setSaveImageAs}
+              logData={logData}
+              show={showCloudModal}
+              setShow={setShowCloudModal}
+              setDontShowCloudModal={setDontShowCloudModal}
+            />
+          </DisabledWhileUpscaling>
         )}
         <Footer />
       </div>

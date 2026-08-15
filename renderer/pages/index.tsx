@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import { useAtomValue, useSetAtom } from "jotai";
 import { customModelIdsAtom } from "../atoms/models-list-atom";
@@ -102,6 +102,11 @@ const Home = () => {
       resetImagePaths();
     }
   };
+
+  // The listeners below are registered once, so reading batchMode from the
+  // closure would give whatever it was at mount. A ref stays current.
+  const batchModeRef = useRef(batchMode);
+  batchModeRef.current = batchMode;
 
   // ELECTRON EVENT LISTENERS
   useEffect(() => {
@@ -304,6 +309,47 @@ const Home = () => {
               (new Date().getTime() - prev.lastUsedAt)) /
             (prev.totalUpscayls + 1),
         }));
+      },
+    );
+    // BACKGROUND REMOVAL PROGRESS
+    window.electron.on(
+      ELECTRON_COMMANDS.REMOVE_BACKGROUND_PROGRESS,
+      (_, data: { current: number; total: number; file: string }) => {
+        setProgress(
+          t("NOBG.PROGRESS_TITLE", {
+            current: String(data.current),
+            total: String(data.total),
+          }),
+        );
+        logit(`[PROGRESS] REMOVE_BACKGROUND_PROGRESS: `, data.file);
+      },
+    );
+    // BACKGROUND REMOVAL DONE
+    window.electron.on(
+      ELECTRON_COMMANDS.REMOVE_BACKGROUND_DONE,
+      (_, data: string) => {
+        setProgress("");
+        // The cut out sits in the same viewer the upscaler uses, so a folder
+        // run lands on the "open folder" screen and a single image on the
+        // before/after view.
+        if (batchModeRef.current) {
+          setUpscaledBatchFolderPath(data);
+        } else {
+          setUpscaledImagePath(data);
+        }
+        logit(`[DONE] REMOVE_BACKGROUND_DONE: `, data);
+      },
+    );
+    // BACKGROUND REMOVAL ERROR
+    window.electron.on(
+      ELECTRON_COMMANDS.REMOVE_BACKGROUND_ERROR,
+      (_, data: string) => {
+        setProgress("");
+        toast({
+          title: t("ERRORS.GENERIC_ERROR.TITLE"),
+          description: data,
+        });
+        logit(`[ERROR] REMOVE_BACKGROUND_ERROR: `, data);
       },
     );
     // CUSTOM FOLDER LISTENER
