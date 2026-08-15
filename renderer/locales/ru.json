@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Удаляет фон с помощью модели ИИ. Занимает несколько секунд на изображение.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "Пакетный NoBG",
+      "DESCRIPTION": "Фон будет удалён сразу у всех файлов в папке"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Шаг 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Шаг 2",
+      "TITLE": "Фон",
+      "TRANSPARENT": "Прозрачный (PNG)",
+      "SOLID": "Сплошной цвет (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Шаг 3"
+    },
+    "START_STEP_TITLE": "Шаг 4",
+    "START_BUTTON_TITLE": "Удалить фон",
+    "IN_PROGRESS_BUTTON_TITLE": "Удаление...",
+    "PROGRESS_TITLE": "Удаление фона ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "В {path} не найдено поддерживаемых изображений",
+      "NO_FOREGROUND": "В {file} не найден объект",
+      "SKIPPED": "Объект не найден в изображениях ({count}): {files}",
+      "FINISHED": "Удаление фона завершено"
     }
   }
 }

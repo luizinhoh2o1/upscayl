@@ -32,6 +32,19 @@ export type RemoveBackgroundPayload = {
   batchMode: boolean;
   /** null keeps transparency, which forces a PNG output. */
   backgroundColor: { r: number; g: number; b: number } | null;
+  /**
+   * Anything the user will read, already translated: the main process has no
+   * access to the locale, so it only fills in the placeholders.
+   */
+  messages: {
+    /** {path} */
+    noSupportedImages: string;
+    /** {file} */
+    noForeground: string;
+    /** {count}, {files} */
+    skipped: string;
+    finished: string;
+  };
 };
 
 export type ImageUpscaylPayload = {

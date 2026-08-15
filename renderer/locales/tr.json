@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Arka planı bir yapay zeka modeliyle kaldırır. Görsel başına birkaç saniye sürer.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "Toplu NoBG",
+      "DESCRIPTION": "Bir klasördeki tüm dosyaların arka planı tek seferde kaldırılır"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "1. Adım"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "2. Adım",
+      "TITLE": "Arka plan",
+      "TRANSPARENT": "Saydam (PNG)",
+      "SOLID": "Düz renk (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "3. Adım"
+    },
+    "START_STEP_TITLE": "4. Adım",
+    "START_BUTTON_TITLE": "Arka Planı Kaldır",
+    "IN_PROGRESS_BUTTON_TITLE": "Kaldırılıyor...",
+    "PROGRESS_TITLE": "Arka plan kaldırılıyor ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "{path} içinde desteklenen görsel bulunamadı",
+      "NO_FOREGROUND": "{file} içinde bir özne bulunamadı",
+      "SKIPPED": "{count} görselde özne bulunamadı: {files}",
+      "FINISHED": "Arka plan kaldırma tamamlandı"
     }
   }
 }

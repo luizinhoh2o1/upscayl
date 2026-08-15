@@ -346,17 +346,31 @@
   "NOBG": {
     "TAB_TITLE": "NoBG",
     "DESCRIPTION": "Elimina el fondo con un modelo de IA. Tarda unos segundos por imagen.",
+    "BATCH_MODE": {
+      "TITLE": "NoBG por lotes",
+      "DESCRIPTION": "Esto eliminará el fondo de todos los archivos de una carpeta a la vez"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Paso 1"
+    },
     "BACKGROUND": {
+      "STEP_TITLE": "Paso 2",
       "TITLE": "Fondo",
       "TRANSPARENT": "Transparente (PNG)",
       "SOLID": "Color sólido (JPG)"
     },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Paso 3"
+    },
+    "START_STEP_TITLE": "Paso 4",
     "START_BUTTON_TITLE": "Eliminar Fondo",
     "IN_PROGRESS_BUTTON_TITLE": "Eliminando...",
-    "PROGRESS_TITLE": "Eliminando fondo ({current}/{total})",
-    "BATCH_MODE": {
-      "TITLE": "NoBG por lotes",
-      "DESCRIPTION": "Esto eliminará el fondo de todas las imágenes de una carpeta a la vez"
+    "PROGRESS_TITLE": "Eliminando el fondo ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "No se encontró ninguna imagen compatible en {path}",
+      "NO_FOREGROUND": "No se encontró ningún sujeto en {file}",
+      "SKIPPED": "No se encontró ningún sujeto en {count} imagen(es): {files}",
+      "FINISHED": "Eliminación de fondo finalizada"
     }
   }
 }

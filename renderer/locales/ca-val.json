@@ -345,18 +345,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Elimina el fons amb un model d'IA. Triga uns segons per imatge.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "NoBG per lots",
+      "DESCRIPTION": "Això eliminarà el fons de tots els fitxers d'una carpeta alhora"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Pas 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Pas 2",
+      "TITLE": "Fons",
+      "TRANSPARENT": "Transparent (PNG)",
+      "SOLID": "Color sòlid (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Pas 3"
+    },
+    "START_STEP_TITLE": "Pas 4",
+    "START_BUTTON_TITLE": "Elimina el fons",
+    "IN_PROGRESS_BUTTON_TITLE": "Eliminant...",
+    "PROGRESS_TITLE": "Eliminant el fons ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "No s'ha trobat cap imatge compatible a {path}",
+      "NO_FOREGROUND": "No s'ha trobat cap subjecte a {file}",
+      "SKIPPED": "No s'ha trobat cap subjecte en {count} imatges: {files}",
+      "FINISHED": "Eliminació del fons finalitzada"
     }
   }
 }

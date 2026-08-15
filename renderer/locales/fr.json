@@ -345,17 +345,31 @@
   "NOBG": {
     "TAB_TITLE": "NoBG",
     "DESCRIPTION": "Supprime l'arrière-plan avec un modèle d'IA. Quelques secondes par image.",
+    "BATCH_MODE": {
+      "TITLE": "NoBG par lot",
+      "DESCRIPTION": "Cela supprimera l'arrière-plan de tous les fichiers d'un dossier en une seule fois"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Étape 1"
+    },
     "BACKGROUND": {
+      "STEP_TITLE": "Étape 2",
       "TITLE": "Arrière-plan",
       "TRANSPARENT": "Transparent (PNG)",
       "SOLID": "Couleur unie (JPG)"
     },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Étape 3"
+    },
+    "START_STEP_TITLE": "Étape 4",
     "START_BUTTON_TITLE": "Supprimer l'arrière-plan",
     "IN_PROGRESS_BUTTON_TITLE": "Suppression...",
     "PROGRESS_TITLE": "Suppression de l'arrière-plan ({current}/{total})",
-    "BATCH_MODE": {
-      "TITLE": "NoBG par lot",
-      "DESCRIPTION": "Cela supprimera l'arrière-plan de tous les fichiers d'un dossier en une seule fois"
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Aucune image prise en charge trouvée dans {path}",
+      "NO_FOREGROUND": "Aucun sujet trouvé dans {file}",
+      "SKIPPED": "Aucun sujet trouvé dans {count} image(s) : {files}",
+      "FINISHED": "Suppression de l'arrière-plan terminée"
     }
   }
 }

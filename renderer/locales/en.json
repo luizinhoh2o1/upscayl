@@ -345,17 +345,31 @@
   "NOBG": {
     "TAB_TITLE": "NoBG",
     "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
+    "BATCH_MODE": {
+      "TITLE": "Batch NoBG",
+      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Step 1"
+    },
     "BACKGROUND": {
+      "STEP_TITLE": "Step 2",
       "TITLE": "Background",
       "TRANSPARENT": "Transparent (PNG)",
       "SOLID": "Solid color (JPG)"
     },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Step 3"
+    },
+    "START_STEP_TITLE": "Step 4",
     "START_BUTTON_TITLE": "Remove Background",
     "IN_PROGRESS_BUTTON_TITLE": "Removing...",
     "PROGRESS_TITLE": "Removing background ({current}/{total})",
-    "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "No supported image was found in {path}",
+      "NO_FOREGROUND": "No subject was found in {file}",
+      "SKIPPED": "No subject was found in {count} image(s): {files}",
+      "FINISHED": "Background removal finished"
     }
   }
 }

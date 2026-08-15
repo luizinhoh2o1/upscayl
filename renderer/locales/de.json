@@ -345,17 +345,31 @@
   "NOBG": {
     "TAB_TITLE": "NoBG",
     "DESCRIPTION": "Entfernt den Hintergrund mit einem KI-Modell. Einige Sekunden pro Bild.",
+    "BATCH_MODE": {
+      "TITLE": "Batch-NoBG",
+      "DESCRIPTION": "Hiermit wird der Hintergrund aller Dateien in einem Ordner auf einmal entfernt"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Schritt 1"
+    },
     "BACKGROUND": {
+      "STEP_TITLE": "Schritt 2",
       "TITLE": "Hintergrund",
       "TRANSPARENT": "Transparent (PNG)",
       "SOLID": "Volltonfarbe (JPG)"
     },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Schritt 3"
+    },
+    "START_STEP_TITLE": "Schritt 4",
     "START_BUTTON_TITLE": "Hintergrund entfernen",
     "IN_PROGRESS_BUTTON_TITLE": "Wird entfernt...",
     "PROGRESS_TITLE": "Hintergrund wird entfernt ({current}/{total})",
-    "BATCH_MODE": {
-      "TITLE": "Batch-NoBG",
-      "DESCRIPTION": "Hiermit wird der Hintergrund aller Dateien in einem Ordner auf einmal entfernt"
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Kein unterstütztes Bild in {path} gefunden",
+      "NO_FOREGROUND": "Kein Motiv in {file} gefunden",
+      "SKIPPED": "Kein Motiv in {count} Bild(ern) gefunden: {files}",
+      "FINISHED": "Hintergrundentfernung abgeschlossen"
     }
   }
 }

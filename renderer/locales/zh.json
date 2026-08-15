@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "使用 AI 模型移除背景，每张图片需要几秒钟。",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "批量 NoBG",
+      "DESCRIPTION": "一次性移除文件夹内所有文件的背景"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "第一步"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "第二步",
+      "TITLE": "背景",
+      "TRANSPARENT": "透明 (PNG)",
+      "SOLID": "纯色 (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "第三步"
+    },
+    "START_STEP_TITLE": "第四步",
+    "START_BUTTON_TITLE": "移除背景",
+    "IN_PROGRESS_BUTTON_TITLE": "正在移除...",
+    "PROGRESS_TITLE": "正在移除背景 ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "在 {path} 中未找到受支持的图片",
+      "NO_FOREGROUND": "在 {file} 中未找到主体",
+      "SKIPPED": "在 {count} 张图片中未找到主体：{files}",
+      "FINISHED": "背景移除完成"
     }
   }
 }

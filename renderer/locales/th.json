@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "ลบพื้นหลังด้วยโมเดล AI ใช้เวลาไม่กี่วินาทีต่อภาพ",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "NoBG แบบกลุ่ม",
+      "DESCRIPTION": "จะลบพื้นหลังของไฟล์ทั้งหมดในโฟลเดอร์พร้อมกัน"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "ขั้นตอนที่ 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "ขั้นตอนที่ 2",
+      "TITLE": "พื้นหลัง",
+      "TRANSPARENT": "โปร่งใส (PNG)",
+      "SOLID": "สีทึบ (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "ขั้นตอนที่ 3"
+    },
+    "START_STEP_TITLE": "ขั้นตอนที่ 4",
+    "START_BUTTON_TITLE": "ลบพื้นหลัง",
+    "IN_PROGRESS_BUTTON_TITLE": "กำลังลบ...",
+    "PROGRESS_TITLE": "กำลังลบพื้นหลัง ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "ไม่พบรูปภาพที่รองรับใน {path}",
+      "NO_FOREGROUND": "ไม่พบวัตถุใน {file}",
+      "SKIPPED": "ไม่พบวัตถุใน {count} รูป: {files}",
+      "FINISHED": "ลบพื้นหลังเสร็จสิ้น"
     }
   }
 }

@@ -77,7 +77,7 @@ const NoBGTab = ({
 
       {/* STEP 1 */}
       <div className="animate-step-in">
-        <p className="step-heading">{t("APP.FILE_SELECTION.TITLE")}</p>
+        <p className="step-heading">{t("NOBG.FILE_SELECTION.TITLE")}</p>
         <button
           className="btn btn-primary"
           onClick={!batchMode ? selectImageHandler : selectFolderHandler}
@@ -92,7 +92,10 @@ const NoBGTab = ({
 
       {/* STEP 2 */}
       <div className="animate-step-in flex flex-col gap-2">
-        <p className="step-heading">{t("NOBG.BACKGROUND.TITLE")}</p>
+        <div>
+          <p className="step-heading">{t("NOBG.BACKGROUND.STEP_TITLE")}</p>
+          <p className="text-sm">{t("NOBG.BACKGROUND.TITLE")}</p>
+        </div>
 
         <label className="flex cursor-pointer items-center gap-2 text-sm">
           <input
@@ -124,7 +127,9 @@ const NoBGTab = ({
 
       {/* STEP 3 */}
       <div className="animate-step-in">
-        <p className="step-heading">{t("APP.OUTPUT_PATH_SELECTION.TITLE")}</p>
+        <p className="step-heading">
+          {t("NOBG.OUTPUT_PATH_SELECTION.TITLE")}
+        </p>
         {!outputPath && FEATURE_FLAGS.APP_STORE_BUILD && (
           <div className="mb-2 text-xs">
             <span className="rounded-btn bg-base-200 px-2 font-medium uppercase text-base-content/50">
@@ -144,6 +149,7 @@ const NoBGTab = ({
 
       {/* STEP 4 */}
       <div className="animate-step-in">
+        <p className="step-heading">{t("NOBG.START_STEP_TITLE")}</p>
         <button
           className="btn btn-secondary"
           onClick={

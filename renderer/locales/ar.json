@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "يزيل الخلفية باستخدام نموذج ذكاء اصطناعي. يستغرق بضع ثوانٍ لكل صورة.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "NoBG دفعة واحدة",
+      "DESCRIPTION": "سيؤدي هذا إلى إزالة خلفية جميع الملفات في مجلد دفعة واحدة"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "الخطوة الأولة"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "الخطوة الثانية",
+      "TITLE": "الخلفية",
+      "TRANSPARENT": "شفافة (PNG)",
+      "SOLID": "لون خالص (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "الخطوة الثالثة"
+    },
+    "START_STEP_TITLE": "خطوة رابعة",
+    "START_BUTTON_TITLE": "إزالة الخلفية",
+    "IN_PROGRESS_BUTTON_TITLE": "جارٍ الإزالة...",
+    "PROGRESS_TITLE": "جارٍ إزالة الخلفية ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "لم يتم العثور على صورة مدعومة في {path}",
+      "NO_FOREGROUND": "لم يتم العثور على موضوع في {file}",
+      "SKIPPED": "لم يتم العثور على موضوع في {count} صورة: {files}",
+      "FINISHED": "اكتملت إزالة الخلفية"
     }
   }
 }

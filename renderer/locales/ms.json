@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Membuang latar belakang menggunakan model AI. Mengambil beberapa saat bagi setiap imej.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "NoBG pukal",
+      "DESCRIPTION": "Ini akan membuang latar belakang semua fail dalam satu folder sekali gus"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Langkah 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Langkah 2",
+      "TITLE": "Latar belakang",
+      "TRANSPARENT": "Lutsinar (PNG)",
+      "SOLID": "Warna pejal (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Langkah 3"
+    },
+    "START_STEP_TITLE": "Langkah 4",
+    "START_BUTTON_TITLE": "Buang Latar Belakang",
+    "IN_PROGRESS_BUTTON_TITLE": "Membuang...",
+    "PROGRESS_TITLE": "Membuang latar belakang ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Tiada imej disokong ditemui dalam {path}",
+      "NO_FOREGROUND": "Tiada subjek ditemui dalam {file}",
+      "SKIPPED": "Tiada subjek ditemui dalam {count} imej: {files}",
+      "FINISHED": "Pembuangan latar belakang selesai"
     }
   }
 }

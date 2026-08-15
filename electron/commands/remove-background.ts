@@ -17,6 +17,13 @@ const SUPPORTED = [".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"];
 const isSupported = (file: string) =>
   SUPPORTED.includes(parse(file).ext.toLowerCase());
 
+/** The renderer hands over translated text; only the values are missing. */
+const fill = (template: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce(
+    (text, [key, value]) => text.replace(`{${key}}`, String(value)),
+    template,
+  );
+
 const removeBackgroundCommand = async (
   event,
   payload: RemoveBackgroundPayload,
@@ -41,7 +48,7 @@ const removeBackgroundCommand = async (
     logit("[ERROR] No supported image found in: ", inputPath);
     mainWindow.webContents.send(
       ELECTRON_COMMANDS.REMOVE_BACKGROUND_ERROR,
-      `No supported image found in ${inputPath}`,
+      fill(payload.messages.noSupportedImages, { path: inputPath }),
     );
     return;
   }
@@ -95,7 +102,11 @@ const removeBackgroundCommand = async (
       logit("[ERROR] Background removal failed: ", error);
       mainWindow.webContents.send(
         ELECTRON_COMMANDS.REMOVE_BACKGROUND_ERROR,
-        error instanceof Error ? error.message : String(error),
+        error instanceof NoForegroundError
+          ? fill(payload.messages.noForeground, { file: parse(file).base })
+          : error instanceof Error
+            ? error.message
+            : String(error),
       );
       return;
     }
@@ -105,11 +116,14 @@ const removeBackgroundCommand = async (
     logit("[NOBG] Skipped files: ", skipped);
     mainWindow.webContents.send(
       ELECTRON_COMMANDS.UPSCAYL_WARNING,
-      `No foreground was found in ${skipped.length} image(s): ${skipped.join(", ")}`,
+      fill(payload.messages.skipped, {
+        count: skipped.length,
+        files: skipped.join(", "),
+      }),
     );
   }
 
-  showNotification("Upscayl", "Background removal finished");
+  showNotification("Upscayl", payload.messages.finished);
   mainWindow.webContents.send(
     ELECTRON_COMMANDS.REMOVE_BACKGROUND_DONE,
     payload.batchMode ? outputFolder : lastOutput,

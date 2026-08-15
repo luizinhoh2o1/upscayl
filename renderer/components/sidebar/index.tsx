@@ -277,6 +277,12 @@ const Sidebar = ({
         outputPath,
         batchMode,
         backgroundColor: hexToRgb(nobgBackground),
+        messages: {
+          noSupportedImages: t("NOBG.MESSAGES.NO_SUPPORTED_IMAGES"),
+          noForeground: t("NOBG.MESSAGES.NO_FOREGROUND"),
+          skipped: t("NOBG.MESSAGES.SKIPPED"),
+          finished: t("NOBG.MESSAGES.FINISHED"),
+        },
       },
     );
     logit("[RUN] REMOVE_BACKGROUND");

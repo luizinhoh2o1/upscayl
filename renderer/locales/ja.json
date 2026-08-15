@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "AIモデルで背景を削除します。1枚あたり数秒かかります。",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "一括NoBG",
+      "DESCRIPTION": "フォルダー内のすべてのファイルの背景を一度に削除します"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "ステップ 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "ステップ 2",
+      "TITLE": "背景",
+      "TRANSPARENT": "透明 (PNG)",
+      "SOLID": "単色 (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "ステップ 3"
+    },
+    "START_STEP_TITLE": "ステップ 4",
+    "START_BUTTON_TITLE": "背景を削除",
+    "IN_PROGRESS_BUTTON_TITLE": "削除中...",
+    "PROGRESS_TITLE": "背景を削除中 ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "{path} に対応する画像が見つかりません",
+      "NO_FOREGROUND": "{file} で被写体が見つかりません",
+      "SKIPPED": "{count} 枚の画像で被写体が見つかりません: {files}",
+      "FINISHED": "背景の削除が完了しました"
     }
   }
 }

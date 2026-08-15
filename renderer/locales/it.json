@@ -345,17 +345,31 @@
   "NOBG": {
     "TAB_TITLE": "NoBG",
     "DESCRIPTION": "Rimuove lo sfondo con un modello di IA. Richiede alcuni secondi per immagine.",
+    "BATCH_MODE": {
+      "TITLE": "NoBG batch",
+      "DESCRIPTION": "Ciò rimuoverà lo sfondo di tutti i file in una cartella contemporaneamente"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Fase 1"
+    },
     "BACKGROUND": {
+      "STEP_TITLE": "Fase 2",
       "TITLE": "Sfondo",
       "TRANSPARENT": "Trasparente (PNG)",
       "SOLID": "Colore pieno (JPG)"
     },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Fase 3"
+    },
+    "START_STEP_TITLE": "Fase 4",
     "START_BUTTON_TITLE": "Rimuovi Sfondo",
     "IN_PROGRESS_BUTTON_TITLE": "Rimozione...",
     "PROGRESS_TITLE": "Rimozione dello sfondo ({current}/{total})",
-    "BATCH_MODE": {
-      "TITLE": "NoBG batch",
-      "DESCRIPTION": "Ciò rimuoverà lo sfondo di tutti i file in una cartella contemporaneamente"
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Nessuna immagine supportata trovata in {path}",
+      "NO_FOREGROUND": "Nessun soggetto trovato in {file}",
+      "SKIPPED": "Nessun soggetto trovato in {count} immagine/i: {files}",
+      "FINISHED": "Rimozione dello sfondo completata"
     }
   }
 }

@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Xóa nền bằng mô hình AI. Mất vài giây cho mỗi ảnh.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "NoBG hàng loạt",
+      "DESCRIPTION": "Thao tác này sẽ xóa nền của tất cả tệp trong một thư mục cùng lúc"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Bước 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Bước 2",
+      "TITLE": "Nền",
+      "TRANSPARENT": "Trong suốt (PNG)",
+      "SOLID": "Màu đặc (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Bước 3"
+    },
+    "START_STEP_TITLE": "Bước 4",
+    "START_BUTTON_TITLE": "Xóa Nền",
+    "IN_PROGRESS_BUTTON_TITLE": "Đang xóa...",
+    "PROGRESS_TITLE": "Đang xóa nền ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Không tìm thấy ảnh được hỗ trợ trong {path}",
+      "NO_FOREGROUND": "Không tìm thấy chủ thể trong {file}",
+      "SKIPPED": "Không tìm thấy chủ thể trong {count} ảnh: {files}",
+      "FINISHED": "Đã xóa nền xong"
     }
   }
 }

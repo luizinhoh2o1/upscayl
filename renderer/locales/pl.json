@@ -344,18 +344,32 @@
   },
   "NOBG": {
     "TAB_TITLE": "NoBG",
-    "DESCRIPTION": "Removes the background using an AI model. Takes a few seconds per image.",
-    "BACKGROUND": {
-      "TITLE": "Background",
-      "TRANSPARENT": "Transparent (PNG)",
-      "SOLID": "Solid color (JPG)"
-    },
-    "START_BUTTON_TITLE": "Remove Background",
-    "IN_PROGRESS_BUTTON_TITLE": "Removing...",
-    "PROGRESS_TITLE": "Removing background ({current}/{total})",
+    "DESCRIPTION": "Usuwa tło za pomocą modelu SI. Zajmuje kilka sekund na obraz.",
     "BATCH_MODE": {
-      "TITLE": "Batch NoBG",
-      "DESCRIPTION": "This will remove the background of all files in a folder at once"
+      "TITLE": "Wsadowe NoBG",
+      "DESCRIPTION": "Tło zostanie usunięte ze wszystkich plików w folderze naraz"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Krok 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Krok 2",
+      "TITLE": "Tło",
+      "TRANSPARENT": "Przezroczyste (PNG)",
+      "SOLID": "Jednolity kolor (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Krok 3"
+    },
+    "START_STEP_TITLE": "Krok 4",
+    "START_BUTTON_TITLE": "Usuń tło",
+    "IN_PROGRESS_BUTTON_TITLE": "Usuwanie...",
+    "PROGRESS_TITLE": "Usuwanie tła ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Nie znaleziono obsługiwanego obrazu w {path}",
+      "NO_FOREGROUND": "Nie znaleziono obiektu w {file}",
+      "SKIPPED": "Nie znaleziono obiektu na {count} obrazach: {files}",
+      "FINISHED": "Usuwanie tła zakończone"
     }
   }
 }
