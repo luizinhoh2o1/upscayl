@@ -1,4 +1,10 @@
-import { join, parse } from "path";
+import { dirname, join, parse } from "path";
+import { createWriteStream, existsSync } from "fs";
+import { mkdir, rename } from "fs/promises";
+import { Readable } from "stream";
+import { pipeline } from "stream/promises";
+import type { ReadableStream as NodeReadableStream } from "stream/web";
+import { app, net } from "electron";
 import sharp from "sharp";
 import * as ort from "onnxruntime-node";
 import { modelsPath } from "./get-resource-paths";
@@ -37,12 +43,48 @@ const STD = [0.229, 0.224, 0.225];
 const EDGE_SLOPE = 2.5;
 const EDGE_OFFSET = -191;
 
-let session: ort.InferenceSession | null = null;
+/**
+ * The model is 224MB, over GitHub's 100MB file limit, so unlike the upscaling
+ * models it is not committed. A copy in resources/models (dev, or a build that
+ * bundles it) wins; otherwise it is downloaded once into userData.
+ */
+const MODEL_URL =
+  "https://github.com/luizinhoh2o1/upscayl/releases/download/models-birefnet-v1/birefnet-lite.onnx";
 
-const getSession = async () => {
-  if (!session) {
-    session = await ort.InferenceSession.create(join(modelsPath, MODEL_FILE));
+const resolveModelPath = async () => {
+  const bundled = join(modelsPath, MODEL_FILE);
+  if (existsSync(bundled)) return bundled;
+
+  const cached = join(app.getPath("userData"), "models", MODEL_FILE);
+  if (existsSync(cached)) return cached;
+
+  logit("⬇️ Downloading background removal model: ", MODEL_URL);
+  const response = await net.fetch(MODEL_URL);
+  if (!response.ok || !response.body) {
+    throw new Error(`Model download failed: HTTP ${response.status}`);
   }
+  await mkdir(dirname(cached), { recursive: true });
+  // Written to .part first so an interrupted download is never mistaken for the model.
+  const partial = `${cached}.part`;
+  await pipeline(
+    Readable.fromWeb(response.body as NodeReadableStream),
+    createWriteStream(partial),
+  );
+  await rename(partial, cached);
+  logit("✅ Model saved to ", cached);
+  return cached;
+};
+
+// The promise is cached so a batch run doesn't start one download per image.
+let session: Promise<ort.InferenceSession> | null = null;
+
+const getSession = () => {
+  session ??= resolveModelPath()
+    .then((path) => ort.InferenceSession.create(path))
+    .catch((error) => {
+      session = null; // let the next image retry
+      throw error;
+    });
   return session;
 };
 
