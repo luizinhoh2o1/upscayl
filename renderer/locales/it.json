@@ -2,18 +2,20 @@
   "TITLE": "Upscayl",
   "INTRO": "Presentazione di Upscayl Cloud !",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Metti una stella su GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Metti una stella su GitHub",
     "DESCRIPTION": "Campionatore di immagini AI"
   },
   "FOOTER": {
     "NEWS_TITLE": "NOTIZIE su UPSCAYL",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "di",
     "LINK_TITLE": "Il team di Upscayl"
   },
   "SETTINGS": {
     "TITLE": "Parametri",
-    "CHANGE_LANGUAGE": { "TITLE": "Cambia lingua" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Cambia lingua"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compressione di immagine",
       "DESCRIPTION": "La compressione PNG è senza perdite, quindi potrebbe non ridurre significativamente le dimensioni del file e valori di compressione più elevati potrebbero influire sulle prestazioni. La compressione JPG e WebP è con perdita di dati."
@@ -31,9 +33,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Se ti piace quello che facciamo :)",
-      "BUTTON_TITLE": "💎 Fate una donazione"
+      "BUTTON_TITLE": "Fate una donazione"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "ID GPU",
       "DESCRIPTION": "Per ulteriori informazioni, leggere la documentazione di Upscayl.",
       "ADDITIONAL_DESCRIPTION": "Abilita la modalità prestazioni su Windows per ottenere i migliori risultati."
@@ -59,8 +68,12 @@
       "ADDITIONAL_WARNING": "Ciò potrebbe causare problemi di prestazioni su alcuni dispositivi !"
     },
     "LOG_AREA": {
-      "ON_COPY": "COPIA ✅",
-      "BUTTON_TITLE": "COPIA LOG 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "COPIA",
+      "BUTTON_TITLE": "COPIA LOG",
       "NO_LOGS": "Nessun registro da visualizzare"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +81,10 @@
       "DESCRIPTION": "Se abilitato, Upscayl rielaborerà l'immagine invece di caricarla direttamente."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "RIPRISTINA UPSCAYL",
       "ALERT": "Upscayl è stato ripristinato. Riavviare l'applicazione."
     },
@@ -90,6 +107,10 @@
       "TITLE": "LINGUA DI UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "DIMENSIONE PERSONALIZZATA DEL RIQUADRO",
       "DESCRIPTION": "Utilizza una dimensione di riquadro personalizzata per segmentare l'immagine. Ciò può aiutare a elaborare le immagini più velocemente riducendo il numero di riquadri generati."
     },
@@ -99,8 +120,8 @@
     },
     "SUPPORT": {
       "TITLE": "Hai problemi ?",
-      "DOCS_BUTTON_TITLE": "🙏 OTTIENI AIUTO",
-      "EMAIL_BUTTON_TITLE": "📧 E-MAIL ALLO SVILUPPATORE"
+      "DOCS_BUTTON_TITLE": "OTTIENI AIUTO",
+      "EMAIL_BUTTON_TITLE": "E-MAIL ALLO SVILUPPATORE"
     },
     "TTA_MODE": {
       "TITLE": "Modalità TTA",
@@ -176,10 +197,11 @@
       "FROM_TITLE": "Sovracampionamento di ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Seleziona prima una cartella di output",
-      "START_BUTTON_TITLE": "Sovracampionare 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Sovracampionamento ⏳"
+      "START_BUTTON_TITLE": "Sovracampionare",
+      "IN_PROGRESS_BUTTON_TITLE": "Sovracampionamento"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Reimposta immagine",
       "LENS_VIEW_TITLE": "Vista dell'obiettivo",
       "SLIDER_VIEW_TITLE": "Vista cursore",
@@ -203,7 +225,8 @@
       "SELECT_IMAGE": "Seleziona un'immagine da sovracampionare",
       "SELECT_FOLDER_DESCRIPTION": "Assicurati che la cartella non contenga altro che immagini PNG, JPG, JPEG e WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Seleziona o trascina e rilascia un'immagine PNG, JPG, JPEG o WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Premi Ctrl+V o ⌘+V per incollare l'immagine dagli appunti"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Premi {shortcut} per incollare l'immagine dagli appunti"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Elaborazione immagine...",
@@ -222,6 +245,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Chiudi"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +269,7 @@
       "DESCRIPTION": "Assicurati che il percorso sia corretto e di disporre delle autorizzazioni di lettura/scrittura appropriate \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Errore",
       "DESCRIPTION": "La dimensione del riquadro non è corretta. Modifica la dimensione del riquadro nelle impostazioni o impostala su 0 ({data})"
     },
@@ -277,11 +309,11 @@
       "TITLE": "Avviso sui metadati",
       "DESCRIPTION": "Su alcuni sistemi, i metadati potrebbero non essere visibili in formati diversi da JPG. Utilizza strumenti specifici per visualizzare i metadati se necessario."
     }
-  },  
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Presto disponibile !",
     "CATCHY_PHRASE_1": "Niente più errori, problemi hardware, compromessi di qualità o lunghi tempi di caricamento !",
-    "CATCHY_PHRASE_2": "🌐 Effettua l'upsample ovunque, in qualsiasi momento, su qualsiasi dispositivo\n☁️ Nessuna scheda grafica o hardware richiesto\n👩 Miglioramento del viso\n🦋 Più di 10 modelli tra cui scegliere\n🏎 5 volte più veloce di Upscayl Desktop\n🎞 Sovracampionamento video\n💰 Uso commerciale\n😴 Sovracampiona mentre voi dormite",
+    "CATCHY_PHRASE_2": "• Effettua l'upsample ovunque, in qualsiasi momento, su qualsiasi dispositivo\n• Nessuna scheda grafica o hardware richiesto\n• Miglioramento del viso\n• Più di 10 modelli tra cui scegliere\n• 5 volte più veloce di Upscayl Desktop\n• Sovracampionamento video\n• Uso commerciale\n• Sovracampiona mentre voi dormite",
     "ALREADY_REGISTERED_ALERT": "Grazie {name} ! Sembra che la tua email sia già stata salvata :D In caso contrario, riprova.",
     "ADD_SUCCESS": "Grazie per esserti iscritto alla lista d'attesa! Ti faremo sapere quando Upscayl Cloud sarà pronto per te.",
     "INCORRECT_FIELDS_ALERT": "Ti preghiamo di compilare correttamente tutti i campi.",
@@ -294,20 +326,50 @@
     "GET_STARTED_BUTTON_TITLE": "Inizia",
     "SETTINGS_NOTE": "Puoi sempre modificare queste impostazioni in un secondo momento.",
     "STEP_1": {
-      "TITLE": "Benvenuto su Upscayl 🎉",
+      "TITLE": "Benvenuto su Upscayl",
       "DESCRIPTION": "Iniziamo con alcuni rapidi passaggi."
     },
     "STEP_2": {
-      "TITLE": "Scegli le tue preferenze 🎨",
+      "TITLE": "Scegli le tue preferenze",
       "DESCRIPTION": "Configura le tue impostazioni iniziali."
     },
     "STEP_3": {
-      "TITLE": "Come usare Upscayl ? 🚀",
+      "TITLE": "Come usare Upscayl ?",
       "DESCRIPTION": "Guarda questo breve video per conoscere le nuove funzionalità."
     },
     "STEP_4": {
-      "TITLE": "Sei pronto ! 🎉",
+      "TITLE": "Sei pronto !",
       "DESCRIPTION": "Sei pronto per iniziare a sovracampionare le immagini con Upscayl !"
+    }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Rimuove lo sfondo con un modello di IA. Richiede alcuni secondi per immagine.",
+    "BATCH_MODE": {
+      "TITLE": "NoBG batch",
+      "DESCRIPTION": "Ciò rimuoverà lo sfondo di tutti i file in una cartella contemporaneamente"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Fase 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Fase 2",
+      "TITLE": "Sfondo",
+      "TRANSPARENT": "Trasparente (PNG)",
+      "SOLID": "Colore pieno (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Fase 3"
+    },
+    "START_STEP_TITLE": "Fase 4",
+    "START_BUTTON_TITLE": "Rimuovi Sfondo",
+    "IN_PROGRESS_BUTTON_TITLE": "Rimozione...",
+    "PROGRESS_TITLE": "Rimozione dello sfondo ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Nessuna immagine supportata trovata in {path}",
+      "NO_FOREGROUND": "Nessun soggetto trovato in {file}",
+      "SKIPPED": "Nessun soggetto trovato in {count} immagine/i: {files}",
+      "FINISHED": "Rimozione dello sfondo completata"
     }
   }
 }

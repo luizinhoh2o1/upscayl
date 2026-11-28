@@ -16,6 +16,8 @@ import { ResetSettingsButton } from "./reset-settings-button";
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import TurnOffNotificationsToggle from "./turn-off-notifications-toggle";
 import { cn } from "@/lib/utils";
+import AutoHideScroll from "@/components/auto-hide-scroll";
+import { LifeBuoyIcon, MailIcon } from "lucide-react";
 import { InputCustomResolution } from "./input-custom-resolution";
 import { InputTileSize } from "./input-tile-size";
 import LanguageSwitcher from "./language-switcher";
@@ -54,12 +56,9 @@ function SettingsTab({
   setShow,
   setDontShowCloudModal,
 }: IProps) {
-  const [isCopied, setIsCopied] = useState(false);
 
   const [customModelsPath, setCustomModelsPath] = useAtom(customModelsPathAtom);
   const [scale, setScale] = useAtom(scaleAtom);
-  const [enableScrollbar, setEnableScrollbar] = useState(true);
-  const [timeoutId, setTimeoutId] = useState(null);
   const t = useAtomValue(translationAtom);
 
   // HANDLERS
@@ -74,14 +73,6 @@ function SettingsTab({
   const handleGpuIdChange = (e) => {
     setGpuId(e.target.value);
     localStorage.setItem("gpuId", e.target.value);
-  };
-
-  const copyOnClickHandler = () => {
-    navigator.clipboard.writeText(logData.join("\n"));
-    setIsCopied(true);
-    setTimeout(() => {
-      setIsCopied(false);
-    }, 2000);
   };
 
   const sendToTermbin = async (logData: string[]) => {
@@ -107,39 +98,8 @@ function SettingsTab({
     /Upscayl\/([\d\.]+\d+)/,
   )[1];
 
-  function disableScrolling() {
-    if (timeoutId !== null) {
-      clearTimeout(timeoutId);
-    }
-
-    setTimeoutId(
-      setTimeout(function () {
-        setEnableScrollbar(false);
-      }, 1000),
-    );
-  }
-
-  function enableScrolling() {
-    if (timeoutId !== null) {
-      clearTimeout(timeoutId);
-    }
-
-    setEnableScrollbar(true);
-  }
-
   return (
-    <div
-      className={cn(
-        "animate-step-in animate z-50 flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5",
-        enableScrollbar ? "" : "hide-scrollbar",
-      )}
-      onScroll={() => {
-        if (enableScrollbar) disableScrolling();
-      }}
-      onWheel={() => {
-        enableScrolling();
-      }}
-    >
+    <AutoHideScroll className="animate-step-in flex flex-col gap-7 p-5">
       <div className="flex flex-col gap-2 text-sm font-medium uppercase">
         <p>{t("SETTINGS.SUPPORT.TITLE")}</p>
         <a
@@ -147,6 +107,7 @@ function SettingsTab({
           href="https://docs.upscayl.org/"
           target="_blank"
         >
+          <LifeBuoyIcon className="mr-1 h-4 w-4" />
           {t("SETTINGS.SUPPORT.DOCS_BUTTON_TITLE")}
         </a>
         {FEATURE_FLAGS.APP_STORE_BUILD && (
@@ -159,17 +120,14 @@ function SettingsTab({
               window.open(mailToUrl, "_blank");
             }}
           >
+            <MailIcon className="mr-1 h-4 w-4" />
             {t("SETTINGS.SUPPORT.EMAIL_BUTTON_TITLE")}
           </button>
         )}
         {!FEATURE_FLAGS.APP_STORE_BUILD && <DonateButton />}
       </div>
 
-      <LogArea
-        copyOnClickHandler={copyOnClickHandler}
-        isCopied={isCopied}
-        logData={logData}
-      />
+      <LogArea />
 
       {/* THEME SELECTOR */}
       <SelectTheme />
@@ -239,7 +197,7 @@ function SettingsTab({
       )}
 
       <SystemInfo />
-    </div>
+    </AutoHideScroll>
   );
 }
 

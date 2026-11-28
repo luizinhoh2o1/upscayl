@@ -82,7 +82,7 @@ const batchUpscayl = async (event, payload: BatchUpscaylPayload) => {
       (data as string).includes("Error") ||
       (data as string).includes("failed")
     ) {
-      logit("❌ ", data);
+      logit("[ERROR] ", data);
       encounteredError = true;
       onError(data);
     } else if (data.includes("Resizing")) {
@@ -108,10 +108,10 @@ const batchUpscayl = async (event, payload: BatchUpscaylPayload) => {
   const onClose = async () => {
     if (!mainWindow) return;
     if (!failed && !stopped) {
-      logit("💯 Done upscaling");
+      logit("[DONE] Done upscaling");
       upscayl.kill();
       if (payload.copyMetadata) {
-        logit("🏷️ Copying metadata...");
+        logit("[META] Copying metadata...");
         try {
           const files = fs.readdirSync(outputFolderPath);
           for (const file of files) {
@@ -120,9 +120,9 @@ const batchUpscayl = async (event, payload: BatchUpscaylPayload) => {
             if (fs.existsSync(outFile) && fs.existsSync(originalFile)) {
                 try {
                   await copyMetadata(inputDir, outFile);
-                  logit("✅ Metadata copied to: ", outFile);
+                  logit("[META] Metadata copied to: ", outFile);
                 } catch (error) {
-                  logit("❌ Error copying metadata: ", error);
+                  logit("[ERROR] Error copying metadata: ", error);
                   mainWindow.webContents.send(
                     ELECTRON_COMMANDS.METADATA_ERROR,
                     error,
@@ -131,7 +131,7 @@ const batchUpscayl = async (event, payload: BatchUpscaylPayload) => {
             }
           }
         } catch (err) {
-          logit("❌ Error in batch metadata copy: ", err);
+          logit("[ERROR] Error in batch metadata copy: ", err);
         }
       }
       mainWindow.webContents.send(

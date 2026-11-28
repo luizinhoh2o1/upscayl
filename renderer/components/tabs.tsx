@@ -7,27 +7,32 @@ type TabsProps = {
   setSelectedTab: (tab: number) => void;
 };
 
+export const TAB = {
+  UPSCAYL: 0,
+  NOBG: 1,
+  SETTINGS: 2,
+} as const;
+
 const Tabs = ({ selectedTab, setSelectedTab }: TabsProps) => {
   const t = useAtomValue(translationAtom);
 
+  const tabs = [
+    { id: TAB.UPSCAYL, label: t("TITLE") },
+    { id: TAB.NOBG, label: t("NOBG.TAB_TITLE") },
+    { id: TAB.SETTINGS, label: t("SETTINGS.TITLE") },
+  ];
+
   return (
     <div className="tabs-boxed tabs mx-auto mb-2">
-      <a
-        className={`tab ${selectedTab === 0 && "tab-active"}`}
-        onClick={() => {
-          setSelectedTab(0);
-        }}
-      >
-        {t("TITLE")}
-      </a>
-      <a
-        className={`tab ${selectedTab === 1 && "tab-active"}`}
-        onClick={() => {
-          setSelectedTab(1);
-        }}
-      >
-        {t("SETTINGS.TITLE")}
-      </a>
+      {tabs.map((tab) => (
+        <a
+          key={tab.id}
+          className={`tab ${selectedTab === tab.id && "tab-active"}`}
+          onClick={() => setSelectedTab(tab.id)}
+        >
+          {tab.label}
+        </a>
+      ))}
     </div>
   );
 };

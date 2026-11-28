@@ -1,6 +1,7 @@
 import { logAtom } from "../../atoms/log-atom";
 import log from "electron-log/renderer";
 import { useSetAtom } from "jotai";
+import { formatLogArgs } from "@common/format-log-args";
 
 const useLogger = () => {
   const setLogData = useSetAtom(logAtom);
@@ -8,7 +9,7 @@ const useLogger = () => {
   const logit = (...args: any) => {
     log.log(...args);
 
-    const data = [...args].join(" ");
+    const data = formatLogArgs(args);
     setLogData((prevLogData) => [...prevLogData, data]);
   };
 

@@ -16,7 +16,7 @@ function Error({ statusCode }) {
           Please check the console for more information by pressing F12 or
           Ctrl/⌘+Option+I.
         </p>
-        <ResetSettingsButton hideLabel />
+        <ResetSettingsButton />
       </div>
     </div>
   );

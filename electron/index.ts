@@ -9,6 +9,12 @@ import stop from "./commands/stop";
 import selectFolder from "./commands/select-folder";
 import selectFile from "./commands/select-file";
 import getModelsList from "./commands/get-models-list";
+import getGpus from "./commands/get-gpus";
+import {
+  appendLogLines,
+  getLogLines,
+  openLogWindow,
+} from "./commands/log-window";
 import customModelsSelect from "./commands/custom-models-select";
 import imageUpscayl from "./commands/image-upscayl";
 import { createMainWindow } from "./main-window";
@@ -20,6 +26,7 @@ import autoUpdate from "./commands/auto-update";
 import { FEATURE_FLAGS } from "../common/feature-flags";
 import settings from "electron-settings";
 import pasteImage from "./commands/paste-image";
+import removeBackgroundCommand from "./commands/remove-background";
 import path from "path";
 
 // INITIALIZATION
@@ -43,29 +50,34 @@ app.on("ready", async () => {
       );
       callback(asarPath);
     });
-    logit("🚃 App Path: ", app.getAppPath());
+    logit("[APP] App Path: ", app.getAppPath());
   });
 
   createMainWindow();
 
+  // Probing Vulkan means spawning upscayl-bin and waiting for it to initialize
+  // the driver, which takes seconds. Doing it here fills the cache while the
+  // window is still loading, so opening Settings does not pay for it.
+  getGpus().catch(() => undefined);
+
   log.info(
-    "🆙 Upscayl version:",
+    "[APP] Upscayl version:",
     app.getVersion(),
     FEATURE_FLAGS.APP_STORE_BUILD ? "MAC-APP-STORE" : "FOSS",
   );
-  log.info("🚀 UPSCAYL EXEC PATH: ", execPath);
-  log.info("🚀 MODELS PATH: ", modelsPath);
+  log.info("[APP] UPSCAYL EXEC PATH: ", execPath);
+  log.info("[APP] MODELS PATH: ", modelsPath);
 
   let closeAccess;
   const folderBookmarks = await settings.get("folder-bookmarks");
   if (FEATURE_FLAGS.APP_STORE_BUILD && folderBookmarks) {
-    logit("🚨 Folder Bookmarks: ", folderBookmarks);
+    logit("[BOOKMARK] Folder Bookmarks: ", folderBookmarks);
     try {
       closeAccess = app.startAccessingSecurityScopedResource(
         folderBookmarks as string,
       );
     } catch (error) {
-      logit("📁 Folder Bookmarks Error: ", error);
+      logit("[ERROR] Folder Bookmarks Error: ", error);
     }
   }
 });
@@ -77,7 +89,7 @@ app.on("window-all-closed", () => {
 
 // ! ENABLE THIS FOR MACOS APP STORE BUILD
 if (FEATURE_FLAGS.APP_STORE_BUILD) {
-  logit("🚀 APP STORE BUILD ENABLED");
+  logit("[APP] APP STORE BUILD ENABLED");
   app.commandLine.appendSwitch("in-process-gpu");
 }
 
@@ -91,6 +103,14 @@ ipcMain.handle(ELECTRON_COMMANDS.SELECT_FILE, selectFile);
 
 ipcMain.on(ELECTRON_COMMANDS.GET_MODELS_LIST, getModelsList);
 
+ipcMain.handle(ELECTRON_COMMANDS.GET_GPU_LIST, getGpus);
+
+ipcMain.on(ELECTRON_COMMANDS.OPEN_LOG_WINDOW, openLogWindow);
+
+ipcMain.on(ELECTRON_COMMANDS.LOG_WINDOW_APPEND, appendLogLines);
+
+ipcMain.handle(ELECTRON_COMMANDS.GET_LOG_LINES, getLogLines);
+
 ipcMain.handle(
   ELECTRON_COMMANDS.SELECT_CUSTOM_MODEL_FOLDER,
   customModelsSelect,
@@ -103,6 +123,8 @@ ipcMain.on(ELECTRON_COMMANDS.FOLDER_UPSCAYL, batchUpscayl);
 ipcMain.on(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, doubleUpscayl);
 
 ipcMain.on(ELECTRON_COMMANDS.PASTE_IMAGE, pasteImage);
+
+ipcMain.on(ELECTRON_COMMANDS.REMOVE_BACKGROUND, removeBackgroundCommand);
 
 ipcMain.handle("get-gpu-info", async () => {
   try {

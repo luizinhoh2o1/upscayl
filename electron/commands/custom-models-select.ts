@@ -28,12 +28,12 @@ const customModelsSelect = async (event, message) => {
   });
 
   if (FEATURE_FLAGS.APP_STORE_BUILD && bookmarks && bookmarks.length > 0) {
-    console.log("🚨 Setting Bookmark: ", bookmarks);
+    console.log("[BOOKMARK] Setting Bookmark: ", bookmarks);
     await settings.set("custom-models-bookmarks", bookmarks[0]);
   }
 
   if (canceled) {
-    logit("🚫 Select Custom Models Folder Operation Cancelled");
+    logit("[CANCELLED] Select Custom Models Folder Operation Cancelled");
     return null;
   } else {
     setSavedCustomModelsPath(folderPaths[0]);
@@ -42,7 +42,7 @@ const customModelsSelect = async (event, message) => {
       !folderPaths[0].endsWith(slash + "models") &&
       !folderPaths[0].endsWith(slash + "models" + slash)
     ) {
-      logit("❌ Invalid Custom Models Folder Detected: Not a 'models' folder");
+      logit("[INVALID] Invalid Custom Models Folder Detected: Not a 'models' folder");
       const options: MessageBoxOptions = {
         type: "error",
         title: "Invalid Folder",
@@ -60,7 +60,7 @@ const customModelsSelect = async (event, message) => {
       models,
     );
 
-    logit("📁 Custom Folder Path: ", savedCustomModelsPath);
+    logit("[FOLDER] Custom Folder Path: ", savedCustomModelsPath);
     return savedCustomModelsPath;
   }
 };

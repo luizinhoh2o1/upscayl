@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   batchModeAtom,
@@ -21,27 +21,54 @@ import {
   userStatsAtom,
   ttaModeAtom,
   copyMetadataAtom,
+  nobgBackgroundAtom,
 } from "../../atoms/user-settings-atom";
 import useLogger from "../hooks/use-logger";
 import {
   BatchUpscaylPayload,
   DoubleUpscaylPayload,
   ImageUpscaylPayload,
+  RemoveBackgroundPayload,
 } from "@common/types/types";
+import hexToRgb from "@common/hex-to-rgb";
 import { useToast } from "@/components/ui/use-toast";
 import UpscaylSteps from "./upscayl-tab/upscayl-steps";
+import NoBGTab from "./nobg-tab";
 import SettingsTab from "./settings-tab";
 import Footer from "../footer";
 import { NewsModal } from "../news-modal";
-import Tabs from "../tabs";
+import Tabs, { TAB } from "../tabs";
 import Header from "../header";
 import { ChevronLeftIcon } from "lucide-react";
 import { logAtom } from "@/atoms/log-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
+import { isValidTileSize, MIN_TILE_SIZE } from "@common/tile-size";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
 import UpscaylLogo from "./upscayl-logo";
-import SidebarToggleButton from "./sidebar-button";
+
+/**
+ * Locks every control of a tab while an image is being processed: changing a
+ * setting mid-run would not apply to it, and starting a second run is refused
+ * by the backend anyway. A fieldset disables its form controls natively, so no
+ * component needs to know about it.
+ *
+ * Kept separate from Sidebar so the progress ticks re-render only this wrapper,
+ * not the whole panel.
+ */
+const DisabledWhileUpscaling = ({ children }: { children: React.ReactNode }) => {
+  const progress = useAtomValue(progressAtom);
+
+  return (
+    <fieldset
+      disabled={progress.length > 0}
+      aria-busy={progress.length > 0}
+      className="flex min-h-0 min-w-0 flex-1 flex-col disabled:opacity-60"
+    >
+      {children}
+    </fieldset>
+  );
+};
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -95,9 +122,36 @@ const Sidebar = ({
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);
   const [copyMetadata] = useAtom(copyMetadataAtom);
+  const nobgBackground = useAtomValue(nobgBackgroundAtom);
+
+  // The full log stream lives here, so mirror new lines into the main process:
+  // that is what feeds the separate log window.
+  const forwardedLogCount = useRef(0);
+  useEffect(() => {
+    if (logData.length < forwardedLogCount.current) forwardedLogCount.current = 0;
+    if (logData.length === forwardedLogCount.current) return;
+
+    const newLines = logData.slice(forwardedLogCount.current);
+    forwardedLogCount.current = logData.length;
+    window.electron.send(ELECTRON_COMMANDS.LOG_WINDOW_APPEND, newLines);
+  }, [logData]);
 
   const upscaylHandler = async () => {
-    logit("🔄 Resetting Upscaled Image Path");
+    // Catch a bad tile size here instead of letting upscayl-bin abort with
+    // "Invalid tile size!", which reaches the user as an unhelpful error.
+    if (!isValidTileSize(tileSize)) {
+      toast({
+        title: t("ERRORS.TILE_SIZE_ERROR.TITLE"),
+        description: t("ERRORS.TILE_SIZE_ERROR.INVALID_VALUE", {
+          value: String(tileSize),
+          min: String(MIN_TILE_SIZE),
+        }),
+      });
+      logit("[INVALID] Invalid tile size: ", String(tileSize));
+      return;
+    }
+
+    logit("[RESET] Resetting Upscaled Image Path");
     setUpscaledImagePath("");
     setUpscaledBatchFolderPath("");
     if (imagePath !== "" || batchFolderPath !== "") {
@@ -129,7 +183,7 @@ const Sidebar = ({
           doubleUpscayls: prev.doubleUpscayls + 1,
           imageUpscayls: prev.imageUpscayls + 1,
         }));
-        logit("🏁 DOUBLE_UPSCAYL");
+        logit("[RUN] DOUBLE_UPSCAYL");
       } else if (batchMode) {
         // Batch Upscayl
         setDoubleUpscayl(false);
@@ -157,7 +211,7 @@ const Sidebar = ({
           lastUsedAt: new Date().getTime(),
           batchUpscayls: prev.doubleUpscayls + 1,
         }));
-        logit("🏁 FOLDER_UPSCAYL");
+        logit("[RUN] FOLDER_UPSCAYL");
       } else {
         // Single Image Upscayl
         window.electron.send<ImageUpscaylPayload>(ELECTRON_COMMANDS.UPSCAYL, {
@@ -175,6 +229,14 @@ const Sidebar = ({
           tileSize,
           ttaMode,
           copyMetadata,
+          fileExistsPrompt: {
+            title: t("APP.FILE_EXISTS_DIALOG.TITLE"),
+            message: t("APP.FILE_EXISTS_DIALOG.MESSAGE"),
+            detail: t("APP.FILE_EXISTS_DIALOG.DETAIL"),
+            replace: t("APP.FILE_EXISTS_DIALOG.REPLACE"),
+            keepBoth: t("APP.FILE_EXISTS_DIALOG.KEEP_BOTH"),
+            cancel: t("APP.FILE_EXISTS_DIALOG.CANCEL"),
+          },
         });
         setUserStats((prev) => ({
           ...prev,
@@ -182,15 +244,48 @@ const Sidebar = ({
           lastUsedAt: new Date().getTime(),
           imageUpscayls: prev.imageUpscayls + 1,
         }));
-        logit("🏁 UPSCAYL");
+        logit("[RUN] UPSCAYL");
       }
     } else {
       toast({
         title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
         description: t("ERRORS.NO_IMAGE_ERROR.DESCRIPTION"),
       });
-      logit("🚫 No valid image selected");
+      logit("[INVALID] No valid image selected");
     }
+  };
+
+  const removeBackgroundHandler = async () => {
+    const source = batchMode ? batchFolderPath : imagePath;
+    if (source === "") {
+      toast({
+        title: t("ERRORS.NO_IMAGE_ERROR.TITLE"),
+        description: t("ERRORS.NO_IMAGE_ERROR.DESCRIPTION"),
+      });
+      logit("[INVALID] No valid image selected");
+      return;
+    }
+
+    setUpscaledImagePath("");
+    setUpscaledBatchFolderPath("");
+    setProgress(t("APP.PROGRESS.WAIT_TITLE"));
+
+    window.electron.send<RemoveBackgroundPayload>(
+      ELECTRON_COMMANDS.REMOVE_BACKGROUND,
+      {
+        imagePath: source,
+        outputPath,
+        batchMode,
+        backgroundColor: hexToRgb(nobgBackground),
+        messages: {
+          noSupportedImages: t("NOBG.MESSAGES.NO_SUPPORTED_IMAGES"),
+          noForeground: t("NOBG.MESSAGES.NO_FOREGROUND"),
+          skipped: t("NOBG.MESSAGES.SKIPPED"),
+          finished: t("NOBG.MESSAGES.FINISHED"),
+        },
+      },
+    );
+    logit("[RUN] REMOVE_BACKGROUND");
   };
 
   return (
@@ -198,21 +293,29 @@ const Sidebar = ({
       {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
       {!showSidebar && <UpscaylLogo />}
 
-      <SidebarToggleButton
-        showSidebar={showSidebar}
-        setShowSidebar={setShowSidebar}
-      />
+      {/* One handle for both directions: it rides the panel's edge, so it ends
+          up flush against the window when the panel is collapsed. */}
+      <button
+        className={`fixed top-1/2 z-30 -translate-y-1/2 rounded-btn rounded-l-none bg-base-100 p-4 transition-[left] duration-500 ${
+          // Sits just past the panel's right edge, mirroring the right drawer's
+          // handle, so it stays flush whether the panel is open or collapsed.
+          showSidebar ? "left-[350px]" : "left-0"
+        }`}
+        aria-expanded={showSidebar}
+        onClick={() => setShowSidebar((prev) => !prev)}
+      >
+        <ChevronLeftIcon
+          className={`transition-transform duration-500 ${
+            showSidebar ? "" : "rotate-180"
+          }`}
+        />
+      </button>
 
       <div
-        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col bg-base-100 ${showSidebar ? "" : "hidden"}`}
+        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col bg-base-100 transition-[margin-left] duration-500 ${
+          showSidebar ? "ml-0" : "-ml-[350px]"
+        }`}
       >
-        <button
-          className="absolute -right-0 top-1/2 z-50 -translate-y-1/2 translate-x-1/2 rounded-full bg-base-100 p-4"
-          onClick={() => setShowSidebar((prev) => !prev)}
-        >
-          <ChevronLeftIcon />
-        </button>
-
         {window.electron.platform === "mac" && (
           <div className="mac-titlebar pt-8"></div>
         )}
@@ -223,36 +326,53 @@ const Sidebar = ({
 
         <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
 
-        {selectedTab === 0 && (
-          <UpscaylSteps
-            selectImageHandler={selectImageHandler}
-            selectFolderHandler={selectFolderHandler}
-            upscaylHandler={upscaylHandler}
-            batchMode={batchMode}
-            setBatchMode={setBatchMode}
-            imagePath={imagePath}
-            doubleUpscayl={doubleUpscayl}
-            setDoubleUpscayl={setDoubleUpscayl}
-            dimensions={dimensions}
-            setGpuId={setGpuId}
-            setSaveImageAs={setSaveImageAs}
-          />
+        {selectedTab === TAB.UPSCAYL && (
+          <DisabledWhileUpscaling>
+            <UpscaylSteps
+              selectImageHandler={selectImageHandler}
+              selectFolderHandler={selectFolderHandler}
+              upscaylHandler={upscaylHandler}
+              batchMode={batchMode}
+              setBatchMode={setBatchMode}
+              imagePath={imagePath}
+              doubleUpscayl={doubleUpscayl}
+              setDoubleUpscayl={setDoubleUpscayl}
+              dimensions={dimensions}
+              setGpuId={setGpuId}
+              setSaveImageAs={setSaveImageAs}
+            />
+          </DisabledWhileUpscaling>
         )}
 
-        {selectedTab === 1 && (
-          <SettingsTab
-            batchMode={batchMode}
-            compression={compression}
-            setCompression={setCompression}
-            gpuId={gpuId}
-            setGpuId={setGpuId}
-            saveImageAs={saveImageAs}
-            setSaveImageAs={setSaveImageAs}
-            logData={logData}
-            show={showCloudModal}
-            setShow={setShowCloudModal}
-            setDontShowCloudModal={setDontShowCloudModal}
-          />
+        {selectedTab === TAB.NOBG && (
+          <DisabledWhileUpscaling>
+            <NoBGTab
+              selectImageHandler={selectImageHandler}
+              selectFolderHandler={selectFolderHandler}
+              removeBackgroundHandler={removeBackgroundHandler}
+              batchMode={batchMode}
+              setBatchMode={setBatchMode}
+              imagePath={imagePath}
+            />
+          </DisabledWhileUpscaling>
+        )}
+
+        {selectedTab === TAB.SETTINGS && (
+          <DisabledWhileUpscaling>
+            <SettingsTab
+              batchMode={batchMode}
+              compression={compression}
+              setCompression={setCompression}
+              gpuId={gpuId}
+              setGpuId={setGpuId}
+              saveImageAs={saveImageAs}
+              setSaveImageAs={setSaveImageAs}
+              logData={logData}
+              show={showCloudModal}
+              setShow={setShowCloudModal}
+              setDontShowCloudModal={setDontShowCloudModal}
+            />
+          </DisabledWhileUpscaling>
         )}
         <Footer />
       </div>

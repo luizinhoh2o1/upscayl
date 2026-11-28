@@ -55,3 +55,5 @@ main/utils/*.js
 flags.ts
 *.p12
 dockerfile
+# large model, downloaded at runtime (see electron/utils/background-removal.ts)
+resources/models/birefnet-lite.onnx

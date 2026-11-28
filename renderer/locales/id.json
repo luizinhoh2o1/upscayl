@@ -2,18 +2,20 @@
   "TITLE": "Upscayl",
   "INTRO": "Memperkenalkan Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Beri bintang di GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Beri bintang di GitHub",
     "DESCRIPTION": "Peningkat Gambar AI"
   },
   "FOOTER": {
     "NEWS_TITLE": "BERITA UPSCAYL",
-    "COPYRIGHT": "Hak Cipta ©",
+    "COPYRIGHT": "Hak Cipta",
     "TITLE": "Oleh ",
     "LINK_TITLE": "Tim Upscayl"
   },
   "SETTINGS": {
     "TITLE": "Pengaturan",
-    "CHANGE_LANGUAGE": { "TITLE": "Ubah Bahasa" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Ubah Bahasa"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Kompresi Gambar",
       "DESCRIPTION": "Kompresi PNG bersifat lossless, sehingga mungkin tidak mengurangi ukuran file secara signifikan dan nilai kompresi yang lebih tinggi dapat mempengaruhi kinerja. Kompresi JPG dan WebP bersifat lossy."
@@ -31,9 +33,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Jika Anda menyukai apa yang kami lakukan :)",
-      "BUTTON_TITLE": "💎 DONASI"
+      "BUTTON_TITLE": "DONASI"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "tidak kompatibel",
+      "COMPATIBLE": "kompatibel",
+      "INCOMPATIBLE_REASON": "GPU ini tidak menyediakan driver Vulkan yang dapat dipakai, jadi Upscayl tidak bisa menggunakannya.",
+      "AUTO": "Otomatis",
+      "DETECTING": "Mendeteksi GPU…",
+      "NONE_FOUND": "Tidak ada GPU yang mendukung Vulkan. Upscayl akan memakai CPU, yang jauh lebih lambat.",
+      "UNAVAILABLE": "GPU {id} (tidak tersedia di mesin ini)",
       "TITLE": "ID GPU",
       "DESCRIPTION": "Silakan baca Dokumentasi Upscayl untuk informasi lebih lanjut.",
       "ADDITIONAL_DESCRIPTION": "Aktifkan mode kinerja tinggi di Windows untuk hasil yang lebih baik."
@@ -59,8 +68,12 @@
       "ADDITIONAL_WARNING": "Hal ini dapat menyebabkan masalah kinerja pada beberapa perangkat!"
     },
     "LOG_AREA": {
-      "ON_COPY": "DISALIN ✅",
-      "BUTTON_TITLE": "SALIN LOG 📋",
+      "OPEN_BUTTON_TITLE": "BUKA LOG",
+      "WINDOW_TITLE": "Log Upscayl",
+      "FOLLOW": "Gulir otomatis",
+      "CLEAR": "Bersihkan",
+      "ON_COPY": "DISALIN",
+      "BUTTON_TITLE": "SALIN LOG",
       "NO_LOGS": "Tidak ada log untuk ditampilkan"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +81,10 @@
       "DESCRIPTION": "Jika diaktifkan, Upscayl akan memproses gambar itu lagi alih-alih memuatnya secara langsung."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Setel ulang Upscayl?",
+      "CONFIRM_DESCRIPTION": "Semua pengaturan Anda akan hilang: model, skala, folder keluaran, format gambar, GPU, ukuran ubin, dan bahasa. Gambar yang sudah diperbesar tidak dihapus. Tindakan ini tidak dapat dibatalkan.",
+      "CONFIRM": "Setel ulang",
+      "CANCEL": "Batal",
       "BUTTON_TITLE": "RESET UPSCAYL",
       "ALERT": "Upscayl telah direset. Silakan restart aplikasi."
     },
@@ -90,6 +107,10 @@
       "TITLE": "BAHASA UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 atau kosong = otomatis · minimum 32",
+      "HELP_ARIA": "Apa itu ukuran ubin?",
+      "HELP_TITLE": "Ukuran ubin",
+      "HELP_BODY": "Upscayl membagi gambar menjadi ubin persegi dan memprosesnya satu per satu, sehingga hanya satu ubin yang perlu muat di memori video.\n\nNilai yang diterima:\n• 0 atau kosong — otomatis, dipilih berdasarkan memori video yang tersedia.\n• 32 atau lebih — ukuran ubin tetap.\n\nNilai 1 sampai 31 ditolak oleh mesin peningkatan.\n\nPenggunaan memori tumbuh sesuai kuadrat ukuran ubin: menggandakannya membutuhkan sekitar empat kali lebih banyak memori video. Ubin besar lebih cepat dan meninggalkan lebih sedikit sambungan; ubin kecil memakai lebih sedikit memori. Resolusi gambar tidak memengaruhi penggunaan memori video.",
       "TITLE": "UKURAN TILE KUSTOM",
       "DESCRIPTION": "Gunakan ukuran tile kustom untuk membagi gambar. Ini dapat membantu memproses gambar lebih cepat dengan mengurangi jumlah tile yang dihasilkan."
     },
@@ -99,8 +120,8 @@
     },
     "SUPPORT": {
       "TITLE": "Mengalami masalah?",
-      "DOCS_BUTTON_TITLE": "🙏 MINTA BANTUAN",
-      "EMAIL_BUTTON_TITLE": "📧 EMAIL PENGEMBANG"
+      "DOCS_BUTTON_TITLE": "MINTA BANTUAN",
+      "EMAIL_BUTTON_TITLE": "EMAIL PENGEMBANG"
     },
     "TTA_MODE": {
       "TITLE": "Mode TTA",
@@ -176,10 +197,11 @@
       "FROM_TITLE": "Upscayl dari ",
       "TO_TITLE": " ke ",
       "NO_OUTPUT_FOLDER_ALERT": "Silakan pilih folder output terlebih dahulu",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscayling ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscayling"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Statistik",
       "RESET_BUTTON_TITLE": "Reset Gambar",
       "LENS_VIEW_TITLE": "Tampilan Lensa",
       "SLIDER_VIEW_TITLE": "Tampilan Slider",
@@ -203,7 +225,8 @@
       "SELECT_IMAGE": "Pilih Gambar",
       "SELECT_FOLDER_DESCRIPTION": "Pastikan folder tidak berisi apapun kecuali gambar PNG, JPG, JPEG & WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Pilih atau seret dan lepas gambar PNG, JPG, JPEG atau WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Tekan Ctrl+V atau ⌘+V untuk Menempel gambar dari Clipboard"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Tekan {shortcut} untuk Menempel gambar dari Clipboard"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Memproses gambar...",
@@ -222,6 +245,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Tutup"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Gambar sudah ada",
+      "MESSAGE": "\"{filename}\" sudah ada di folder keluaran.",
+      "DETAIL": "Ganti gambar tersebut, simpan keduanya (salinan bernomor akan dibuat), atau batalkan proses.",
+      "REPLACE": "Ganti",
+      "KEEP_BOTH": "Simpan keduanya",
+      "CANCEL": "Batal"
     }
   },
   "ERRORS": {
@@ -238,6 +269,7 @@
       "DESCRIPTION": "Pastikan lokasi benar dan Anda memiliki izin baca/tulis yang tepat \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" bukan ukuran ubin yang valid. Gunakan 0 (atau kosongkan kolom) untuk otomatis, atau bilangan bulat minimal {min}.",
       "TITLE": "Galat",
       "DESCRIPTION": "Ukuran tile salah. Silakan ubah ukuran tile di pengaturan atau setel ke 0 ({data})"
     },
@@ -281,7 +313,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Segera hadir!",
     "CATCHY_PHRASE_1": "Tidak ada lagi galat, masalah perangkat keras, kompromi kualitas atau waktu pemuatan yang lama!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl di mana saja, kapan saja, di perangkat apapun\n☁️ Tidak perlu Kartu Grafis atau perangkat keras\n👩 Peningkatan Wajah\n🦋 10+ model untuk dipilih\n🏎 5x lebih cepat daripada Upscayl Desktop\n🎞 Peningkatan Video\n💰 Penggunaan Komersial\n😴 Upscayl saat Anda tidur",
+    "CATCHY_PHRASE_2": "• Upscayl di mana saja, kapan saja, di perangkat apapun\n• Tidak perlu Kartu Grafis atau perangkat keras\n• Peningkatan Wajah\n• 10+ model untuk dipilih\n• 5x lebih cepat daripada Upscayl Desktop\n• Peningkatan Video\n• Penggunaan Komersial\n• Upscayl saat Anda tidur",
     "ALREADY_REGISTERED_ALERT": "Terima kasih {name}! Sepertinya email Anda sudah terdaftar :D Jika tidak, silakan coba lagi.",
     "ADD_SUCCESS": "Terima kasih telah bergabung dalam daftar tunggu! Kami akan memberi tahu Anda saat Upscayl Cloud siap untuk Anda.",
     "INCORRECT_FIELDS_ALERT": "Silakan isi semua kolom dengan benar.",
@@ -294,20 +326,50 @@
     "GET_STARTED_BUTTON_TITLE": "Mulai",
     "SETTINGS_NOTE": "Anda selalu bisa mengubah pengaturan ini nanti.",
     "STEP_1": {
-      "TITLE": "Selamat datang di Upscayl 🎉",
+      "TITLE": "Selamat datang di Upscayl",
       "DESCRIPTION": "Mari kita mulai dengan beberapa langkah cepat."
     },
     "STEP_2": {
-      "TITLE": "Pilih Preferensi Anda 🎨",
+      "TITLE": "Pilih Preferensi Anda",
       "DESCRIPTION": "Konfigurasikan pengaturan awal Anda."
     },
     "STEP_3": {
-      "TITLE": "Bagaimana cara menggunakan Upscayl? 🚀",
+      "TITLE": "Bagaimana cara menggunakan Upscayl?",
       "DESCRIPTION": "Tonton video singkat ini untuk mempelajari fitur baru."
     },
     "STEP_4": {
-      "TITLE": "Anda sudah siap! 🎉",
+      "TITLE": "Anda sudah siap!",
       "DESCRIPTION": "Anda siap untuk mulai meningkatkan gambar dengan Upscayl!"
+    }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Menghapus latar belakang dengan model AI. Butuh beberapa detik per gambar.",
+    "BATCH_MODE": {
+      "TITLE": "NoBG massal",
+      "DESCRIPTION": "Ini akan menghapus latar belakang semua berkas dalam satu folder sekaligus"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Langkah 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Langkah 2",
+      "TITLE": "Latar belakang",
+      "TRANSPARENT": "Transparan (PNG)",
+      "SOLID": "Warna solid (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Langkah 3"
+    },
+    "START_STEP_TITLE": "Langkah 4",
+    "START_BUTTON_TITLE": "Hapus Latar Belakang",
+    "IN_PROGRESS_BUTTON_TITLE": "Menghapus...",
+    "PROGRESS_TITLE": "Menghapus latar belakang ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Tidak ada gambar yang didukung di {path}",
+      "NO_FOREGROUND": "Tidak ada subjek yang ditemukan di {file}",
+      "SKIPPED": "Tidak ada subjek pada {count} gambar: {files}",
+      "FINISHED": "Penghapusan latar belakang selesai"
     }
   }
 }

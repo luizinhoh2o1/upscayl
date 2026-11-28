@@ -2,18 +2,20 @@
   "TITLE": "Upscayl",
   "INTRO": "Bemutatjuk az Upscayl Cloud-ot!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Csillagozz be minket GitHubon 😁",
+    "GITHUB_BUTTON_TITLE": "Csillagozz be minket GitHubon",
     "DESCRIPTION": "AI Kép Felskálázó"
   },
   "FOOTER": {
     "NEWS_TITLE": "UPSCAYL HÍREK",
-    "COPYRIGHT": "Copyright ©",
+    "COPYRIGHT": "Copyright",
     "TITLE": "Készítette ",
     "LINK_TITLE": "Az Upscayl Csapat"
   },
   "SETTINGS": {
     "TITLE": "Beállítások",
-    "CHANGE_LANGUAGE": { "TITLE": "Nyelvváltás" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Nyelvváltás"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Képtömörítés",
       "DESCRIPTION": "A PNG-tömörítés veszteségmentes, ezért nem feltétlenül csökkenti jelentősen a fájl méretét, és a magasabb tömörítési értékek ronthatják a teljesítményt. A JPG és WebP tömörítés viszont veszteséges."
@@ -31,9 +33,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Ha szereted amit csinálunk :)",
-      "BUTTON_TITLE": "💎 TÁMOGASS"
+      "BUTTON_TITLE": "TÁMOGASS"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "GPU AZONOSÍTÓ",
       "DESCRIPTION": "További információkért olvasd el az Upscayl dokumentációját.",
       "ADDITIONAL_DESCRIPTION": "A jobb eredmények érdekében engedélyezd a teljesítmény módot a Windows-on."
@@ -59,8 +68,12 @@
       "ADDITIONAL_WARNING": "Ez egyes eszközökön teljesítményproblémákat okozhat!"
     },
     "LOG_AREA": {
-      "ON_COPY": "MÁSOLVA ✅",
-      "BUTTON_TITLE": "NAPLÓK MÁSOLÁSA 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "MÁSOLVA",
+      "BUTTON_TITLE": "NAPLÓK MÁSOLÁSA",
       "NO_LOGS": "Nincs megjeleníthető napló"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +81,10 @@
       "DESCRIPTION": "Ha be van kapcsolva, az Upscayl újra feldolgozza a képet ahelyett, hogy közvetlenül betöltené."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "UPSCAYL VISSZAÁLLÍTÁSA",
       "ALERT": "Az Upscayl vissza lett állítva. Kérjük, indítsd újra az alkalmazást."
     },
@@ -90,6 +107,10 @@
       "TITLE": "UPSCAYL NYELV"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "EGYEDI CSEMPE MÉRET",
       "DESCRIPTION": "Használj egyedi csempe méretet a kép szegmentálásához. Ez gyorsíthatja a képfeldolgozást azáltal, hogy csökkenti a létrehozott csempék számát."
     },
@@ -99,8 +120,8 @@
     },
     "SUPPORT": {
       "TITLE": "Problémába ütköztél?",
-      "DOCS_BUTTON_TITLE": "🙏 SEGÍTSÉG KÉRÉSE",
-      "EMAIL_BUTTON_TITLE": "📧 E-MAIL A FEJLESZTŐNEK"
+      "DOCS_BUTTON_TITLE": "SEGÍTSÉG KÉRÉSE",
+      "EMAIL_BUTTON_TITLE": "E-MAIL A FEJLESZTŐNEK"
     },
     "TTA_MODE": {
       "TITLE": "TTA mód",
@@ -176,10 +197,11 @@
       "FROM_TITLE": "Méretezés: ",
       "TO_TITLE": " → ",
       "NO_OUTPUT_FOLDER_ALERT": "Először válassz mentési mappát",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscaylezés ⏳"
+      "START_BUTTON_TITLE": "Upscayl",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscaylezés"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Kép visszaállítása",
       "LENS_VIEW_TITLE": "Lencse nézet",
       "SLIDER_VIEW_TITLE": "Csúszka nézet",
@@ -203,7 +225,8 @@
       "SELECT_IMAGE": "Kép kiválasztása",
       "SELECT_FOLDER_DESCRIPTION": "Győződj meg róla, hogy a mappa csak PNG, JPG, JPEG és WEBP képeket tartalmaz.",
       "SELECT_IMAGES_DESCRIPTION": "Válassz vagy húzz ide egy PNG, JPG, JPEG vagy WEBP formátumú képet.",
-      "PASTE_IMAGE_DESCRIPTION": "Nyomd meg a Ctrl+V vagy ⌘+V billentyűt a kép beillesztéséhez a vágólapról."
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Nyomd meg a {shortcut} billentyűt a kép beillesztéséhez a vágólapról."
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Kép feldolgozása...",
@@ -222,6 +245,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Bezár"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +269,7 @@
       "DESCRIPTION": "Ellenőrizd, hogy az útvonal helyes-e, és rendelkezel-e megfelelő olvasási/írási jogosultságokkal \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Hiba",
       "DESCRIPTION": "A csempeméret hibás. Kérlek, változtasd meg a csempeméretet a beállításokban, vagy állítsd 0-ra ({data})"
     },
@@ -281,7 +313,7 @@
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Hamarosan!",
     "CATCHY_PHRASE_1": "Nincsenek többé hibák, hardverproblémák, minőségromlás vagy hosszú várakozási idők!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl bárhol, bármikor, bármilyen eszközön\n☁️ Nem kell videókártya vagy hardver\n👩 Arc Kiemelés\n🦋 Több mint 10 modell közül választhatsz\n🏎 5x gyorsabb, mint az Upscayl asztali verziója\n🎞 Videó feljavítás\n💰 Kereskedelmi használat\n😴 Upscayl alvás közben",
+    "CATCHY_PHRASE_2": "• Upscayl bárhol, bármikor, bármilyen eszközön\n• Nem kell videókártya vagy hardver\n• Arc Kiemelés\n• Több mint 10 modell közül választhatsz\n• 5x gyorsabb, mint az Upscayl asztali verziója\n• Videó feljavítás\n• Kereskedelmi használat\n• Upscayl alvás közben",
     "ALREADY_REGISTERED_ALERT": "Köszönjük, {name}! Úgy tűnik, az email címed már regisztrálva van :D Ha ez nem így van, kérjük, próbáld újra.",
     "ADD_SUCCESS": "Köszönjük, hogy csatlakoztál a várólistához! Értesítünk, amint az Upscayl Cloud elérhető lesz számodra.",
     "INCORRECT_FIELDS_ALERT": "Kérjük, tölts ki minden mezőt helyesen.",
@@ -294,20 +326,50 @@
     "GET_STARTED_BUTTON_TITLE": "Kezdés",
     "SETTINGS_NOTE": "Ezeket a beállításokat később bármikor megváltoztathatod.",
     "STEP_1": {
-      "TITLE": "Üdvözlünk az Upscayl-ben 🎉",
+      "TITLE": "Üdvözlünk az Upscayl-ben",
       "DESCRIPTION": "Kezdjük néhány gyors lépéssel."
     },
     "STEP_2": {
-      "TITLE": "Válaszd ki a preferenciáidat 🎨",
+      "TITLE": "Válaszd ki a preferenciáidat",
       "DESCRIPTION": "Állítsd be az elsődleges beállításokat."
     },
     "STEP_3": {
-      "TITLE": "Hogyan használd az Upscayl-t? 🚀",
+      "TITLE": "Hogyan használd az Upscayl-t?",
       "DESCRIPTION": "Nézd meg ezt a rövid videót az új funkcióinkról."
     },
     "STEP_4": {
-      "TITLE": "Minden készen áll! 🎉",
+      "TITLE": "Minden készen áll!",
       "DESCRIPTION": "Készen állsz, hogy képeket javíts az Upscayl segítségével!"
+    }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Eltávolítja a hátteret egy MI-modellel. Képenként néhány másodpercet vesz igénybe.",
+    "BATCH_MODE": {
+      "TITLE": "Kötegelt NoBG",
+      "DESCRIPTION": "Ez egy mappa összes fájljának hátterét eltávolítja egyszerre"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "1. Lépés"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "2. Lépés",
+      "TITLE": "Háttér",
+      "TRANSPARENT": "Átlátszó (PNG)",
+      "SOLID": "Egyszínű (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "3. Lépés"
+    },
+    "START_STEP_TITLE": "4. Lépés",
+    "START_BUTTON_TITLE": "Háttér eltávolítása",
+    "IN_PROGRESS_BUTTON_TITLE": "Eltávolítás...",
+    "PROGRESS_TITLE": "Háttér eltávolítása ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "Nem található támogatott kép itt: {path}",
+      "NO_FOREGROUND": "Nem található alany ebben: {file}",
+      "SKIPPED": "Nem található alany {count} képen: {files}",
+      "FINISHED": "A háttér eltávolítása befejeződött"
     }
   }
 }

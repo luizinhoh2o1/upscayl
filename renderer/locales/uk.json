@@ -2,18 +2,20 @@
   "TITLE": "Upscayl",
   "INTRO": "Представляємо Upscayl Cloud!",
   "HEADER": {
-    "GITHUB_BUTTON_TITLE": "Поставте нам зірку на GitHub 😁",
+    "GITHUB_BUTTON_TITLE": "Поставте нам зірку на GitHub",
     "DESCRIPTION": "Збільшення зображень з ШІ"
   },
   "FOOTER": {
     "NEWS_TITLE": "НОВИНИ UPSCAYL",
-    "COPYRIGHT": "Всі права захищено ©",
+    "COPYRIGHT": "Всі права захищено",
     "TITLE": "Від ",
     "LINK_TITLE": "Команди Upscayl"
   },
   "SETTINGS": {
     "TITLE": "Налаштування",
-    "CHANGE_LANGUAGE": { "TITLE": "Змінити мову" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Змінити мову"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Стиснення зображень",
       "DESCRIPTION": "Стиснення PNG є безвтратним, тому воно може не значно зменшити розмір файлу, а вищі значення стиснення можуть вплинути на продуктивність. Стиснення JPG та WebP є втратним."
@@ -31,9 +33,16 @@
     },
     "DONATE": {
       "DESCRIPTION": "Якщо вам подобається наша робота :)",
-      "BUTTON_TITLE": "💎 ПІДТРИМАТИ"
+      "BUTTON_TITLE": "ПІДТРИМАТИ"
     },
     "GPU_ID_INPUT": {
+      "INCOMPATIBLE": "incompatible",
+      "COMPATIBLE": "compatible",
+      "INCOMPATIBLE_REASON": "These GPUs expose no usable Vulkan driver, so Upscayl cannot run on them.",
+      "AUTO": "Automatic",
+      "DETECTING": "Detecting GPUs…",
+      "NONE_FOUND": "No Vulkan-capable GPU was found. Upscayl will fall back to the CPU, which is much slower.",
+      "UNAVAILABLE": "GPU {id} (not available on this machine)",
       "TITLE": "ID відеокарти",
       "DESCRIPTION": "Будь ласка, прочитайте документацію Upscayl для додаткової інформації.",
       "ADDITIONAL_DESCRIPTION": "Увімкніть режим продуктивності у Windows для кращих результатів."
@@ -59,8 +68,12 @@
       "ADDITIONAL_WARNING": "Це може спричинити проблеми з продуктивністю на деяких пристроях!"
     },
     "LOG_AREA": {
-      "ON_COPY": "СКОПІЙОВАНО ✅",
-      "BUTTON_TITLE": "КОПІЮВАТИ ЛОГИ 📋",
+      "OPEN_BUTTON_TITLE": "OPEN LOGS",
+      "WINDOW_TITLE": "Upscayl logs",
+      "FOLLOW": "Auto-scroll",
+      "CLEAR": "Clear",
+      "ON_COPY": "СКОПІЙОВАНО",
+      "BUTTON_TITLE": "КОПІЮВАТИ ЛОГИ",
       "NO_LOGS": "Немає логів для відображення"
     },
     "OVERWRITE_TOGGLE": {
@@ -68,6 +81,10 @@
       "DESCRIPTION": "Якщо увімкнено, Upscayl буде обробляти зображення знову замість прямого завантаження."
     },
     "RESET_SETTINGS": {
+      "CONFIRM_TITLE": "Reset Upscayl?",
+      "CONFIRM_DESCRIPTION": "All your settings will be lost: model, scale, output folder, image format, GPU, tile size and language. Upscaled images are not deleted. This cannot be undone.",
+      "CONFIRM": "Reset",
+      "CANCEL": "Cancel",
       "BUTTON_TITLE": "СКИНУТИ НАЛАШТУВАННЯ",
       "ALERT": "Налаштування скинуто. Будь ласка, перезапустіть додаток."
     },
@@ -90,6 +107,10 @@
       "TITLE": "МОВА UPSCAYL"
     },
     "CUSTOM_TILE_SIZE": {
+      "LIMITS": "0 or empty = automatic · minimum 32",
+      "HELP_ARIA": "What is tile size?",
+      "HELP_TITLE": "Tile size",
+      "HELP_BODY": "Upscayl splits the image into square tiles and processes one at a time, so only one tile has to fit in video memory.\n\nAccepted values:\n• 0 or empty — automatic, chosen from the free video memory.\n• 32 or higher — a fixed tile size.\n\nValues from 1 to 31 are rejected by the upscaling engine.\n\nMemory use grows with the square of the tile size: doubling it needs about four times more video memory. Bigger tiles are faster and leave fewer seams, smaller tiles use less memory. The image resolution does not affect video memory usage.",
       "TITLE": "ВЛАСНИЙ РОЗМІР ТАЙЛУ",
       "DESCRIPTION": "Використовувати власний розмір тайлу для сегментації зображення. Це може допомогти швидше обробляти зображення, зменшуючи кількість створених тайлів."
     },
@@ -99,8 +120,8 @@
     },
     "SUPPORT": {
       "TITLE": "Виникли проблеми?",
-      "DOCS_BUTTON_TITLE": "🙏 ОТРИМАТИ ДОПОМОГУ",
-      "EMAIL_BUTTON_TITLE": "📧 НАПИСАТИ РОЗРОБНИКУ"
+      "DOCS_BUTTON_TITLE": "ОТРИМАТИ ДОПОМОГУ",
+      "EMAIL_BUTTON_TITLE": "НАПИСАТИ РОЗРОБНИКУ"
     },
     "TTA_MODE": {
       "TITLE": "Режим TTA",
@@ -176,10 +197,11 @@
       "FROM_TITLE": "Збільшити з ",
       "TO_TITLE": " до ",
       "NO_OUTPUT_FOLDER_ALERT": "Будь ласка, спочатку оберіть теку виводу",
-      "START_BUTTON_TITLE": "Апскейлити 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Обробка ⏳"
+      "START_BUTTON_TITLE": "Апскейлити",
+      "IN_PROGRESS_BUTTON_TITLE": "Обробка"
     },
     "MORE_OPTIONS_DRAWER": {
+      "STATS_TITLE": "Stats",
       "RESET_BUTTON_TITLE": "Скинути зображення",
       "LENS_VIEW_TITLE": "Режим лупи",
       "SLIDER_VIEW_TITLE": "Режим слайдера",
@@ -203,7 +225,8 @@
       "SELECT_IMAGE": "Оберіть зображення",
       "SELECT_FOLDER_DESCRIPTION": "Переконайтеся, що тека містить лише зображення PNG, JPG, JPEG та WEBP.",
       "SELECT_IMAGES_DESCRIPTION": "Оберіть або перетягніть зображення PNG, JPG, JPEG чи WEBP.",
-      "PASTE_IMAGE_DESCRIPTION": "Натисніть Ctrl+V або ⌘+V для вставки зображення з буфера обміну"
+      "PASTE_SHORTCUT_MODIFIER": "Ctrl",
+      "PASTE_IMAGE_DESCRIPTION": "Натисніть {shortcut} для вставки зображення з буфера обміну"
     },
     "PROGRESS": {
       "PROCESSING_TITLE": "Обробка зображення...",
@@ -222,6 +245,14 @@
     },
     "DIALOG_BOX": {
       "CLOSE": "Закрити"
+    },
+    "FILE_EXISTS_DIALOG": {
+      "TITLE": "Image already exists",
+      "MESSAGE": "\"{filename}\" already exists in the output folder.",
+      "DETAIL": "Replace it, keep both (a numbered copy is created), or cancel the upscale.",
+      "REPLACE": "Replace",
+      "KEEP_BOTH": "Keep both",
+      "CANCEL": "Cancel"
     }
   },
   "ERRORS": {
@@ -238,6 +269,7 @@
       "DESCRIPTION": "Переконайтеся, що шлях правильний і у вас є відповідні права доступу \n({data})"
     },
     "TILE_SIZE_ERROR": {
+      "INVALID_VALUE": "\"{value}\" is not a valid tile size. Use 0 (or leave the field empty) for automatic, or a whole number of at least {min}.",
       "TITLE": "Помилка",
       "DESCRIPTION": "Неправильний розмір тайлу. Будь ласка, змініть розмір тайлу в налаштуваннях або встановіть 0 ({data})"
     },
@@ -277,11 +309,11 @@
       "TITLE": "Попередження про метадані",
       "DESCRIPTION": "На деяких системах метадані можуть не відображатися в форматах, відмінних від JPG. За потреби використовуйте спеціальні інструменти для перегляду метаданих."
     }
-  },    
+  },
   "UPSCAYL_CLOUD": {
     "COMING_SOON": "Скоро!",
     "CATCHY_PHRASE_1": "Більше жодних помилок, проблем з обладнанням, компромісів з якістю чи довгого очікування!",
-    "CATCHY_PHRASE_2": "🌐 Upscayl будь-де, будь-коли, на будь-якому пристрої\n☁️ Не потрібна відеокарта чи потужне обладнання\n👩 Покращення облич\n🦋 Понад 10 моделей на вибір\n🏎 У 5 разів швидше за десктопну версію\n🎞 Обробка відео\n💰 Комерційне використання\n😴 Обробка під час вашого сну",
+    "CATCHY_PHRASE_2": "• Upscayl будь-де, будь-коли, на будь-якому пристрої\n• Не потрібна відеокарта чи потужне обладнання\n• Покращення облич\n• Понад 10 моделей на вибір\n• У 5 разів швидше за десктопну версію\n• Обробка відео\n• Комерційне використання\n• Обробка під час вашого сну",
     "ALREADY_REGISTERED_ALERT": "Дякуємо, {name}! Схоже, ваша електронна пошта вже зареєстрована :D Якщо це не так, будь ласка, спробуйте ще раз.",
     "ADD_SUCCESS": "Дякуємо за приєднання до списку очікування! Ми повідомимо вас, коли Upscayl Cloud буде готовий.",
     "INCORRECT_FIELDS_ALERT": "Будь ласка, заповніть всі поля правильно.",
@@ -294,20 +326,50 @@
     "GET_STARTED_BUTTON_TITLE": "Почати",
     "SETTINGS_NOTE": "Ви завжди можете змінити ці налаштування пізніше.",
     "STEP_1": {
-      "TITLE": "Ласкаво просимо до Upscayl 🎉",
+      "TITLE": "Ласкаво просимо до Upscayl",
       "DESCRIPTION": "Давайте налаштуємо все за кілька швидких кроків."
     },
     "STEP_2": {
-      "TITLE": "Оберіть ваші налаштування 🎨",
+      "TITLE": "Оберіть ваші налаштування",
       "DESCRIPTION": "Налаштуйте початкові параметри."
     },
     "STEP_3": {
-      "TITLE": "Як користуватися Upscayl? 🚀",
+      "TITLE": "Як користуватися Upscayl?",
       "DESCRIPTION": "Подивіться це коротке відео, щоб дізнатися про нові функції."
     },
     "STEP_4": {
-      "TITLE": "Все готово! 🎉",
+      "TITLE": "Все готово!",
       "DESCRIPTION": "Ви готові почати покращувати зображення з Upscayl!"
+    }
+  },
+  "NOBG": {
+    "TAB_TITLE": "NoBG",
+    "DESCRIPTION": "Видаляє фон за допомогою моделі ШІ. Займає кілька секунд на зображення.",
+    "BATCH_MODE": {
+      "TITLE": "Пакетний NoBG",
+      "DESCRIPTION": "Фон буде видалено одразу в усіх файлах у теці"
+    },
+    "FILE_SELECTION": {
+      "TITLE": "Крок 1"
+    },
+    "BACKGROUND": {
+      "STEP_TITLE": "Крок 2",
+      "TITLE": "Фон",
+      "TRANSPARENT": "Прозорий (PNG)",
+      "SOLID": "Суцільний колір (JPG)"
+    },
+    "OUTPUT_PATH_SELECTION": {
+      "TITLE": "Крок 3"
+    },
+    "START_STEP_TITLE": "Крок 4",
+    "START_BUTTON_TITLE": "Видалити фон",
+    "IN_PROGRESS_BUTTON_TITLE": "Видалення...",
+    "PROGRESS_TITLE": "Видалення фону ({current}/{total})",
+    "MESSAGES": {
+      "NO_SUPPORTED_IMAGES": "У {path} не знайдено підтримуваних зображень",
+      "NO_FOREGROUND": "У {file} не знайдено об'єкта",
+      "SKIPPED": "Об'єкт не знайдено в зображеннях ({count}): {files}",
+      "FINISHED": "Видалення фону завершено"
     }
   }
 }

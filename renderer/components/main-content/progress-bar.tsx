@@ -30,7 +30,7 @@ function ProgressBar({
 
   const stopHandler = () => {
     window.electron.send(ELECTRON_COMMANDS.STOP);
-    logit("🛑 Stopping Upscayl");
+    logit("[STOP] Stopping Upscayl");
   };
 
   // const progressStyle = useMemo(() => {

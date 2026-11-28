@@ -1,4 +1,6 @@
 import { useAtom, useAtomValue } from "jotai";
+import AutoHideScroll from "@/components/auto-hide-scroll";
+import { LoaderCircleIcon, RocketIcon } from "lucide-react";
 import React, { useEffect, useMemo } from "react";
 import { Tooltip } from "react-tooltip";
 import { themeChange } from "theme-change";
@@ -61,7 +63,7 @@ function UpscaylSteps({
   const outputHandler = async () => {
     const path = await window.electron.invoke(ELECTRON_COMMANDS.SELECT_FOLDER);
     if (path !== null) {
-      logit("🗂 Setting Output Path: ", path);
+      logit("[FOLDER] Setting Output Path: ", path);
       setOutputPath(path);
     } else {
       setOutputPath(null);
@@ -109,9 +111,7 @@ function UpscaylSteps({
   }, [dimensions.width, dimensions.height, doubleUpscayl, scale]);
 
   return (
-    <div
-      className={`animate-step-in animate flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5`}
-    >
+    <AutoHideScroll className="animate-step-in flex flex-col gap-7 p-5">
       {/* BATCH OPTION */}
       <div className="flex flex-row items-center gap-2">
         <input
@@ -173,14 +173,17 @@ function UpscaylSteps({
                 }
               }}
             />
-            <p
+            {/* A button rather than a <p>, so a disabled fieldset covers it
+                too and it stays reachable by keyboard. */}
+            <button
+              type="button"
               className="cursor-pointer text-sm"
-              onClick={(e) => {
+              onClick={() => {
                 setDoubleUpscayl((prev) => !prev);
               }}
             >
               {t("APP.DOUBLE_UPSCAYL.TITLE")}
-            </p>
+            </button>
             <button
               className="badge badge-neutral badge-sm cursor-help"
               data-tooltip-id="tooltip"
@@ -265,12 +268,20 @@ function UpscaylSteps({
               : upscaylHandler
           }
         >
-          {progress.length > 0
-            ? t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")
-            : t("APP.SCALE_SELECTION.START_BUTTON_TITLE")}
+          {progress.length > 0 ? (
+            <>
+              <LoaderCircleIcon className="mr-1 h-4 w-4 animate-spin" />
+              {t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")}
+            </>
+          ) : (
+            <>
+              <RocketIcon className="mr-1 h-4 w-4" />
+              {t("APP.SCALE_SELECTION.START_BUTTON_TITLE")}
+            </>
+          )}
         </button>
       </div>
-    </div>
+    </AutoHideScroll>
   );
 }
 

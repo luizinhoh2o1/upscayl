@@ -54,6 +54,7 @@ const doubleUpscayl = async (event, payload: DoubleUpscaylPayload) => {
     "_upscayl_" +
     (useCustomWidth ? `${customWidth}px_` : `${scale}x_`) +
     model +
+    (ttaMode ? "_tta" : "") +
     "." +
     saveImageAs;
 
@@ -127,16 +128,16 @@ const doubleUpscayl = async (event, payload: DoubleUpscaylPayload) => {
   const onClose2 = async (code) => {
     if (!mainWindow) return;
     if (!failed2 && !stopped) {
-      logit("💯 Done upscaling");
+      logit("[DONE] Done upscaling");
 
       mainWindow.setProgressBar(-1);
       if (payload.copyMetadata) {
-        logit("🏷️ Copying metadata...");
+        logit("[META] Copying metadata...");
         try {
           await copyMetadata(imagePath, outFile);
-          logit("✅ Metadata copied to: ", outFile);
+          logit("[META] Metadata copied to: ", outFile);
         } catch (error) {
-          logit("❌ Error copying metadata: ", error);
+          logit("[ERROR] Error copying metadata: ", error);
           mainWindow.webContents.send(
             ELECTRON_COMMANDS.METADATA_ERROR,
             error,
@@ -213,7 +214,7 @@ const doubleUpscayl = async (event, payload: DoubleUpscaylPayload) => {
         }),
         logit,
       );
-      logit("🚀 Upscaling Second Pass");
+      logit("[UPSCAYL] Upscaling Second Pass");
       childProcesses.push(upscayl2);
       upscayl2.process.stderr.on("data", onData2);
       upscayl2.process.on("error", onError2);

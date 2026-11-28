@@ -1,53 +1,25 @@
 import { translationAtom } from "@/atoms/translations-atom";
+import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import { useAtomValue } from "jotai";
-import React, { useEffect } from "react";
+import { ExternalLinkIcon } from "lucide-react";
+import React from "react";
 
-type LogAreaProps = {
-  copyOnClickHandler: () => void;
-  isCopied: boolean;
-  logData: string[];
-};
-
-export function LogArea({
-  copyOnClickHandler,
-  isCopied,
-  logData,
-}: LogAreaProps) {
-  const ref = React.useRef<HTMLElement>(null);
+export function LogArea() {
   const t = useAtomValue(translationAtom);
 
-  useEffect(() => {
-    if (ref.current) {
-      ref.current.scrollTop = ref.current.scrollHeight;
-    }
-  }, [logData]);
-
   return (
-    <div className="relative flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <p className="text-sm font-medium">LOGS</p>
-        <button className="btn btn-primary btn-xs" onClick={copyOnClickHandler}>
-          {isCopied ? (
-            <span>{t("SETTINGS.LOG_AREA.ON_COPY")}</span>
-          ) : (
-            <span>{t("SETTINGS.LOG_AREA.BUTTON_TITLE")}</span>
-          )}
-        </button>
-      </div>
-      <code
-        className="relative flex h-52 max-h-52 flex-col gap-3 overflow-y-auto break-all rounded-btn rounded-r-none bg-base-200 p-4 text-xs"
-        ref={ref}
-      >
-        {logData.length === 0 && (
-          <p className="text-base-content/70">
-            {t("SETTINGS.LOG_AREA.NO_LOGS")}
-          </p>
-        )}
+    <div className="flex flex-col gap-2">
+      <p className="text-sm font-medium">LOGS</p>
 
-        {logData.map((logLine: any) => {
-          return <p className="">{logLine}</p>;
-        })}
-      </code>
+      <button
+        className="btn btn-primary"
+        onClick={() =>
+          window.electron.send(ELECTRON_COMMANDS.OPEN_LOG_WINDOW, null)
+        }
+      >
+        <ExternalLinkIcon className="mr-1 h-4 w-4" />
+        {t("SETTINGS.LOG_AREA.OPEN_BUTTON_TITLE")}
+      </button>
     </div>
   );
 }
